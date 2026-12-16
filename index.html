@@ -120,6 +120,58 @@
             </div>
             <p id="task-copy">Расскажем об услуге, покажем примеры работ и добавим форму заявки. Адаптируем страницы для телефона и компьютера.</p>
             <p id="task-scope">Начальная цена за лендинг до четырёх блоков с вашими текстами и фотографиями.</p>
+            <div class="service-examples">
+              <figure class="service-demo" data-example="landing">
+                <figcaption>Как клиент оставляет заявку</figcaption>
+                <div class="demo-browser">
+                  <div class="demo-browser-bar"><span></span><span></span><span></span><small>Сайт компании</small></div>
+                  <div class="demo-site">
+                    <div class="demo-mock"><strong>Услуга</strong><i></i><i></i><b>Оставить заявку</b></div>
+                    <div class="demo-mock demo-notice"><small>Бизнесу</small><strong>Новая заявка</strong><span>Имя и телефон клиента</span></div>
+                  </div>
+                </div>
+              </figure>
+              <figure class="service-demo" data-example="shop" hidden>
+                <figcaption>Как оформляется заказ</figcaption>
+                <div class="demo-browser">
+                  <div class="demo-browser-bar"><span></span><span></span><span></span><small>Интернет-магазин</small></div>
+                  <div class="demo-site">
+                    <div class="demo-mock"><strong>Карточка товара</strong><div class="demo-product" aria-hidden="true"></div><b>В корзину</b></div>
+                    <div class="demo-mock demo-notice"><small>Корзина</small><strong>Товар добавлен</strong><span>Доставка и оформление</span></div>
+                  </div>
+                </div>
+              </figure>
+              <figure class="service-demo" data-example="redesign" hidden>
+                <figcaption>Как меняется путь к заявке</figcaption>
+                <div class="demo-compare">
+                  <div class="demo-mock"><small>До</small><strong>Контакты внизу</strong><i></i><i></i><span>Телефон в подвале</span></div>
+                  <div class="demo-mock demo-notice"><small>После</small><strong>Заявка на первом экране</strong><b>Записаться</b></div>
+                </div>
+              </figure>
+              <figure class="service-demo" data-example="visuals" hidden>
+                <figcaption>Что узнаёт покупатель из карточки</figcaption>
+                <div class="demo-slides">
+                  <div class="demo-mock"><div class="demo-product" aria-hidden="true"></div><strong>Обложка</strong></div>
+                  <div class="demo-mock"><div class="demo-product demo-measure" aria-hidden="true"></div><strong>Размеры</strong></div>
+                  <div class="demo-mock"><div class="demo-product demo-use" aria-hidden="true"></div><strong>Применение</strong></div>
+                </div>
+              </figure>
+              <figure class="service-demo" data-example="bots" hidden>
+                <figcaption>Как Telegram-бот принимает запись</figcaption>
+                <div class="bot-demo">
+                  <div class="bot-top"><span class="bot-avatar" aria-hidden="true">P</span><strong>Бот записи</strong><button type="button" class="bot-reset">Заново</button></div>
+                  <div class="bot-thread" role="log" aria-label="Диалог с демо-ботом">
+                    <p class="bot-bubble">Здравствуйте! Чем помочь?</p>
+                  </div>
+                  <div class="bot-actions" aria-label="Кнопки бота">
+                    <button type="button" data-bot-choice="booking">Записаться</button>
+                    <button type="button" data-bot-choice="menu">Посмотреть услуги</button>
+                  </div>
+                </div>
+                <div class="demo-admin" hidden><strong>Уведомление администратору</strong><p></p></div>
+                <p class="demo-hint">Нажмите кнопку в чате. Это демо, реальная заявка не отправляется.</p>
+              </figure>
+            </div>
             <a class="under" href="#contact">Обсудить задачу<svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
@@ -178,8 +230,7 @@
     <section class="block" id="process">
       <div class="wrap process">
         <div class="process-heading appear">
-          <div class="label">Как работаем</div>
-          <h2>От идеи <em>до запуска.</em></h2>
+          <h2>Как мы <em>работаем.</em></h2>
           <div class="stairwell" aria-hidden="true">
             <div class="steps-art" data-tilt>
               <div class="sprite stairs"></div>
@@ -189,10 +240,10 @@
           </div>
         </div>
         <ol class="timeline">
-          <li><span>01</span><div><h3>Обсуждаем задачу</h3><p>Уточняем, кто ваши клиенты и что им важно. Вместе выбираем формат проекта.</p></div></li>
-          <li><span>02</span><div><h3>Согласуем условия</h3><p>Определяем объём работ, список материалов и функций. Фиксируем стоимость, сроки и порядок оплаты.</p></div></li>
-          <li><span>03</span><div><h3>Создаём и показываем</h3><p>Для сайта готовим структуру и дизайн, для бота — сценарий диалога. Показываем, как всё работает, и вносим правки.</p></div></li>
-          <li><span>04</span><div><h3>Проверяем и запускаем</h3><p>Проверяем страницы, ссылки и формы на телефоне и компьютере. Помогаем с публикацией и передаём материалы.</p></div></li>
+          <li><span>01</span><div><h3>Обсуждаем задачу</h3><p>Уточняем, кто ваши клиенты и что им важно. Вместе выбираем формат проекта.</p><div class="process-output"><small>После обсуждения</small><strong>Короткий бриф</strong><div class="process-chips"><b>Задача</b><b>Аудитория</b><b>Что нужно на старте</b></div></div></div></li>
+          <li><span>02</span><div><h3>Согласуем условия</h3><p>Определяем объём работ, список материалов и функций. Фиксируем стоимость, сроки и порядок оплаты.</p><div class="process-output"><small>До начала работ</small><strong>План проекта</strong><div class="process-chips"><b>Объём</b><b>Сроки</b><b>Стоимость</b></div></div></div></li>
+          <li><span>03</span><div><h3>Создаём и показываем</h3><p>Для сайта готовим структуру и дизайн, для бота — сценарий диалога. Показываем, как всё работает, и вносим правки.</p><div class="process-output"><small>На согласование</small><strong>Предпросмотр проекта</strong><div class="process-chips"><b>Макет сайта</b><b>Сценарий бота</b><b>Правки</b></div></div></div></li>
+          <li><span>04</span><div><h3>Проверяем и запускаем</h3><p>Проверяем страницы, ссылки и формы на телефоне и компьютере. Помогаем с публикацией и передаём материалы.</p><div class="process-output"><small>После запуска</small><strong>Готовый проект</strong><div class="process-chips"><b>Рабочая ссылка</b><b>Материалы</b><b>Доступы по проекту</b></div></div></div></li>
         </ol>
       </div>
     </section>

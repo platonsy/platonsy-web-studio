@@ -129,6 +129,7 @@ const tasks = {
 };
 const tabs = all('[data-task]');
 const panel = $('#task-panel');
+const serviceExamples = all('[data-example]');
 function selectTask(key) {
   tabs.forEach(tab => {
     const active = tab.dataset.task === key;
@@ -140,6 +141,7 @@ function selectTask(key) {
     $(selector).textContent = tasks[key][i];
   });
   $('.service-art .sprite').className = 'sprite ' + key;
+  serviceExamples.forEach(example => { example.hidden = example.dataset.example !== key; });
   panel.classList.remove('enter');
   void panel.offsetWidth;
   panel.classList.add('enter');
@@ -157,6 +159,60 @@ tabs.forEach((tab,i) => {
   });
 });
 all('[data-go]').forEach(shortcut => shortcut.addEventListener('click', () => selectTask(shortcut.dataset.go)));
+
+const botThread = $('.bot-thread');
+const botActions = $('.bot-actions');
+const botAdmin = $('.demo-admin');
+const botReset = $('.bot-reset');
+const botStart = 'Здравствуйте! Чем помочь?';
+const botStartButtons = [['booking', 'Записаться'], ['menu', 'Посмотреть услуги']];
+const botScenarios = {
+  menu: {reply: 'У нас есть консультация и вводное занятие. Хотите выбрать время?', buttons: [['booking', 'Выбрать время']]},
+  booking: {reply: 'Выберите удобное время для пробной записи.', buttons: [['first', 'Сегодня, 15:00'], ['second', 'Завтра, 12:00']]},
+  first: {reply: 'Заявка на сегодня, 15:00, принята. Администратор подтвердит запись.', notice: 'Пробная запись · сегодня, 15:00'},
+  second: {reply: 'Заявка на завтра, 12:00, принята. Администратор подтвердит запись.', notice: 'Пробная запись · завтра, 12:00'}
+};
+function botMessage(text, visitor = false) {
+  const message = document.createElement('p');
+  message.className = 'bot-bubble' + (visitor ? ' bot-user' : '');
+  message.textContent = text;
+  botThread.append(message);
+}
+function botButtons(choices) {
+  botActions.replaceChildren(...choices.map(([choice, label]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.botChoice = choice;
+    button.textContent = label;
+    return button;
+  }));
+}
+botActions.addEventListener('click', event => {
+  const button = event.target.closest('[data-bot-choice]');
+  if (!button) return;
+  const step = botScenarios[button.dataset.botChoice];
+  if (!step) return;
+  botMessage(button.textContent, true);
+  botMessage(step.reply);
+  botButtons(step.buttons ?? []);
+  botActions.hidden = !step.buttons;
+  if (step.notice) {
+    botAdmin.querySelector('p').textContent = step.notice;
+    botAdmin.hidden = false;
+  }
+  botThread.scrollTop = botThread.scrollHeight;
+  (botActions.querySelector('button') ?? botReset).focus({preventScroll:true});
+  schedulePosition();
+});
+botReset.addEventListener('click', () => {
+  botThread.replaceChildren();
+  botMessage(botStart);
+  botButtons(botStartButtons);
+  botActions.hidden = false;
+  botAdmin.hidden = true;
+  botActions.querySelector('button').focus({preventScroll:true});
+  schedulePosition();
+});
 
 const projects = $('.projects');
 const filters = all('[data-filter]');
