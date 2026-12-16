@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191817">
+  <meta name="description" content="КОНТУР — демо барбершопа с онлайн-записью от PLATONSY WEB STUDIO.">
+  <title>КОНТУР — барбершоп и онлайн-запись</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="booking.js"></script>
+</head>
+<body>
+  <div class="opening" aria-hidden="true"><span>КОНТУР<span>.</span></span></div>
+  <a class="skip" href="#services">К услугам</a>
+  <header class="top">
+    <a class="wordmark" href="#top" aria-label="Контур, на главную">КОНТУР<span>.</span></a>
+    <nav aria-label="Разделы"><a href="#services">Услуги</a><a href="#gallery">Галерея</a></nav>
+    <a class="top-book" href="#services" data-book>Записаться <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="main-title">
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1792523297859-6b92444b583c?auto=format&amp;fit=crop&amp;w=1920&amp;q=86" alt="Два винтажных кресла барбершопа перед зеркалами" width="1920" height="1280" fetchpriority="high">
+      <div class="hero-copy">
+        <p class="kicker hero-label">БАРБЕРШОП · ДЕМО-САЙТ</p>
+        <h1 id="main-title"><span>Твой</span><em>контур.</em></h1>
+        <p class="hero-description">Стрижки, борода и уход. Выбирай мастера и время онлайн.</p>
+        <a class="action hero-action" href="#services" data-book>Выбрать время <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="down" href="#services" aria-label="Прокрутить к услугам">↓</a>
+    </section>
+    <section id="services" class="section services">
+      <div class="section-heading reveal">
+        <div><p class="kicker">УСЛУГИ И ЗАПИСЬ</p><h2>Что <em>делаем.</em></h2></div>
+        <p>Выбери услугу, чтобы посмотреть доступные слоты в демо.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service reveal">
+          <img src="https://images.unsplash.com/photo-1722890881518-a93d79f4ffca?auto=format&amp;fit=crop&amp;w=950&amp;q=84" alt="Барбер стрижёт клиента" width="950" height="1000" loading="lazy">
+          <a class="service-link" href="#services" data-book="cut"><span><strong>Стрижка</strong><small>45 мин · 1 800 ₽</small></span><i aria-hidden="true">↗</i></a>
+        </article>
+        <article class="service reveal">
+          <img src="https://images.unsplash.com/photo-1721697956161-f1584fad9d37?auto=format&amp;fit=crop&amp;w=950&amp;q=84" alt="Мастер работает с клиентом в барбершопе" width="950" height="1000" loading="lazy">
+          <a class="service-link" href="#services" data-book="beard"><span><strong>Борода</strong><small>30 мин · 1 200 ₽</small></span><i aria-hidden="true">↗</i></a>
+        </article>
+        <article class="service reveal">
+          <img src="https://images.unsplash.com/photo-1776850476481-2bccba2e35c7?auto=format&amp;fit=crop&amp;w=950&amp;q=84" alt="Мастера за работой в барбершопе" width="950" height="1000" loading="lazy">
+          <a class="service-link" href="#services" data-book="full"><span><strong>Стрижка + борода</strong><small>75 мин · 2 600 ₽</small></span><i aria-hidden="true">↗</i></a>
+        </article>
+      </div>
+    </section>
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading reveal">
+        <div><p class="kicker">ГАЛЕРЕЯ</p><h2 id="gallery-title">Внутри <em>контура.</em></h2></div>
+        <div class="gallery-controls" role="group" aria-label="Листать фотографии">
+          <button type="button" data-slide="-1" aria-label="Предыдущая фотография">←</button>
+          <span id="gallery-count" role="status">1 / 4</span>
+          <button type="button" data-slide="1" aria-label="Следующая фотография">→</button>
+        </div>
+      </div>
+      <div class="gallery reveal" tabindex="0" aria-label="Фотографии барбершопа">
+        <figure><img src="https://images.unsplash.com/photo-1792523297859-6b92444b583c?auto=format&amp;fit=crop&amp;w=1450&amp;q=84" width="1450" height="1000" alt="Кресла и арочные зеркала" loading="lazy"><figcaption>Интерьер</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1722890881518-a93d79f4ffca?auto=format&amp;fit=crop&amp;w=1450&amp;q=84" width="1450" height="1000" alt="Стрижка в барбершопе" loading="lazy"><figcaption>Стрижка</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1721697956161-f1584fad9d37?auto=format&amp;fit=crop&amp;w=1450&amp;q=84" width="1450" height="1000" alt="Барбер и клиент" loading="lazy"><figcaption>За работой</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1776850476481-2bccba2e35c7?auto=format&amp;fit=crop&amp;w=1450&amp;q=84" width="1450" height="1000" alt="Интерьер с работающими мастерами" loading="lazy"><figcaption>Зал</figcaption></figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="wordmark" href="#top">КОНТУР<span>.</span></a>
+    <p>Концепция PLATONSY WEB STUDIO. Услуги, мастера, цены и слоты демонстрационные.</p>
+    <details><summary>Источники фотографий</summary><ul>
+      <li><a href="https://unsplash.com/photos/barber-chairs-in-modern-salon-yNb_SF84rJw" target="_blank" rel="noreferrer">Интерьер · Unsplash</a></li>
+      <li><a href="https://unsplash.com/photos/a-barber-cutting-a-mans-hair-in-a-barber-shop-Ce5IzmfvN0c" target="_blank" rel="noreferrer">Ivan Cortez · Unsplash</a></li>
+      <li><a href="https://unsplash.com/photos/a-man-getting-his-hair-cut-at-a-barber-shop-NXyCiopqAb0" target="_blank" rel="noreferrer">Клиент барбершопа · Unsplash</a></li>
+      <li><a href="https://unsplash.com/photos/barbers-cutting-hair-in-a-modern-salon-iOdWp__E6AA" target="_blank" rel="noreferrer">Phillip Flores · Unsplash</a></li>
+    </ul></details>
+    <a href="../#work">Портфолио PLATONSY ↗</a>
+  </footer>
+
+  <dialog id="booking" aria-labelledby="booking-title">
+    <div class="booking-shell">
+      <button type="button" class="close" aria-label="Закрыть запись">×</button>
+      <p class="kicker">ДЕМО ОНЛАЙН-ЗАПИСИ</p>
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="booking-content"></div>
+      <div id="booking-actions" class="booking-actions"></div>
+    </div>
+  </dialog>
+</body>
+</html>

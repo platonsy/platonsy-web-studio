@@ -223,7 +223,7 @@ filters.forEach(button => button.addEventListener('click', () => {
     card.hidden = kind !== 'all' && card.dataset.kind !== kind;
     if (!card.hidden) card.classList.add('visible');
   });
-  const messages = {all:'Показаны оба проекта',real:'Показан 1 клиентский проект',demo:'Показана 1 концепция'};
+  const messages = {all:'Показаны все 3 проекта',real:'Показан 1 клиентский проект',demo:'Показаны 2 концепции'};
   $('#result-count').textContent = messages[kind];
   projects.classList.remove('fresh');
   void projects.offsetWidth;

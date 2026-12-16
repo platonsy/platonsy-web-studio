@@ -494,6 +494,9 @@ html.paused {scroll-behavior:auto}
 .storefront-heading a {font-size:13px}
 .storefront-example iframe {display:block; width:100%; height:clamp(490px,59vw,660px); border:1px solid var(--line); border-radius:12px; background:#efece3}
 .sloy-cover {position:relative; background:#b6a68c}
-.sloy-cover>span {position:absolute; z-index:1; left:6%; bottom:8%; color:#fff; font-size:clamp(40px,8vw,118px); line-height:1; font-weight:900; letter-spacing:-.095em; text-shadow:0 2px 18px #191813aa}
+.sloy-cover>span,.kontur-cover>span {position:absolute; z-index:1; left:6%; bottom:8%; color:#fff; font-size:clamp(40px,8vw,118px); line-height:1; font-weight:900; letter-spacing:-.095em; text-shadow:0 2px 18px #191813aa}
 .sloy-cover>span span {color:#edbd89}
 @media (max-width:520px) {.storefront-example iframe {height:535px}}
+
+.kontur-cover img {object-position:center 55%; filter:brightness(.79)}
+.kontur-cover>span span {color:#eda770}
