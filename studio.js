@@ -160,6 +160,14 @@ tabs.forEach((tab,i) => {
 });
 all('[data-go]').forEach(shortcut => shortcut.addEventListener('click', () => selectTask(shortcut.dataset.go)));
 
+const landingStage = $('.landing-stage');
+const landingDevices = all('[data-landing-device]');
+landingDevices.forEach(button => button.addEventListener('click', () => {
+  landingStage.dataset.device = button.dataset.landingDevice;
+  landingDevices.forEach(device => device.setAttribute('aria-pressed', String(device === button)));
+  schedulePosition();
+}));
+
 const botThread = $('.bot-thread');
 const botActions = $('.bot-actions');
 const botAdmin = $('.demo-admin');

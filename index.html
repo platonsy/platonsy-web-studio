@@ -121,13 +121,37 @@
             <p id="task-copy">Расскажем об услуге, покажем примеры работ и добавим форму заявки. Адаптируем страницы для телефона и компьютера.</p>
             <p id="task-scope">Начальная цена за лендинг до четырёх блоков с вашими текстами и фотографиями.</p>
             <div class="service-examples">
-              <figure class="service-demo" data-example="landing">
-                <figcaption>Как клиент оставляет заявку</figcaption>
-                <div class="demo-browser">
-                  <div class="demo-browser-bar"><span></span><span></span><span></span><small>Сайт компании</small></div>
-                  <div class="demo-site">
-                    <div class="demo-mock"><strong>Услуга</strong><i></i><i></i><b>Оставить заявку</b></div>
-                    <div class="demo-mock demo-notice"><small>Бизнесу</small><strong>Новая заявка</strong><span>Имя и телефон клиента</span></div>
+              <figure class="service-demo landing-example" data-example="landing">
+                <div class="landing-example-head">
+                  <figcaption>Пример сайта для бизнеса</figcaption>
+                  <div class="landing-devices" role="group" aria-label="Размер макета">
+                    <button type="button" data-landing-device="desktop" aria-pressed="true" aria-controls="landing-preview">Компьютер</button>
+                    <button type="button" data-landing-device="phone" aria-pressed="false" aria-controls="landing-preview">Телефон</button>
+                  </div>
+                </div>
+                <div class="landing-stage" data-device="desktop">
+                  <div class="landing-browser" id="landing-preview">
+                    <div class="landing-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Макет сайта</span></div>
+                    <div class="landing-page">
+                      <div class="landing-header">
+                        <strong>FORMA.</strong>
+                        <span>Предметный дизайн</span>
+                      </div>
+                      <div class="landing-hero">
+                        <div class="landing-copy">
+                          <strong>Предметы с характером.</strong>
+                          <p>Проектируем свет, мебель и декор.</p>
+                          <span class="landing-cta">Обсудить проект</span>
+                        </div>
+                        <div class="landing-media">
+                          <img src="art/ribbon.webp" alt="Хромированная скульптура для оформления главной страницы" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                      <div class="landing-services">
+                        <strong>Услуги</strong>
+                        <ul><li>Свет</li><li>Мебель</li><li>Декор</li></ul>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </figure>
