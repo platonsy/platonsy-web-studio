@@ -168,6 +168,45 @@ landingDevices.forEach(button => button.addEventListener('click', () => {
   schedulePosition();
 }));
 
+const landingOptions = {
+  'Свет':'Светильники для обеденной зоны, спальни и рабочего пространства.',
+  'Мебель':'Столы, консоли и стеллажи по размерам комнаты.',
+  'Декор':'Вазы, скульптуры и арт-объекты для интерьерных композиций.'
+};
+const landingChoices = all('[data-landing-service]');
+const landingForm = $('#landing-form');
+const landingSubmit = $('.landing-copy .landing-cta');
+const landingReceipt = $('.landing-receipt');
+
+function chooseLandingService(service) {
+  landingChoices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.landingService === service)));
+  $('#landing-detail').textContent = landingOptions[service];
+  landingForm.elements.service.value = service;
+}
+landingChoices.forEach(button => button.addEventListener('click', () => chooseLandingService(button.dataset.landingService)));
+landingForm.elements.service.addEventListener('change', event => chooseLandingService(event.target.value));
+$('.landing-nav').addEventListener('click', () => {
+  landingChoices.find(button => button.getAttribute('aria-pressed') === 'true').focus();
+});
+function showLandingForm() {
+  landingReceipt.hidden = true;
+  landingForm.hidden = false;
+  landingSubmit.setAttribute('aria-expanded', 'true');
+  landingForm.elements.service.focus();
+  schedulePosition();
+}
+landingSubmit.addEventListener('click', showLandingForm);
+$('.landing-reset').addEventListener('click', showLandingForm);
+landingForm.addEventListener('submit', event => {
+  event.preventDefault();
+  landingReceipt.querySelector('p').textContent = 'Что получит студия: запрос на проект в категории «' + landingForm.elements.service.value + '».';
+  landingForm.hidden = true;
+  landingSubmit.setAttribute('aria-expanded', 'false');
+  landingReceipt.hidden = false;
+  $('.landing-reset').focus();
+  schedulePosition();
+});
+
 const botThread = $('.bot-thread');
 const botActions = $('.bot-actions');
 const botAdmin = $('.demo-admin');

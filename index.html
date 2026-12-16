@@ -135,21 +135,37 @@
                     <div class="landing-page">
                       <div class="landing-header">
                         <strong>FORMA.</strong>
-                        <span>Предметный дизайн</span>
+                        <button class="landing-nav" type="button" aria-controls="landing-services">Коллекции</button>
                       </div>
                       <div class="landing-hero">
                         <div class="landing-copy">
+                          <small>СТУДИЯ ПРЕДМЕТНОГО ДИЗАЙНА</small>
                           <strong>Предметы с характером.</strong>
-                          <p>Проектируем свет, мебель и декор.</p>
-                          <span class="landing-cta">Обсудить проект</span>
+                          <p>Свет, мебель и декор для жилых интерьеров.</p>
+                          <button class="landing-cta" type="button" aria-controls="landing-form" aria-expanded="false">Обсудить проект</button>
                         </div>
                         <div class="landing-media">
-                          <img src="art/ribbon.webp" alt="Хромированная скульптура для оформления главной страницы" loading="lazy" decoding="async">
+                          <img src="art/ribbon.webp" alt="Хромированная скульптура" loading="lazy" decoding="async">
                         </div>
                       </div>
-                      <div class="landing-services">
-                        <strong>Услуги</strong>
-                        <ul><li>Свет</li><li>Мебель</li><li>Декор</li></ul>
+                      <div class="landing-services" id="landing-services" aria-label="Коллекции">
+                        <div class="landing-choices" role="group" aria-label="Выбрать предмет">
+                          <button type="button" data-landing-service="Свет" aria-pressed="true" aria-controls="landing-detail">Свет</button>
+                          <button type="button" data-landing-service="Мебель" aria-pressed="false" aria-controls="landing-detail">Мебель</button>
+                          <button type="button" data-landing-service="Декор" aria-pressed="false" aria-controls="landing-detail">Декор</button>
+                        </div>
+                        <p id="landing-detail" aria-live="polite">Светильники для обеденной зоны, спальни и рабочего пространства.</p>
+                      </div>
+                      <form class="landing-form" id="landing-form" hidden>
+                        <label>Что нужно для проекта?
+                          <select name="service"><option>Свет</option><option>Мебель</option><option>Декор</option></select>
+                        </label>
+                        <button class="landing-cta" type="submit">Отправить демо-заявку</button>
+                      </form>
+                      <div class="landing-receipt" role="status" hidden>
+                        <strong>Демо-заявка принята</strong>
+                        <p></p>
+                        <button type="button" class="landing-reset">Попробовать ещё раз</button>
                       </div>
                     </div>
                   </div>

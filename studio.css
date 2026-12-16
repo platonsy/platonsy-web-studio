@@ -524,3 +524,30 @@ html.paused {scroll-behavior:auto}
   .landing-media {aspect-ratio:.86}
   .landing-browser-bar>span {font-size:10px}
 }
+
+.landing-stage {background:#dedbd2}
+.landing-browser {background:#f7f3e8; color:#222722; border-color:#c9c4b8}
+.landing-browser-bar {background:#262a25}
+.landing-page {padding:clamp(10px,1.55vw,21px)}
+.landing-header {border-color:#d6d1c4}
+.landing-header strong {font-weight:850; letter-spacing:.12em}
+.landing-nav {min-height:32px; padding:4px 7px; color:#465144; font-size:12px; font-weight:800; text-decoration:underline; text-underline-offset:3px}
+.landing-copy>small {display:block; margin-bottom:8px; color:#4e594d; font-size:9px; font-weight:800; letter-spacing:.07em; line-height:1.35}
+.landing-copy>strong {font-family:var(--serif); font-weight:400; font-size:clamp(22px,3vw,42px); letter-spacing:-.043em}
+.task-panel .landing-copy p {color:#50594c}
+.landing-copy .landing-cta,.landing-form .landing-cta {min-height:34px; padding:7px 10px; background:#344333; color:#fff; font-size:12px; font-weight:800; border-radius:5px}
+.landing-cta:hover,.landing-devices button:hover {filter:brightness(.9)}
+.landing-media {aspect-ratio:1.03; background:#e9e6db}
+.landing-media img {mix-blend-mode:multiply; transform:scale(1.08)}
+.landing-services {display:grid; border-color:#d6d1c4}
+.landing-choices {display:flex; gap:5px; flex-wrap:wrap}
+.landing-choices button {min-height:32px; padding:3px 9px; border:1px solid #b9b8a9; border-radius:5px; font-size:12px; font-weight:750}
+.landing-choices button[aria-pressed=true] {border-color:#344333; background:#344333; color:#fff}
+.task-panel #landing-detail {font-size:12px; color:#454b3f}
+.landing-form,.landing-receipt {margin-top:10px; padding:10px; background:#e8e8d9; border-radius:8px}
+.landing-form label,.landing-receipt strong {font-size:13px; font-weight:800}
+.landing-form select {display:block; margin:4px 0 8px; width:100%; min-height:32px; padding:5px; border:1px solid #aeb1a2; border-radius:4px; background:#fff; color:#242b24; font:inherit}
+.landing-receipt p {font-size:12px}
+.landing-reset {min-height:32px; font-size:12px; font-weight:800; text-decoration:underline; text-underline-offset:3px}
+.landing-stage[data-device=phone] .landing-browser {max-width:230px}
+.landing-stage[data-device=phone] .landing-copy>strong {font-size:27px}
