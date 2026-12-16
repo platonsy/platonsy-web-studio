@@ -22,7 +22,8 @@ main {padding:0 clamp(20px,4.3vw,72px)}
 .caption,.hero-media figcaption {font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .caption {color:var(--muted)}
 h1,h2 {font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:.97;letter-spacing:-.075em}
-h1 {font-size:clamp(56px,8.1vw,132px);margin:22px 0 23px}
+h1 {font-size:clamp(43px,6.4vw,108px);margin:22px 0 23px}
+h1>span {white-space:nowrap}
 h1 em,h2 em {color:#596346;font-weight:400}
 .intro {max-width:29ch;color:var(--muted);margin-bottom:25px}
 .action {display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:48px;background:var(--olive);color:var(--paper);padding:11px 18px;transition:background .2s}
@@ -90,7 +91,7 @@ body:has(dialog[open]) {overflow:hidden}
 @media (max-width:740px) {
   .hero {grid-template-columns:1fr;margin-top:5px}
   .hero-copy {padding:23px 0 28px}
-  h1 {font-size:clamp(52px,11vw,84px);margin:10px 0 15px}
+  h1 {font-size:clamp(44px,10vw,80px);margin:10px 0 15px}
   .hero-media {min-height:240px;aspect-ratio:4/3}
   .intro {margin-bottom:15px}
   .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
