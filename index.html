@@ -121,65 +121,19 @@
             <p id="task-copy">Расскажем об услуге, покажем примеры работ и добавим форму заявки. Адаптируем страницы для телефона и компьютера.</p>
             <p id="task-scope">Начальная цена за лендинг до четырёх блоков с вашими текстами и фотографиями.</p>
             <div class="service-examples">
-              <figure class="service-demo landing-example" data-example="landing">
-                <div class="landing-example-head">
-                  <figcaption>Пример сайта для бизнеса</figcaption>
-                  <div class="landing-devices" role="group" aria-label="Размер макета">
-                    <button type="button" data-landing-device="desktop" aria-pressed="true" aria-controls="landing-preview">Компьютер</button>
-                    <button type="button" data-landing-device="phone" aria-pressed="false" aria-controls="landing-preview">Телефон</button>
-                  </div>
+              <figure class="service-demo storefront-example" data-example="landing">
+                <div class="storefront-heading">
+                  <figcaption>Интерактивный сайт · СЛОЙ</figcaption>
+                  <a class="under" href="demo/" target="_blank" rel="noopener">На весь экран ↗</a>
                 </div>
-                <div class="landing-stage" data-device="desktop">
-                  <div class="landing-browser" id="landing-preview">
-                    <div class="landing-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Макет сайта</span></div>
-                    <div class="landing-page">
-                      <div class="landing-header">
-                        <strong>FORMA.</strong>
-                        <button class="landing-nav" type="button" aria-controls="landing-services">Коллекции</button>
-                      </div>
-                      <div class="landing-hero">
-                        <div class="landing-copy">
-                          <small>СТУДИЯ ПРЕДМЕТНОГО ДИЗАЙНА</small>
-                          <strong>Предметы с характером.</strong>
-                          <p>Свет, мебель и декор для жилых интерьеров.</p>
-                          <button class="landing-cta" type="button" aria-controls="landing-form" aria-expanded="false">Обсудить проект</button>
-                        </div>
-                        <div class="landing-media">
-                          <img src="art/ribbon.webp" alt="Хромированная скульптура" loading="lazy" decoding="async">
-                        </div>
-                      </div>
-                      <div class="landing-services" id="landing-services" aria-label="Коллекции">
-                        <div class="landing-choices" role="group" aria-label="Выбрать предмет">
-                          <button type="button" data-landing-service="Свет" aria-pressed="true" aria-controls="landing-detail">Свет</button>
-                          <button type="button" data-landing-service="Мебель" aria-pressed="false" aria-controls="landing-detail">Мебель</button>
-                          <button type="button" data-landing-service="Декор" aria-pressed="false" aria-controls="landing-detail">Декор</button>
-                        </div>
-                        <p id="landing-detail" aria-live="polite">Светильники для обеденной зоны, спальни и рабочего пространства.</p>
-                      </div>
-                      <form class="landing-form" id="landing-form" hidden>
-                        <label>Что нужно для проекта?
-                          <select name="service"><option>Свет</option><option>Мебель</option><option>Декор</option></select>
-                        </label>
-                        <button class="landing-cta" type="submit">Отправить демо-заявку</button>
-                      </form>
-                      <div class="landing-receipt" role="status" hidden>
-                        <strong>Демо-заявка принята</strong>
-                        <p></p>
-                        <button type="button" class="landing-reset">Попробовать ещё раз</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <iframe src="demo/" title="СЛОЙ — интерактивная витрина мебельного шоурума" loading="lazy"></iframe>
               </figure>
-              <figure class="service-demo" data-example="shop" hidden>
-                <figcaption>Как оформляется заказ</figcaption>
-                <div class="demo-browser">
-                  <div class="demo-browser-bar"><span></span><span></span><span></span><small>Интернет-магазин</small></div>
-                  <div class="demo-site">
-                    <div class="demo-mock"><strong>Карточка товара</strong><div class="demo-product" aria-hidden="true"></div><b>В корзину</b></div>
-                    <div class="demo-mock demo-notice"><small>Корзина</small><strong>Товар добавлен</strong><span>Доставка и оформление</span></div>
-                  </div>
+              <figure class="service-demo storefront-example" data-example="shop" hidden>
+                <div class="storefront-heading">
+                  <figcaption>Демо-магазин · СЛОЙ</figcaption>
+                  <a class="under" href="demo/#catalog" target="_blank" rel="noopener">Открыть каталог ↗</a>
                 </div>
+                <iframe src="demo/#catalog" title="СЛОЙ — каталог и корзина" loading="lazy"></iframe>
               </figure>
               <figure class="service-demo" data-example="redesign" hidden>
                 <figcaption>Как меняется путь к заявке</figcaption>
@@ -226,9 +180,9 @@
       <div class="wrap">
         <div class="section-top appear"><div><div class="label">Портфолио</div><h2>Избранные <em>проекты.</em></h2></div>
           <div class="filters" role="group" aria-label="Фильтр проектов">
-            <button type="button" class="filter" data-filter="all" aria-pressed="true">Все<sup>3</sup></button>
+            <button type="button" class="filter" data-filter="all" aria-pressed="true">Все<sup>2</sup></button>
             <button type="button" class="filter" data-filter="real" aria-pressed="false">Клиентские<sup>1</sup></button>
-            <button type="button" class="filter" data-filter="demo" aria-pressed="false">Концепции<sup>2</sup></button>
+            <button type="button" class="filter" data-filter="demo" aria-pressed="false">Концепции<sup>1</sup></button>
           </div>
         </div>
         <div class="projects">
@@ -244,27 +198,17 @@
             </a>
           </article>
           <article class="project appear" data-kind="demo">
-            <a class="project-link" href="https://black-room-cyan.vercel.app/" target="_blank" rel="noopener noreferrer">
-              <div class="project-image"><img src="art/blackroom.webp" alt="Главная страница барбершопа в тёмных тонах" width="1100" height="756" loading="lazy"></div>
+            <a class="project-link" href="demo/">
+              <div class="project-image sloy-cover"><img src="https://images.unsplash.com/photo-1723627390002-e6cf868e631c?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Гостиная с диваном и креслом" width="1200" height="800" loading="lazy"><span aria-hidden="true">СЛОЙ<span>.</span></span></div>
               <div class="project-copy">
-                <small>Концепция  /  Барбершоп</small><h3>BLACK ROOM</h3>
-                <p>Атмосфера барбершопа с первого экрана. Рядом с фотографией интерьера — переход к услугам и кнопка записи.</p>
-                <span class="under">Смотреть демо<svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></span>
-              </div>
-            </a>
-          </article>
-          <article class="project appear" data-kind="demo">
-            <a class="project-link" href="https://velvet-platon.vercel.app/" target="_blank" rel="noopener noreferrer">
-              <div class="project-image"><img src="art/velvet.webp" alt="Фиолетовый коктейль и типографика коктейльного ателье" width="1062" height="850" loading="lazy"></div>
-              <div class="project-copy">
-                <small>Концепция  /  Коктейльный бар</small><h3>VELVET</h3>
-                <p>В центре внимания — авторские коктейли. Крупные фотографии, глубокий цвет и плавные переходы задают настроение бара.</p>
-                <span class="under">Смотреть демо<svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></span>
+                <small>Демо  /  Мебельный шоурум</small><h3>СЛОЙ</h3>
+                <p>Интерактивная витрина мебели и света. Можно открыть карточку, собрать корзину и оформить демо-заказ.</p>
+                <span class="under">Открыть демо<svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></span>
               </div>
             </a>
           </article>
         </div>
-        <p class="sr" id="result-count" role="status">Показаны все 3 проекта</p>
+        <p class="sr" id="result-count" role="status">Показаны оба проекта</p>
       </div>
     </section>
     <section class="block" id="process">
@@ -298,7 +242,7 @@
           <details><summary>Сколько это стоит и какие сроки?</summary><div><p>Лендинг до четырёх блоков с готовыми материалами — от 3 000 ₽. Точную цену и срок назовём после обсуждения страниц и функций. Домен, хостинг и платные тарифы сервисов оплачиваются отдельно.</p></div></details>
           <details><summary>Можно доработать готовый сайт?</summary><div><p>Да. Пришлите ссылку и список изменений. Посмотрим, на чём собран сайт, и предложим подходящий способ доработки.</p></div></details>
           <details><summary>Вы работаете только с Tilda?</summary><div><p>Также пишем сайты на HTML, CSS и JavaScript, оформляем карточки для маркетплейсов, создаём графику, Telegram-ботов и простые скрипты.</p></div></details>
-          <details><summary>Все проекты в портфолио клиентские?</summary><div><p>CHILL24 Atelier — работа над действующим сайтом бренда. BLACK ROOM и VELVET — демонстрационные сайты, на которых можно посмотреть наши подходы к дизайну.</p></div></details>
+          <details><summary>Все проекты в портфолио клиентские?</summary><div><p>CHILL24 Atelier — работа над действующим сайтом бренда. «СЛОЙ» — демонстрационный магазин, в котором можно проверить каталог, карточки и корзину.</p></div></details>
         </div>
       </div>
     </section>

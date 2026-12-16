@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efece3">
+  <meta name="description" content="СЛОЙ — интерактивная концепция мебельного шоурума от PLATONSY WEB STUDIO.">
+  <title>СЛОЙ — мебель и свет</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="shop.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">К каталогу</a>
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Слой, главная">СЛОЙ<span>.</span></a>
+    <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#about">О выставке</a></nav>
+    <button class="bag" type="button" data-bag aria-label="Корзина, 0 товаров">Корзина <span data-count>0</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Коллекция">
+      <div class="hero-copy">
+        <p class="caption">МЕБЕЛЬ И СВЕТ</p>
+        <h1>Вещи,<br>с которыми<br><em>живут.</em></h1>
+        <p class="intro">Кресла, свет и предметы для дома. Коллекцию можно рассмотреть поближе и собрать свой набор.</p>
+        <a class="action" href="#catalog">Смотреть каталог <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="hero-media">
+        <img src="https://images.unsplash.com/photo-1723627390002-e6cf868e631c?auto=format&amp;fit=crop&amp;w=1560&amp;q=85" alt="Гостиная с диваном, креслом и низким столиком" fetchpriority="high" width="1560" height="1040">
+        <figcaption><span>СЛОЙ / КОЛЛЕКЦИЯ</span><span>Интерьер в деталях</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="catalog reveal" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div><p class="caption">КАТАЛОГ</p><h2 id="catalog-title">Выбрать <em>предмет</em></h2></div>
+        <p id="catalog-count" role="status"></p>
+      </div>
+      <div class="categories" aria-label="Категории" role="group">
+        <button type="button" data-category="all" aria-pressed="true">Все предметы</button>
+        <button type="button" data-category="furniture" aria-pressed="false">Мебель</button>
+        <button type="button" data-category="light" aria-pressed="false">Освещение</button>
+      </div>
+      <div class="grid" id="products"></div>
+    </section>
+
+    <section id="about" class="about reveal">
+      <p class="caption">О ПРОЕКТЕ</p>
+      <h2>Магазин, который можно <em>попробовать.</em></h2>
+      <p>«Слой» — концепция шоурума от PLATONSY WEB STUDIO. Откройте карточку, подберите предметы и пройдите путь покупателя до конца. Остатки и цены условные, оплата и отправка заказа отключены.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top">СЛОЙ<span>.</span></a>
+    <a class="back" href="../#work" target="_top">Портфолио PLATONSY ↗</a>
+    <details>
+      <summary>Авторы фотографий</summary>
+      <ul>
+        <li><a href="https://unsplash.com/photos/a-living-room-with-a-couch-and-a-table-dDWeZLYXrE8" target="_blank" rel="noreferrer">Фото гостиной · Unsplash</a></li>
+        <li><a href="https://unsplash.com/photos/a-chair-in-front-of-a-wall-SAdDU9Wuwwg" target="_blank" rel="noreferrer">Nasim Keshmiri · Unsplash</a></li>
+        <li><a href="https://unsplash.com/photos/a-chair-sitting-in-a-room-l6k5QjcKHa4" target="_blank" rel="noreferrer">Фото кресла · Unsplash</a></li>
+        <li><a href="https://unsplash.com/photos/white-table-lamp-turned-on-beside-white-wall-U-sTb_r5XsY" target="_blank" rel="noreferrer">Annie Spratt · Unsplash</a></li>
+        <li><a href="https://unsplash.com/photos/a-lamp-that-is-on-a-table-in-a-room-dMtpQm2TrM4" target="_blank" rel="noreferrer">Фото лампы · Unsplash</a></li>
+        <li><a href="https://unsplash.com/photos/a-table-with-a-lamp-on-top-of-it-wrZz9tNiw4k" target="_blank" rel="noreferrer">Фото светильника · Unsplash</a></li>
+        <li><a href="https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-rug-HZqhKJuUDiw" target="_blank" rel="noreferrer">Colin Watts · Unsplash</a></li>
+      </ul>
+    </details>
+  </footer>
+
+  <dialog id="item-dialog" class="item-dialog" aria-labelledby="item-title">
+    <button class="close" type="button" data-close aria-label="Закрыть карточку">×</button>
+    <div id="item-content"></div>
+  </dialog>
+  <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+    <button class="close" type="button" data-close aria-label="Закрыть корзину">×</button>
+    <div id="cart-content"></div>
+  </dialog>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <template id="product-template">
+    <article class="product">
+      <button type="button" class="product-link">
+        <div class="product-media"><img width="650" height="780" loading="lazy" decoding="async" alt=""><span aria-hidden="true">↗</span></div>
+        <div class="product-meta"><div><h3></h3><p></p></div><strong></strong></div>
+      </button>
+    </article>
+  </template>
+</body>
+</html>
