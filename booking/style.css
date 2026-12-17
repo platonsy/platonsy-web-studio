@@ -21,7 +21,6 @@ h1,h2,p,figure {margin:0}
 .top nav {display:flex;gap:clamp(14px,4vw,48px)}
 .top nav a:hover,footer a:hover {color:var(--accent)}
 .top-book {justify-self:end;display:flex;gap:clamp(8px,2vw,24px);align-items:center;min-height:40px;border-bottom:1px solid var(--accent)}
-.top-book span {color:var(--accent)}
 .hero {position:relative;display:grid;align-items:end;overflow:hidden;isolation:isolate;min-height:max(580px,calc(93svh - 71px));padding:clamp(35px,8vw,112px) clamp(17px,5vw,86px)}
 .hero-photo {position:absolute;inset:0;z-index:-3;object-position:center 55%;animation:zoom-in 1.65s var(--ease) both}
 .hero::before {content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#12100ff4,#17141175 56%,#1714110d),linear-gradient(0deg,#151312ac,transparent 58%)}
@@ -52,8 +51,6 @@ h2 em {color:var(--accent)}
 .service strong,.service small {display:block}
 .service strong {font:400 clamp(23px,3.8vw,54px)/1 Georgia,serif;letter-spacing:-.045em}
 .service small {font-size:clamp(12px,1vw,15px);color:#e5c8af;margin-top:9px}
-.service i {display:grid;place-items:center;border:1px solid #f1e8d976;border-radius:50%;font-style:normal;width:42px;height:42px;flex:none;transition:transform .4s var(--ease),background .25s}
-.service:focus-within i,.service:hover i {color:#201910;background:var(--accent);transform:rotate(12deg)}
 .service:focus-within img,.service:hover img {transform:scale(1.065)}
 .service-link:focus-visible {outline-offset:-5px}
 .gallery-section {padding-top:0}
@@ -121,7 +118,6 @@ body:has(dialog[open]) {overflow:hidden}
   .section-heading>p,.gallery-controls {margin-top:10px}
   .section-heading h2 {font-size:54px}
   .service {min-height:218px}
-  .service i {width:32px;height:32px}
   .service strong {font-size:23px}
   .down {width:36px;height:36px;bottom:40px}
   .gallery figure {min-height:220px;flex-basis:87%}

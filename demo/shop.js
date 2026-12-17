@@ -98,7 +98,7 @@ function renderCart(checkedOut = false) {
   });
   cartContent.innerHTML = title + '<ul class="cart-rows">' + rows.join('') + '</ul>' +
     '<p class="total"><span>Итого</span><strong>' + money(total) + '</strong></p>' +
-    '<button type="button" class="action" data-checkout>Оформить демо-заказ <span aria-hidden="true">↗</span></button>';
+    '<button type="button" class="action" data-checkout>Оформить демо-заказ</button>';
 }
 
 document.querySelector('.categories').addEventListener('click', event => {
