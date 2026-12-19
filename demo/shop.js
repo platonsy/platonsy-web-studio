@@ -36,10 +36,6 @@ function syncCart() {
 }
 syncCart()
 let index = 0
-if (window !== window.parent) {
-  document.body.classList.add('embed')
-  $('.logo').href = '?embed'
-}
 function slide(step) {
   index = (index + step + products.length) % products.length
   const item = products[index]

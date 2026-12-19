@@ -208,22 +208,21 @@ group('.tabs', (index) => (index ? service(4) : $('.showcase .choices button[ari
 service(0)
 function compare(after) {
   $('#comparison').innerHTML = after
-    ? '<h3>Онлайн-запись</h3><a class="pill black" href="booking/#reserve">Выбрать дату <i></i></a>'
+    ? '<h3>Онлайн-запись</h3><label>Выберите дату <input type="date" /></label>'
     : '<h3>Контакты в подвале</h3><p>Чтобы выбрать дату, нужно позвонить.</p>'
+  if (after) {
+    const today = new Date()
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset())
+    $('#comparison input').min = today.toISOString().slice(0, 10)
+  }
   reveal($('#comparison'))
 }
 group('#compare .choices', compare)
 compare(false)
-group('#work .choices', (filter) => {
-  all('.projects > *').forEach((a, i) => {
-    a.hidden = filter === 1 ? i !== 0 : filter === 2 && i === 0
-    if (!a.hidden) reveal(a)
-  })
-})
 group('.views', (index) => {
-  all('.case-images img').forEach((image, i) => {
-    image.hidden = index !== i
-    if (!image.hidden) reveal(image)
+  all('.case-images > *').forEach((panel, i) => {
+    panel.hidden = index !== i
+    if (!panel.hidden) reveal(panel)
   })
 })
 const gallery = $('.case-images')
@@ -282,14 +281,14 @@ chat()
 const papers = [
   'Как найти пару своего размера?',
   'Каталог → Размер → Корзина',
-  'В корзине · FORM Red / 42',
+  'В корзине · Кроссовки / 42',
   'Заказ оформлен',
 ]
 all('#steps details').forEach((step, index) => {
   const show = () => {
     const paper = $('#paper')
     paper.innerHTML =
-      '<span>FORM / ' +
+      '<span>Магазин обуви / ' +
       (index + 1) +
       ' из 4</span><b>' +
       papers[index] +
@@ -341,5 +340,5 @@ if ('IntersectionObserver' in window) {
     },
     { threshold: 0.07 },
   )
-  all('.wrap h2,.lead,.projects > *,.deliver,#steps').forEach((node) => observer.observe(node))
+  all('.wrap h2,.lead,.atelier,.deliver,#steps').forEach((node) => observer.observe(node))
 }

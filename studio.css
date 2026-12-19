@@ -8,7 +8,6 @@ header,
 .brand,
 nav,
 .pill,
-.work-top,
 .links,
 .bottom,
 .frame-title,
@@ -261,6 +260,13 @@ h3 {
   margin-top: 2em;
 }
 #faq { background: #eeece6; }
+@media (min-width: 761px) {
+  #faq > div:first-child {
+    position: sticky;
+    top: 8vh;
+    align-self: start;
+  }
+}
 #steps {
   counter-reset: stage;
 }
@@ -614,8 +620,18 @@ iframe {
 #comparison {
   padding: 3em 0;
 }
-#comparison a {
+#comparison label {
+  display: grid;
+  gap: .5em;
   margin-top: 1em;
+}
+#comparison input {
+  width: 100%;
+  min-width: 0;
+  padding: .7em;
+  background: white;
+  border: 1px solid #aaa;
+  border-radius: 6px;
 }
 #graphic {
   display: flex;
@@ -636,23 +652,15 @@ iframe {
   background: #eeece6;
   padding-top: clamp(52px, 5.2vw, 110px);
 }
-.work-top {
-  margin-bottom: clamp(32px, 3.4vw, 70px);
-}
-.projects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4.5vw 1.6vw;
+#work h2 {
+  margin-bottom: clamp(24px, 3.4vw, 70px);
 }
 .atelier {
-  grid-column: 1/-1;
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) 1fr;
   grid-template-areas: 'gallery info';
   align-items: center;
   gap: 5vw;
-  padding-bottom: 4.5vw;
-  border-bottom: var(--rule);
 }
 .case-gallery {
   grid-area: gallery;
@@ -700,14 +708,31 @@ iframe {
   box-shadow: 11px 0 #908e88, 22px 0 #908e88;
 }
 .case-images {
-  aspect-ratio: 154 / 97;
+  container-type: inline-size;
   background: #fffaf0;
   overflow: hidden;
 }
 .case-images img {
+  aspect-ratio: 154 / 97;
   width: 100%;
 }
-.case-images img.in {
+#work .brand-story {
+  min-height: 63cqw;
+  display: grid;
+  align-content: center;
+  padding: clamp(20px, 3.6vw, 70px);
+  color: #44352e;
+}
+.brand-story strong {
+  font: 400 clamp(27px, 3.4vw, 72px)/1 Georgia, serif;
+  color: #84352d;
+  letter-spacing: -.055em;
+}
+#work .brand-story p {
+  opacity: 1;
+  line-height: 1.45;
+}
+.case-images > .in {
   animation: turn-page .62s cubic-bezier(.16,.78,.2,1);
 }
 @keyframes turn-page {
@@ -735,54 +760,11 @@ iframe {
   .atelier {
     grid-template-columns: 1fr;
     grid-template-areas: 'info' 'gallery';
-    padding-bottom: 34px;
   }
   .case-info h3 { margin-bottom: .48em; }
   .case-info .pill { margin-top: 1.3em; }
 }
-.cover {
-  aspect-ratio: 1.4;
-  overflow: hidden;
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-.cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.75s;
-}
-.cover b {
-  position: absolute;
-  color: white;
-}
-.form b {
-  font: 7vw/0.99 Anton;
-  left: 5%;
-  top: 6%;
-  letter-spacing: -0.04em;
-}
-.alta b {
-  font:
-    8.5vw Georgia,
-    serif;
-  letter-spacing: -0.02em;
-}
-.projects a:hover img {
-  transform: scale(1.045);
-}
-.projects > a h3 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0.65em 0 0.3em;
-}
-.projects > a i {
-  font-size: 0.6em;
-  margin-right: 3px;
-}
-.projects small {
+.case-info small {
   font-size: 14px;
   color: #696965;
 }
@@ -979,28 +961,12 @@ footer.wrap {
   .footline p {
     font-size: clamp(18px, 5.2vw, 26px);
   }
-  .split,
-  .projects {
+  .split {
     grid-template-columns: 1fr;
     gap: 34px;
   }
   #faq h2 {
     max-width: 5em;
-  }
-  .work-top {
-    flex-direction: column;
-    align-items: start;
-    gap: 26px;
-    margin-bottom: 23px;
-  }
-  .form b {
-    font-size: 14vw;
-  }
-  .alta {
-    aspect-ratio: 1.4;
-  }
-  .alta b {
-    font-size: 25vw;
   }
   .tabs {
     margin-top: 28px;

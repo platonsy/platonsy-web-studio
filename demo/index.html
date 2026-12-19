@@ -3,16 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>FORM — демо-магазин кроссовок</title>
+    <title>Пример корзины · PLATONSY WEB STUDIO</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      if (window === window.top) location.replace('../#work')
+    </script>
     <link rel="stylesheet" href="../base.css" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="shop.js"></script>
   </head>
-  <body>
+  <body class="embed">
     <header>
-      <a class="logo" href="./" aria-label="FORM, на главную">FORM</a>
+      <a class="logo" href="#drop" aria-label="К витрине">FORM</a>
       <a href="#catalog">Каталог</a>
-      <a href="../#work" class="studio">Демо · PLATONSY</a>
       <button id="bag">Корзина (<span>0</span>)</button>
     </header>
     <main>
@@ -39,7 +42,7 @@
       </section>
     </main>
     <footer>
-      Демо-магазин. Цены и наличие условные. <a href="../#work" class="studio">Вернуться в PLATONSY</a>
+      Пробный заказ. Цены и наличие условные.
     </footer>
     <dialog>
       <div class="heading">
