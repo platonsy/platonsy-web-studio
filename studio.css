@@ -152,135 +152,37 @@ h1 span {
 }
 .scene {
   position: absolute;
-  perspective: 115em;
-  font-size: min(0.88vw, 1.35svh);
-  width: 36em;
-  height: 24em;
+  width: min(39vw, 61svh);
+  aspect-ratio: 15 / 13;
+  perspective: 1100px;
   pointer-events: none;
   animation: appear 0.95s ease-out;
 }
-.machine,
-.lid,
-.deck {
-  transform-style: preserve-3d;
+.emblem, .emblem img {
   position: absolute;
   inset: 0;
-}
-.machine {
-  transform: rotateZ(-10deg) rotateX(-14deg) rotateY(-142deg);
-  will-change: transform;
-}
-.lid,
-.deck {
-  transform-origin: 50% 100%;
-}
-.lid {
-  transform: rotateX(16deg);
-  border-radius: 1.1em;
-  background: #68686a;
-  box-shadow: 0 0 0 0.1em #353539;
-}
-.back,
-.screen {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  backface-visibility: hidden;
-  display: grid;
-  place-items: center;
-}
-.back {
-  transform: rotateY(180deg) translateZ(0.23em);
-  background: #85878c;
-  box-shadow:
-    inset 0 0 0.1em 0.07em #f2f2f2,
-    inset 0.15em 0.15em 0.3em #dedddd,
-    inset -1em -3em 7em #25272d80,
-    inset 7em 6em 11em #ffffff33,
-    0 0.13em 0.04em #222;
-}
-.back img {
-  width: 17%;
-  opacity: 0.94;
-  filter: drop-shadow(0 0.12em 0.05em #ffffff66);
-}
-.screen {
-  transform: translateZ(0.15em);
-  background: #111;
-  padding: 0.6em 0.6em 0.95em;
-  box-shadow: 0 0 0 0.1em #aaa;
-}
-.mountain {
-  background: center/cover url(art/photo8.webp);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font:
-    5.6em Georgia,
-    serif;
   width: 100%;
   height: 100%;
-  letter-spacing: 0;
-  border-radius: 0.1em;
 }
-.deck {
-  transform: rotateX(-90deg);
-  background: #98999e;
-  border-radius: 0.85em;
-  box-shadow:
-    inset 0 0 0.2em #fff,
-    0 -0.1em #444,
-    0 -0.35em #666,
-    0 -0.53em #252527;
+.emblem {
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
 }
-.keys {
+.emblem img {
+  object-fit: contain;
+}
+.panorama {
   position: absolute;
-  inset: 43% 5% 8%;
-  border-radius: 0.5em;
-  background: #55565a;
+  inset: 8% var(--gutter) 17%;
   display: grid;
-  grid-template-columns: repeat(14, 1fr);
-  gap: 0.17em;
-  padding: 0.24em;
-}
-.keys b {
-  border-radius: 0.24em;
-  background: #151517;
-  box-shadow:
-    0 -0.09em black,
-    inset 0 0.04em #777;
-}
-.keys b:nth-child(5) {
-  grid-column: span 6;
-}
-.pad {
-  position: absolute;
-  inset: 3% 29% 60%;
-  box-shadow: 0 0 0 0.075em #555;
-  border-radius: 0.5em;
-}
-.edge {
-  position: absolute;
-  top: 3%;
-  bottom: 3%;
-  left: 0;
-  width: 0.75em;
-  transform-origin: left;
-  transform: rotateY(90deg);
-  background: #58595b;
-  border-radius: 0.3em;
-}
-.edge:before {
-  content: '';
-  display: block;
-  width: 0.4em;
-  height: 1.3em;
-  border-radius: 0.2em;
-  background: black;
-  margin: 17em auto 0;
-  box-shadow:
-    0 1.8em black,
-    0 3.4em black;
+  place-items: center;
+  background: center / cover url(art/photo8.webp);
+  color: white;
+  font: min(20vw, 28svh)/1 Georgia, serif;
+  letter-spacing: -.035em;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
 }
 .wrap {
   padding: clamp(65px, 7.6vw, 156px) var(--gutter);
@@ -700,8 +602,9 @@ footer.wrap {
     transform: translateY(-3.75px) rotate(-45deg);
   }
   .scene {
-    font-size: min(1.56vw, 1.02svh);
-    top: 39%;
+    width: min(73vw, 39svh);
+    top: 50%;
+    translate: 0 -50%;
   }
   h1 {
     top: 31%;
@@ -777,8 +680,8 @@ footer.wrap {
 }
 @media (max-height: 675px) and (max-width: 760px) {
   .scene {
-    font-size: min(1.29vw, 1svh);
-    top: 39%;
+    top: 47%;
+    width: min(66vw, 35svh);
   }
   h1 {
     top: 25%;
@@ -826,6 +729,6 @@ footer.wrap {
 }
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
   .scene {
-    font-size: 1.04vw;
+    width: 45vw;
   }
 }

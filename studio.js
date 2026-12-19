@@ -3,9 +3,9 @@ const all = (selector) => [...document.querySelectorAll(selector)]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const narrow = matchMedia('(max-width:760px)')
 const title = $('h1')
-const machine = $('.machine')
-const laptop = $('.scene')
-const lid = $('.lid')
+const emblem = $('.emblem')
+const pieces = all('.emblem img')
+const panorama = $('.panorama')
 const intro = $('.intro')
 const hero = $('.hero')
 const caption = $('.footline')
@@ -21,24 +21,27 @@ for (const letter of word) {
   title.append(span)
 }
 
-for (let key = 0; key < 79; key++) $('.keys').append(document.createElement('b'))
-
 let progress = 0
-let offset = 0
-let zoom = 1
 let mouseX = 0
 let mouseY = 0
 let pending = false
+
 function paint() {
   pending = false
   const t = progress * progress * (3 - 2 * progress)
-  const tilt = 1 - t
-  const scale = 1 + (zoom - 1) * t
-  const roll = (-10 + mouseY * 3) * tilt
-  const pitch = (-11 + mouseY * 5) * tilt - 3
-  const yaw = (-143 + mouseX * 9) * tilt
-  machine.style.transform = `translateY(${offset * t}px) scale(${scale}) rotateZ(${roll}deg) rotateX(${pitch}deg) rotateY(${yaw}deg)`
-  lid.style.transform = 'rotateX(' + (16 + mouseY * 3) * tilt + 'deg)'
+  const tilt = reduced.matches ? 0 : 1 - t
+  emblem.style.transform = `rotateX(${-mouseY * tilt * 12}deg) rotateY(${mouseX * tilt * 16}deg)`
+  pieces[0].style.transform = `translate(${-90 * t}%, ${115 * t}%) rotate(${-25 * t}deg)`
+  pieces[1].style.transform = `translate(${20 * t}%, ${-130 * t}%) rotate(${20 * t}deg)`
+  pieces[2].style.transform = `translate(${105 * t}%, ${40 * t}%) rotate(${50 * t}deg)`
+  emblem.style.opacity = clamp((0.82 - progress) * 3)
+  // Open a diagonal slit between the two strokes of the mark.
+  const opening = clamp((progress - 0.21) / 0.76)
+  const edge = (1 - opening) * 50
+  const slant = 12 * Math.sin(Math.PI * opening)
+  panorama.style.clipPath = `polygon(${edge + slant}% 0, ${100 - edge + slant}% 0, ${100 - edge - slant}% 100%, ${edge - slant}% 100%)`
+  panorama.style.opacity = clamp(opening * 4)
+  panorama.style.transform = `scale(${0.58 + opening * 0.42})`
   title.style.opacity = caption.style.opacity = clamp(1 - progress * 2.8)
   caption.style.visibility = progress > 0.36 ? 'hidden' : 'visible'
   feature.style.visibility = progress > 0.76 ? 'visible' : 'hidden'
@@ -49,9 +52,11 @@ function schedule() {
   pending = true
 }
 function scrollHero() {
-  progress = reduced.matches
+  const next = reduced.matches
     ? 0
     : clamp(scrollY / Math.max(1, (intro.offsetHeight - hero.offsetHeight) * 0.86))
+  if (progress === next) return
+  progress = next
   schedule()
 }
 function measure() {
@@ -60,9 +65,8 @@ function measure() {
   title.style.setProperty('--fit', (w * 0.915) / title.offsetWidth)
   const letterHeight = narrow.matches ? Math.min(w * 0.31, h * 0.19) : Math.min(w * 0.285, h * 0.46)
   title.style.setProperty('--tall', letterHeight / (0.174 * w))
-  offset = h * 0.425 - laptop.offsetTop - laptop.offsetHeight / 2
-  zoom = Math.min((w * 0.77) / laptop.offsetWidth, (h * 0.65) / laptop.offsetHeight)
   scrollHero()
+  schedule()
 }
 window.addEventListener('resize', measure)
 window.addEventListener('scroll', scrollHero, { passive: true })
@@ -75,12 +79,20 @@ hero.addEventListener('pointermove', (event) => {
 })
 measure()
 document.fonts.ready.then(measure)
-if (!reduced.matches) {
-  lid.animate([{ transform: 'rotateX(80deg)' }, { transform: 'rotateX(16deg)' }], {
-    duration: 1200,
-    easing: 'cubic-bezier(.16,.75,.25,1)',
-  })
+if (!reduced.matches && scrollY === 0) {
+  const starts = ['translate(-18%, 22%)', 'translate(10%, -24%)', 'translate(22%, -6%)']
+  const arrivals = pieces.map((piece, index) =>
+    piece.animate([{ transform: starts[index] }, { transform: 'none' }], {
+      duration: 950,
+      easing: 'cubic-bezier(.18,.84,.2,1)',
+    }),
+  )
+  window.addEventListener('scroll', () => arrivals.forEach(animation => animation.cancel()), { once: true })
 }
+hero.addEventListener('pointerleave', () => {
+  mouseX = mouseY = 0
+  schedule()
+})
 const toggle = $('.toggle')
 const closeMenu = () => toggle.setAttribute('aria-expanded', 'false')
 toggle.onclick = () => toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true')
