@@ -5,12 +5,7 @@ const narrow = matchMedia('(max-width:760px)')
 const title = $('h1')
 const emblem = $('.emblem')
 const knot = $('.emblem img')
-const panorama = $('.panorama')
-const intro = $('.intro')
 const hero = $('.hero')
-const caption = $('.footline')
-const feature = $('.feature')
-const clamp = (value) => Math.max(0, Math.min(1, value))
 const word = title.textContent
 title.replaceChildren()
 title.setAttribute('aria-label', word)
@@ -21,37 +16,25 @@ for (const letter of word) {
   title.append(span)
 }
 
-let progress = 0
+let rise = 0
 let mouseX = 0
 let mouseY = 0
 let pending = false
 
 function paint() {
   pending = false
-  const t = progress * progress * (3 - 2 * progress)
-  const tilt = reduced.matches ? 0 : 1 - t
-  emblem.style.transform = `rotateX(${-mouseY * tilt * 12}deg) rotateY(${mouseX * tilt * 16}deg)`
-  knot.style.transform = `rotate(${t * 105}deg) scale(${1 + t * 1.55})`
-  emblem.style.opacity = clamp((0.71 - progress) * 2.6)
-  const opening = clamp((progress - 0.17) / 0.79)
-  panorama.style.clipPath = `circle(${opening * 72}% at 50% 50%)`
-  panorama.style.opacity = clamp(opening * 4)
-  panorama.style.transform = `scale(${0.58 + opening * 0.42})`
-  title.style.opacity = caption.style.opacity = clamp(1 - progress * 2.8)
-  caption.style.visibility = progress > 0.36 ? 'hidden' : 'visible'
-  feature.style.visibility = progress > 0.76 ? 'visible' : 'hidden'
-  feature.style.opacity = clamp((progress - 0.76) * 5)
+  const tiltX = reduced.matches ? 0 : -mouseY * 12
+  const tiltY = reduced.matches ? 0 : mouseX * 16
+  emblem.style.transform = `translateY(${-rise}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`
 }
 function schedule() {
   if (!pending) requestAnimationFrame(paint)
   pending = true
 }
 function scrollHero() {
-  const next = reduced.matches
-    ? 0
-    : clamp(scrollY / Math.max(1, (intro.offsetHeight - hero.offsetHeight) * 0.86))
-  if (progress === next) return
-  progress = next
+  const next = reduced.matches ? 0 : Math.min(hero.clientHeight, Math.max(0, scrollY)) * 0.94
+  if (rise === next) return
+  rise = next
   schedule()
 }
 function measure() {
@@ -75,11 +58,10 @@ hero.addEventListener('pointermove', (event) => {
 measure()
 document.fonts.ready.then(measure)
 if (!reduced.matches && scrollY === 0) {
-  const arrival = knot.animate(
+  knot.animate(
     [{ transform: 'scale(.62) rotate(-65deg)' }, { transform: 'none' }],
     { duration: 1200, easing: 'cubic-bezier(.18,.84,.2,1)' },
   )
-  window.addEventListener('scroll', () => arrival.cancel(), { once: true })
 }
 hero.addEventListener('pointerleave', () => {
   mouseX = mouseY = 0
@@ -161,21 +143,68 @@ function service(index) {
   if (index === 1) showCatalog()
 }
 const previews = $('#previews')
+const viewer = $('#viewer')
+const screen = $('.screen')
+let inView = false
+let paused = false
+let viewerPaused = false
+
+document.addEventListener('timeupdate', (event) => {
+  const video = event.target
+  if (video.matches('.sky video')) {
+    video.parentElement.classList.toggle('close-up', video.currentTime > 2.7 && video.currentTime < 6.7)
+  }
+}, true)
+function playback(root, running) {
+  root.classList.toggle('paused', !running)
+  const video = root.querySelector('video')
+  if (!video) return
+  if (!running) video.pause()
+  else video.play().catch(() => { /* Keep the poster if autoplay is unavailable. */ })
+}
+function syncMotion() {
+  const visible = !document.hidden && !reduced.matches
+  playback(previews, visible && inView && !paused && !viewer.open)
+  playback(screen, visible && viewer.open && !viewerPaused)
+}
 const observer = new IntersectionObserver(([entry]) => {
-  previews.classList.toggle('playing', entry.intersectionRatio >= 0.18)
+  inView = entry.intersectionRatio >= 0.18
+  previews.classList.toggle('playing', inView)
+  syncMotion()
 }, { threshold: 0.18 })
 observer.observe(previews)
+document.addEventListener('visibilitychange', syncMotion)
+reduced.addEventListener('change', syncMotion)
 $('.motion-control').onclick = (event) => {
-  const paused = previews.classList.toggle('paused')
+  paused = !paused
   event.currentTarget.setAttribute('aria-label', paused ? 'Включить анимацию' : 'Остановить анимацию')
+  syncMotion()
+}
+all('.window').forEach((card) => {
+  card.onclick = () => {
+    const scene = card.querySelector('.view').cloneNode(true)
+    scene.classList.remove('close-up')
+    $('#viewer-title').textContent = card.querySelector('.window-bar').textContent + ' · Демо'
+    $('#viewer a').hidden = !scene.querySelector('video')
+    screen.replaceChildren(scene)
+    viewerPaused = false
+    $('.playback').textContent = 'Пауза'
+    viewer.showModal()
+    syncMotion()
+  }
+})
+$('.playback').onclick = (event) => {
+  viewerPaused = !viewerPaused
+  event.currentTarget.textContent = viewerPaused ? 'Продолжить' : 'Пауза'
+  syncMotion()
+}
+$('.dismiss').onclick = () => viewer.close()
+viewer.onclose = () => {
+  syncMotion()
+  screen.replaceChildren()
 }
 group('.showcase > div:first-child .choices', service)
 group('.tabs', (index) => (index ? service(4) : $('.showcase .choices button[aria-pressed=true]').click()))
-$('.sneakers').onclick = () => {
-  $('.showcase .choices button:nth-child(2)').click()
-  $('#example a').focus({ preventScroll: true })
-  $('#example').scrollIntoView({ block: 'nearest' })
-}
 service(0)
 function compare(after) {
   $('#comparison').innerHTML = after

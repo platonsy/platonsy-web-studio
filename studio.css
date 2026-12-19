@@ -93,15 +93,10 @@ i:before {
   transform: rotate(135deg);
   margin-top: -0.25em;
 }
-.intro {
-  height: 175svh;
-  min-height: 830px;
-}
 .hero {
   height: 100svh;
   min-height: 490px;
-  position: sticky;
-  top: 0;
+  position: relative;
   overflow: clip;
 }
 .stage {
@@ -143,13 +138,6 @@ h1 span {
   line-height: 1.2;
   letter-spacing: -0.045em;
 }
-.feature {
-  position: absolute;
-  bottom: 5%;
-  left: 50%;
-  transform: translateX(-50%);
-  visibility: hidden;
-}
 .scene {
   position: absolute;
   width: min(39vw, 61svh);
@@ -174,19 +162,6 @@ h1 span {
 .emblem img {
   object-fit: contain;
   translate: -3.5% -1%;
-}
-.panorama {
-  position: absolute;
-  inset: 8% var(--gutter) 17%;
-  display: grid;
-  place-items: center;
-  background: center / cover url(art/photo8.webp);
-  color: white;
-  font: min(20vw, 28svh)/1 Georgia, serif;
-  letter-spacing: -.035em;
-  clip-path: inset(50%);
-  opacity: 0;
-  pointer-events: none;
 }
 .wrap {
   padding: clamp(65px, 7.6vw, 156px) var(--gutter);
@@ -357,104 +332,182 @@ h3 {
 .window-bar i {
   font-size: .8em;
 }
-.view {
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  color: white;
-  aspect-ratio: 1.97;
-  background: #141a1f;
-  border-radius: .5cqw;
-}
-.view img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.view b {
-  position: relative;
-}
-.mountains {
+.lunar {
   top: 1%;
   left: 1%;
   transform: rotate(-3deg);
 }
-.mountains b {
-  font: 15cqw/1 Georgia, serif;
-  letter-spacing: -.055em;
-  margin-bottom: 12cqw;
-}
-.sneakers {
+.music {
   right: 2%;
   bottom: 2%;
   width: 72%;
   transform: rotate(6deg);
 }
-.sneakers .view {
-  justify-items: start;
-  aspect-ratio: 2.16;
-  padding: 4cqw;
-  background: #c3061d;
-}
-.sneakers .view > img {
-  width: 74%;
-  right: -2%;
-  object-position: center 45%;
-}
-.sneakers b {
-  font: italic 13cqw/1 Anton, sans-serif;
-  letter-spacing: -.04em;
-}
-.sneakers .view > span:not(.mini-grid) {
-  position: relative;
-  padding: .55em 1.05em;
-  background: white;
-  color: var(--ink);
-  border-radius: 40px;
-  font-size: clamp(10px, 2cqw, 19px);
-  font-weight: 550;
-}
-.playing .mountains {
+.playing .lunar {
   animation: arrive-back .85s cubic-bezier(.16,.8,.25,1) backwards;
 }
-.playing .sneakers {
+.playing .music {
   animation: arrive-front .95s .09s cubic-bezier(.16,.8,.25,1) backwards;
 }
-.playing .mountains img:first-child {
-  animation: travel 10s ease-in-out infinite;
-  transform-origin: 65% 45%;
+.view {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 2;
+  text-align: left;
+  border-radius: .5cqw;
 }
-.playing .sneakers .view > img {
-  animation: product-in 2.3s .14s cubic-bezier(.2,.75,.25,1) backwards;
+.sky {
+  background: #050910;
+  color: white;
 }
-.mountains img:nth-child(2) {
-  opacity: 0;
+.sky video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.playing .mountains img:nth-child(2) {
-  animation: night 10s ease-in-out infinite;
-}
-.mini-grid {
+.sky-title, .sky-detail {
   position: absolute;
+  left: 6%;
+  top: 20%;
+  font: 14.7cqw/1 Georgia, serif;
+  letter-spacing: -.055em;
+}
+.sky-title small {
+  display: block;
+  font: 500 1.55cqw/1.6 Onest, sans-serif;
+  letter-spacing: .28em;
+}
+.sky-detail {
+  font-size: 8cqw;
+  opacity: 0;
+  top: 16%;
+}
+.sky.close-up .sky-title, .sky.close-up .sky-detail {
+  opacity: 0;
+  transform: translateY(-60%);
+}
+.sky.close-up .sky-detail {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sky-title, .sky-detail {
+  transition: transform .65s ease, opacity .52s;
+}
+.vinyl {
+  background: #e8e5db;
+  color: #171615;
+}
+.label, .vinyl-nav {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  font: 4cqw/1 Anton, sans-serif;
+  letter-spacing: -.02em;
+}
+.vinyl-nav {
+  inset: 7% 4% auto auto;
+  font: 600 1.7cqw/1 Onest, sans-serif;
+  letter-spacing: .07em;
+}
+.release, .sleeve, .disc {
+  display: block;
+  position: absolute;
+  width: 35%;
+  aspect-ratio: 1;
+  left: 32.5%;
+  top: 18%;
+}
+.release {
+  z-index: 1;
+  animation: select-record 7.5s cubic-bezier(.65,0,.25,1) infinite;
+}
+.sleeve {
+  background: #fa592f;
+  box-shadow: 0 2cqw 2cqw #2d1a122e, inset .3cqw 0 #ffffff45;
+  overflow: hidden;
+  text-align: center;
+  font: 11cqw/1.35 Anton, sans-serif;
+  letter-spacing: -.03em;
+}
+.left, .right {
+  color: #f3ebe1;
+  font: italic 12cqw/2.75 Georgia, serif;
+  letter-spacing: -.1em;
+  background: #233c50;
+  left: -6%;
+  animation: flip-left 7.5s cubic-bezier(.65,0,.25,1) infinite;
+  transform-origin: left;
+}
+.right {
+  left: 71%;
+  color: #19332d;
+  background: #9ea983;
+  transform-origin: right;
+  animation-name: flip-right;
+}
+.main-sleeve {
   inset: 0;
-  padding: 2.5cqw;
+  width: 100%;
+}
+.main-sleeve svg {
+  position: absolute;
+  width: 120%;
+  top: 29%;
+  left: -10%;
+}
+.disc {
+  width: 98%;
+  top: 1%;
+  left: 1%;
+  border-radius: 50%;
+  background: #111 url(art/disc.webp) center / cover;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: center;
-  gap: 1cqw;
-  background: #f4f3ef;
-  transform: translateY(102%);
+  place-items: center;
+  animation: slide-out 7.5s cubic-bezier(.6,0,.24,1) infinite;
 }
-.mini-grid img {
-  position: static;
-  aspect-ratio: .9;
-  height: auto;
-  min-width: 0;
+.disc span {
+  display: grid;
+  place-items: center;
+  width: 35%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fa592f;
+  color: #1c1716;
+  font: 5cqw/1 Anton, sans-serif;
+  animation: spin 2s linear infinite;
 }
-.playing .mini-grid {
-  animation: browse 10s cubic-bezier(.65,0,.2,1) infinite;
+@keyframes select-record {
+  0%, 14%, 92%, 100% { transform: none; }
+  32%, 75% { transform: translateX(-46%) scale(1.13); }
 }
+@keyframes flip-left {
+  0%, 13%, 93%, 100% { transform: none; }
+  30%, 76% { transform: perspective(75cqw) translateX(-86%) rotateY(60deg); }
+}
+@keyframes flip-right {
+  0%, 13%, 93%, 100% { transform: none; }
+  30%, 76% { transform: perspective(75cqw) translateX(86%) rotateY(-60deg); }
+}
+@keyframes slide-out {
+  0%, 25%, 82%, 100% { transform: none; }
+  43%, 69% { transform: translateX(86%); }
+}
+#viewer {
+  width: min(1000px, 95vw, 144svh);
+  max-width: 95vw;
+  border-radius: 12px;
+}
+#viewer::backdrop { background: #070809cc; }
+#viewer .frame-title { min-height: 52px; padding-block: 5px; }
+.dismiss { font-size: 28px; width: 42px; height: 42px; }
+.playback { min-height: 42px; padding-inline: 6px; }
+.screen { container-type: inline-size; }
+.paused .view * { animation-play-state: paused; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
 .motion-control {
   position: absolute;
   bottom: 0;
@@ -480,19 +533,8 @@ h3 {
   border-left: 10px solid;
   border-right: 0;
 }
-#previews.paused .view * { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .motion-control { display: none; }
-}
-@keyframes night {
-  0%, 32%, 89%, 100% { opacity: 0; }
-  47%, 74% { opacity: 1; }
-  30% { transform: scale(1.3); }
-  90% { transform: scale(1); }
-}
-@keyframes browse {
-  0%, 44%, 78%, 100% { transform: translateY(102%); }
-  54%, 68% { transform: translateY(0); }
+  .motion-control, .playback { display: none; }
 }
 @keyframes arrive-back {
   from { opacity: 0; transform: translate(-6%, 18%) rotate(-11deg) scale(.9); }
@@ -500,16 +542,9 @@ h3 {
 @keyframes arrive-front {
   from { opacity: 0; transform: translate(3%, 32%) rotate(16deg); }
 }
-@keyframes travel {
-  0%, 100% { transform: scale(1.02); }
-  55% { transform: scale(1.48); }
-}
-@keyframes product-in {
-  from { transform: translateX(12%) scale(1.28); }
-}
 @media (hover: hover) {
-  .mountains:hover { transform: translate(-1%, -4%) rotate(-1deg); }
-  .sneakers:hover { transform: translateY(-4%) rotate(2deg); }
+  .lunar:hover { transform: translate(-1%, -4%) rotate(-1deg); }
+  .music:hover { transform: translateY(-4%) rotate(2deg); }
 }
 .window:focus-visible {
   z-index: 1;
@@ -518,10 +553,8 @@ h3 {
 @media (max-width: 520px) {
   #previews { aspect-ratio: 1.14; }
   .window { width: 86%; }
-  .sneakers { width: 79%; }
-  .sneakers .view { aspect-ratio: 1.92; }
-  .mountains b { font-size: 18cqw; }
-  .sneakers b { font-size: 15cqw; }
+  .music { width: 79%; }
+  .music .view { aspect-ratio: 1.92; }
 }
 #example,
 #compare,
@@ -1022,12 +1055,6 @@ footer.wrap {
   }
   .footline p {
     font-size: 16px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .intro {
-    height: auto;
-    min-height: auto;
   }
 }
 

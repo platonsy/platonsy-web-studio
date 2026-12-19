@@ -27,24 +27,20 @@
       <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Меню"></button>
     </header>
     <main>
-      <div class="intro">
-        <section class="hero">
-          <div class="stage">
-            <h1>PLATONSY</h1>
-            <div class="panorama" aria-hidden="true">ALTA</div>
-            <div class="scene" aria-hidden="true">
-              <div class="emblem">
-                <img src="art/knot.webp" alt="" fetchpriority="high" />
-              </div>
+      <section class="hero">
+        <div class="stage">
+          <h1>PLATONSY</h1>
+          <div class="scene" aria-hidden="true">
+            <div class="emblem">
+              <img src="art/knot.webp" alt="" fetchpriority="high" />
             </div>
           </div>
-          <div class="footline">
-            <p>Создаём сайты, интернет-магазины<br />и Telegram-ботов для бизнеса.</p>
-            <a class="pill" href="#work">Смотреть работы <i class="down"></i></a>
-          </div>
-          <a class="feature pill black" href="booking/">Открыть демо ALTA <i></i></a>
-        </section>
-      </div>
+        </div>
+        <div class="footline">
+          <p>Создаём сайты, интернет-магазины<br />и Telegram-ботов для бизнеса.</p>
+          <a class="pill" href="#work">Смотреть работы <i class="down"></i></a>
+        </div>
+      </section>
       <section class="wrap split" id="about">
         <h2>О студии</h2>
         <div>
@@ -123,24 +119,33 @@
             <a href="https://t.me/vmziks" class="text-link">Обсудить задачу <i></i></a>
           </div>
           <div id="previews">
-            <a class="window mountains" href="booking/" aria-label="Открыть демо ALTA, горные прогулки">
-              <span class="window-bar">Прогулки в горах <i></i></span>
-              <span class="view">
-                <img src="art/photo8.webp" alt="" />
-                <img loading="lazy" src="art/photo12.webp" alt="" />
-                <b>ALTA</b>
+            <button class="window lunar" aria-label="Увеличить анимацию сайта планетария" aria-haspopup="dialog">
+              <span class="window-bar">Сайт планетария <i></i></span>
+              <span class="view sky" aria-hidden="true">
+                <video muted loop playsinline preload="none" poster="art/luna.webp" src="art/luna.mp4"></video>
+                <span class="sky-title"><small>ПЛАНЕТАРИЙ</small>LUNA</span>
+                <span class="sky-detail">Лунные моря</span>
               </span>
-            </a>
-            <button class="window sneakers" aria-label="Открыть каталог FORM в портфолио">
-              <span class="window-bar">Демо-магазин <i></i></span>
-              <span class="view">
-                <img loading="lazy" src="art/photo0.webp" alt="" />
-                <b>FORM</b>
-                <span>Открыть каталог</span>
-                <span class="mini-grid" aria-hidden="true">
-                  <img loading="lazy" src="art/photo2.webp" alt="" />
-                  <img loading="lazy" src="art/photo4.webp" alt="" />
-                  <img loading="lazy" src="art/photo6.webp" alt="" />
+            </button>
+            <button class="window music" aria-label="Увеличить анимацию каталога винила" aria-haspopup="dialog">
+              <span class="window-bar">Каталог винила <i></i></span>
+              <span class="view vinyl" aria-hidden="true">
+                <span class="label">SIDE A</span>
+                <span class="vinyl-nav">КОЛЛЕКЦИЯ  /  03</span>
+                <span class="sleeve left">wave</span>
+                <span class="sleeve right">echo</span>
+                <span class="release">
+                  <span class="disc"><span>33</span></span>
+                  <span class="sleeve main-sleeve">
+                    PULSE
+                    <svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="3">
+                      <path d="M0 29 Q21 75 50 29 T100 29" />
+                      <path d="M0 35 Q21 81 50 35 T100 35" />
+                      <path d="M0 41 Q21 87 50 41 T100 41" />
+                      <path d="M0 47 Q21 93 50 47 T100 47" />
+                      <path d="M0 53 Q21 99 50 53 T100 53" />
+                    </svg>
+                  </span>
                 </span>
               </span>
             </button>
@@ -260,6 +265,17 @@
         </div>
       </section>
     </main>
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <div class="frame-title">
+        <span id="viewer-title"></span>
+        <button aria-label="Закрыть" class="dismiss">×</button>
+      </div>
+      <div class="screen"></div>
+      <div class="frame-title">
+        <button class="playback">Пауза</button>
+        <a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener">Карта Луны · NASA / SVS <i></i></a>
+      </div>
+    </dialog>
     <footer class="wrap dark" id="contact">
       <h2>Обсудим проект?</h2>
       <div class="links">
