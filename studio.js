@@ -104,12 +104,12 @@ const services = [
   ],
   [
     'Редизайн и доработка',
-    'Найдём лишние шаги между первым экраном и заказом. Посмотрите, как меняется запись, когда посетитель может сразу выбрать дату.',
+    'Сравните две версии страницы прогулки. Раньше за расписанием приходилось звонить. Теперь можно выбрать дату и время прямо на сайте.',
     '#compare',
   ],
   [
     'Карточки и графика',
-    'Оформим карточки для Ozon и Wildberries. Покажем детали товара, доступные размеры и варианты использования.',
+    'Оформим карточки для Ozon и Wildberries. Покажем товар крупно и вынесем размеры на обложку. Листайте, чтобы сравнить три варианта оформления.',
     '#graphic',
   ],
   [
@@ -206,38 +206,127 @@ viewer.onclose = () => {
 group('.showcase > div:first-child .choices', service)
 group('.tabs', (index) => (index ? service(4) : $('.showcase .choices button[aria-pressed=true]').click()))
 service(0)
-function compare(after) {
-  $('#comparison').innerHTML = after
-    ? '<h3>Онлайн-запись</h3><label>Выберите дату <input type="date" /></label>'
-    : '<h3>Контакты в подвале</h3><p>Чтобы выбрать дату, нужно позвонить.</p>'
-  if (after) {
-    const today = new Date()
-    today.setMinutes(today.getMinutes() - today.getTimezoneOffset())
-    $('#comparison input').min = today.toISOString().slice(0, 10)
-  }
-  reveal($('#comparison'))
+const oldTour = $('.old-tour')
+const newTour = $('.new-tour')
+const versions = all('.version button')
+const datePicker = $('.tour-picker')
+const tourStart = $('.tour-start')
+const tourResult = $('.tour-result')
+
+function setTourVersion(after) {
+  versions[0].setAttribute('aria-pressed', !after)
+  versions[1].setAttribute('aria-pressed', after)
+  oldTour.inert = after
+  newTour.inert = !after
+  if (!after) closeDates()
 }
-group('#compare .choices', compare)
-compare(false)
+versions[0].onclick = () => setTourVersion(false)
+versions[1].onclick = () => setTourVersion(true)
+
+function selectOption(row, choice) {
+  for (const option of row.children) option.setAttribute('aria-pressed', option === choice)
+}
+for (const row of all('.tour-options [role=group]')) {
+  row.onclick = (event) => {
+    if (event.target.matches('button')) selectOption(row, event.target)
+  }
+}
+function openDates() {
+  const days = $('#days')
+  days.replaceChildren()
+  const date = new Date()
+  for (let i = 0; i < 3; i++) {
+    date.setDate(date.getDate() + 1)
+    const button = document.createElement('button')
+    button.textContent = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
+    days.append(button)
+  }
+  selectOption(days, days.firstElementChild)
+  selectOption($('#times'), $('#times button'))
+  $('.tour-intro').hidden = tourResult.hidden = true
+  datePicker.hidden = $('.tour-options').hidden = false
+  reveal(datePicker)
+  days.firstElementChild.focus({ preventScroll: true })
+}
+function closeDates() {
+  datePicker.hidden = true
+  $('.tour-intro').hidden = false
+  if (!newTour.inert) tourStart.focus({ preventScroll: true })
+}
+tourStart.onclick = openDates
+$('.tour-back').onclick = closeDates
+datePicker.onkeydown = (event) => {
+  if (event.key === 'Escape') closeDates()
+}
+$('.tour-confirm').onclick = () => {
+  const day = $('#days [aria-pressed=true]').textContent
+  const time = $('#times [aria-pressed=true]').textContent
+  $('.tour-options').hidden = true
+  tourResult.hidden = false
+  $('.tour-result b').textContent = day + ' в ' + time
+  reveal(tourResult)
+  $('.tour-result button').focus({ preventScroll: true })
+}
+$('.tour-result button').onclick = openDates
+
+const posters = all('.poster')
+let currentPoster = 0
+function movePoster(direction) {
+  currentPoster = (currentPoster + direction + posters.length) % posters.length
+  posters.forEach((poster, index) => {
+    const offset = (index - currentPoster + posters.length) % posters.length
+    poster.disabled = offset === 0
+    poster.dataset.slot = ['center', 'right', 'left'][offset]
+  })
+  const number = String(currentPoster + 1).padStart(2, '0')
+  $('.poster-nav span').textContent = 'Демо · ' + number + ' / ' + String(posters.length).padStart(2, '0')
+}
+posters.forEach((poster, index) => {
+  poster.onclick = () => movePoster(index - currentPoster)
+})
+$('.poster-nav button:first-child').onclick = () => movePoster(-1)
+$('.poster-nav button:last-child').onclick = () => movePoster(1)
+$('#graphic').onkeydown = (event) => {
+  if (event.key === 'ArrowLeft') movePoster(-1)
+  if (event.key === 'ArrowRight') movePoster(1)
+}
+
+function openServiceLink() {
+  const button = all('.showcase .choices button[id]').find(el => '#' + el.id === location.hash)
+  if (!button) return
+  $('.tabs button').click()
+  button.click()
+  $('.tabs').scrollIntoView({ behavior: 'instant' })
+}
+window.addEventListener('hashchange', openServiceLink)
+openServiceLink()
+
 group('.views', (index) => {
   all('.case-images > *').forEach((panel, i) => {
     panel.hidden = index !== i
     if (!panel.hidden) reveal(panel)
   })
 })
-const gallery = $('.case-images')
-let touchStart
-gallery.addEventListener('touchstart', (e) => {
-  touchStart = e.touches.length === 1 ? e.touches[0] : null
-}, { passive: true })
-gallery.addEventListener('touchend', (e) => {
-  if (!touchStart) return
-  const end = e.changedTouches[0]
-  const dx = end.clientX - touchStart.clientX
-  if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(end.clientY - touchStart.clientY)) return
+function onSwipe(node, change) {
+  let start
+  node.addEventListener('touchstart', (event) => {
+    start = event.touches.length === 1 ? event.touches[0] : null
+  }, { passive: true })
+  node.addEventListener('touchend', (event) => {
+    if (!start) return
+    const end = event.changedTouches[0]
+    const dx = end.clientX - start.clientX
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) {
+      change(-Math.sign(dx))
+    }
+    start = null
+  })
+}
+onSwipe($('.posters'), movePoster)
+onSwipe($('.case-images'), (step) => {
   const views = all('.views button')
   const current = views.indexOf($('.views [aria-pressed=true]'))
-  views[(current - Math.sign(dx) + views.length) % views.length].click()
+  views[(current + step + views.length) % views.length].click()
 })
 const handover = all('.deliver p').map((p) => p.textContent)
 const botHandover = [
