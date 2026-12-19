@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><path fill="#111" d="M0 40 14 0h10L10 40zm15 0L29 0h10L25 40zm19-14L43 0h3c17 0 9 26-8 26z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -30 64 60">
+  <g fill="none" stroke="#111" stroke-width="7" transform="rotate(16)">
+    <path id="loop" d="M-8 3C-16 28 4 36 10 18C12 11 11 3 7-4"/>
+    <use href="#loop" transform="rotate(120)"/>
+    <use href="#loop" transform="rotate(240)"/>
+  </g>
+</svg>

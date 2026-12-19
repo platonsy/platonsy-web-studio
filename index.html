@@ -6,7 +6,7 @@
     <title>PLATONSY WEB STUDIO — сайты и Telegram-боты</title>
     <meta
       name="description"
-      content="Сайты, интернет-магазины и Telegram-боты для бизнеса. Посмотрите проекты Платона, попробуйте демо и узнайте стоимость разработки."
+      content="Сайты, интернет-магазины и Telegram-боты для бизнеса. Посмотрите проекты Платона, попробуйте демо и обсудите задачу со студией."
     />
     <link rel="icon" href="art/mark.svg" />
     <link rel="preload" href="art/anton.ttf" as="font" type="font/ttf" crossorigin />
@@ -18,7 +18,7 @@
     <header>
       <a class="brand" href="#top"><img src="art/mark.svg" alt="" />PLATONSY<br />WEB STUDIO</a>
       <nav id="menu">
-        <a href="#about">О студии</a><a href="#services">Услуги</a><a href="#work">Проекты</a
+        <a href="#about">О студии</a><a href="#work">Кейсы</a><a href="#services">Услуги</a
         ><a href="#process">Как работаем</a><a href="#faq">FAQ</a>
       </nav>
       <a class="pill black" href="https://t.me/vmziks" target="_blank" rel="noopener"
@@ -34,9 +34,7 @@
             <div class="panorama" aria-hidden="true">ALTA</div>
             <div class="scene" aria-hidden="true">
               <div class="emblem">
-                <img src="art/bar-left.webp" alt="" fetchpriority="high" />
-                <img src="art/bar-center.webp" alt="" fetchpriority="high" />
-                <img src="art/bowl.webp" alt="" fetchpriority="high" />
+                <img src="art/knot.webp" alt="" fetchpriority="high" />
               </div>
             </div>
           </div>
@@ -60,10 +58,59 @@
           </p>
         </div>
       </section>
+      <section class="wrap" id="work">
+        <div class="work-top">
+          <h2>Наши кейсы</h2>
+          <div class="choices">
+            <button aria-pressed="true">Все</button><button>Клиентские</button><button>Демо</button>
+          </div>
+        </div>
+        <div class="projects">
+          <article class="atelier">
+            <div class="case-info">
+              <small>Клиентский проект · Tilda</small>
+              <h3>CHILL24 Atelier</h3>
+              <p>Как помочь покупателю собрать комплект домашней одежды с телефона?</p>
+              <p>Обновили каталог и карточки моделей. Теперь можно сравнить ткани, выбрать вещи по отдельности и добавить их в корзину.</p>
+              <a class="pill black" href="https://chill24.ru/" target="_blank" rel="noopener">Открыть магазин <i></i></a>
+            </div>
+            <div class="case-gallery">
+              <div class="case-screen">
+                <div class="browser-strip">chill24.ru</div>
+                <div class="case-images">
+                  <img loading="lazy" src="art/chill-collection.webp" alt="Новая коллекция CHILL24 и выбор вещей для комплекта" />
+                  <img loading="lazy" src="art/chill-catalog.webp" alt="Каталог моделей CHILL24" hidden />
+                  <img loading="lazy" src="art/chill-home.webp" alt="Главная страница CHILL24 с рассказом Веры о бренде" hidden />
+                </div>
+              </div>
+              <div class="views" role="group" aria-label="Страницы CHILL24">
+                <button aria-pressed="true">Коллекция</button>
+                <button>Каталог</button>
+                <button>О бренде</button>
+              </div>
+            </div>
+          </article>
+          <a href="demo/"
+            ><div class="cover form"><img src="art/photo0.webp" alt="Красные кроссовки" /><b>FORM</b></div>
+            <h3>FORM <i></i></h3>
+            <small>Демо · Интернет-магазин</small>
+            <p>Подберите кроссовки по размеру, соберите корзину и оформите пробный заказ.</p></a
+          >
+          <a href="booking/"
+            ><div class="cover alta">
+              <img src="art/photo8.webp" alt="Озеро в Доломитовых Альпах" /><b>ALTA</b>
+            </div>
+            <h3>ALTA <i></i></h3>
+            <small>Демо · Путешествия</small>
+            <p>Выберите маршрут в горах, дату и число участников. Посмотрите расчёт стоимости поездки.</p></a
+          >
+        </div>
+      </section>
       <section class="wrap" id="services">
         <h2>Что создаём</h2>
         <div class="tabs">
-          <button aria-pressed="true">Сайты</button><button aria-pressed="false">Telegram-боты</button>
+          <button aria-pressed="true"><small>01</small>Сайты</button>
+          <button aria-pressed="false"><small>02</small>Telegram-боты</button>
         </div>
         <div class="showcase">
           <div>
@@ -73,10 +120,33 @@
             </div>
             <h3 id="service-title">Сайт для бизнеса</h3>
             <p id="description"></p>
-            <strong id="price"></strong>
             <a href="https://t.me/vmziks" class="text-link">Обсудить задачу <i></i></a>
           </div>
-          <div id="example">
+          <div id="previews">
+            <a class="window mountains" href="booking/" aria-label="Открыть демо ALTA, горные прогулки">
+              <span class="window-bar">Прогулки в горах <i></i></span>
+              <span class="view">
+                <img src="art/photo8.webp" alt="" />
+                <img loading="lazy" src="art/photo12.webp" alt="" />
+                <b>ALTA</b>
+              </span>
+            </a>
+            <button class="window sneakers" aria-label="Открыть каталог FORM в портфолио">
+              <span class="window-bar">Демо-магазин <i></i></span>
+              <span class="view">
+                <img loading="lazy" src="art/photo0.webp" alt="" />
+                <b>FORM</b>
+                <span>Открыть каталог</span>
+                <span class="mini-grid" aria-hidden="true">
+                  <img loading="lazy" src="art/photo2.webp" alt="" />
+                  <img loading="lazy" src="art/photo4.webp" alt="" />
+                  <img loading="lazy" src="art/photo6.webp" alt="" />
+                </span>
+              </span>
+            </button>
+            <button class="motion-control" aria-label="Остановить анимацию"></button>
+          </div>
+          <div id="example" hidden>
             <div class="frame-title">
               Демо-магазин FORM <a href="demo/">На весь экран <i></i></a>
             </div>
@@ -102,36 +172,6 @@
           </div>
         </div>
       </section>
-      <section class="wrap" id="work">
-        <div class="work-top">
-          <h2>Проекты</h2>
-          <div class="choices">
-            <button aria-pressed="true">Все</button><button>Клиентские</button><button>Демо</button>
-          </div>
-        </div>
-        <div class="projects">
-          <a href="https://chill24.ru/" target="_blank" rel="noopener"
-            ><div class="cover chill"><img src="art/chill.webp" alt="Каталог одежды CHILL24" /></div>
-            <h3>CHILL24 Atelier <i></i></h3>
-            <small>Клиентский проект · Tilda</small>
-            <p>Обновили каталог бренда одежды и адаптировали карточки товаров для смартфонов.</p></a
-          >
-          <a href="demo/"
-            ><div class="cover form"><img src="art/photo0.webp" alt="Красные кроссовки" /><b>FORM</b></div>
-            <h3>FORM <i></i></h3>
-            <small>Демо · Интернет-магазин</small>
-            <p>Подберите кроссовки по размеру, соберите корзину и оформите пробный заказ.</p></a
-          >
-          <a href="booking/"
-            ><div class="cover alta">
-              <img src="art/photo8.webp" alt="Озеро в Доломитовых Альпах" /><b>ALTA</b>
-            </div>
-            <h3>ALTA <i></i></h3>
-            <small>Демо · Путешествия</small>
-            <p>Выберите маршрут в горах, дату и число участников. Посмотрите расчёт стоимости поездки.</p></a
-          >
-        </div>
-      </section>
       <section class="wrap dark" id="process">
         <h2>Как работаем</h2>
         <div class="split">
@@ -141,7 +181,7 @@
               <summary>Обсуждаем задачу</summary>
               <p>
                 На примере демо FORM. Покупатель хочет быстро найти кроссовки своего размера. Определяем, что
-                нужно для заказа, и согласуем объём работ, цену и сроки.
+                нужно для заказа, и согласуем объём работ и сроки.
               </p>
             </details>
             <details name="step">
@@ -169,18 +209,27 @@
         </div>
       </section>
       <section class="wrap split">
-        <h2>После запуска</h2>
+        <div>
+          <h2>После запуска</h2>
+          <div class="choices" id="handover">
+            <button aria-pressed="true">Сайт</button>
+            <button>Telegram-бот</button>
+          </div>
+        </div>
         <div class="deliver">
           <h3>Доступы</h3>
           <p>Передаём доступ к сайту и подключённым сервисам.</p>
           <h3>Инструкция</h3>
-          <p>Показываем на вашем проекте, как заменить фото, обновить цену и проверить заявку.</p>
+          <p>Показываем на вашем проекте, как заменить фото, изменить описание товара и проверить заявку.</p>
           <h3>Домен и поддержка</h3>
           <p>Уточняем даты продления домена и хостинга. По запросу берём на себя обновления и доработки.</p>
         </div>
       </section>
       <section class="wrap split" id="faq">
-        <h2>Частые<br />вопросы</h2>
+        <div>
+          <h2>Частые<br />вопросы</h2>
+          <a class="text-link" href="https://t.me/vmziks">Задать свой вопрос <i></i></a>
+        </div>
         <div>
           <details>
             <summary>Что нужно для старта?</summary>
@@ -190,10 +239,9 @@
             </p>
           </details>
           <details>
-            <summary>Сколько стоит сайт и какие сроки?</summary>
+            <summary>Когда можно запустить сайт?</summary>
             <p>
-              Лендинг до четырёх блоков с вашими материалами стоит от 3 000 ₽. Точную цену и сроки согласуем
-              до начала работ. Домен, хостинг и платные сервисы оплачиваются отдельно.
+              Сначала определим, какие страницы и функции нужны к запуску. Если сайт нужен к открытию магазина или старту продаж, скажите об этом сразу. Составим план с учётом этой даты.
             </p>
           </details>
           <details>
@@ -229,7 +277,7 @@
 Задача — …
 Нужные функции — …
 Материалы — …
-Сроки и бюджет — …</textarea
+Желаемая дата запуска — …</textarea
       >
       <div class="bottom">
         <span>© PLATONSY WEB STUDIO</span><a href="#top">Наверх <i></i></a>

@@ -4,7 +4,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const narrow = matchMedia('(max-width:760px)')
 const title = $('h1')
 const emblem = $('.emblem')
-const pieces = all('.emblem img')
+const knot = $('.emblem img')
 const panorama = $('.panorama')
 const intro = $('.intro')
 const hero = $('.hero')
@@ -31,15 +31,10 @@ function paint() {
   const t = progress * progress * (3 - 2 * progress)
   const tilt = reduced.matches ? 0 : 1 - t
   emblem.style.transform = `rotateX(${-mouseY * tilt * 12}deg) rotateY(${mouseX * tilt * 16}deg)`
-  pieces[0].style.transform = `translate(${-90 * t}%, ${115 * t}%) rotate(${-25 * t}deg)`
-  pieces[1].style.transform = `translate(${20 * t}%, ${-130 * t}%) rotate(${20 * t}deg)`
-  pieces[2].style.transform = `translate(${105 * t}%, ${40 * t}%) rotate(${50 * t}deg)`
-  emblem.style.opacity = clamp((0.82 - progress) * 3)
-  // Open a diagonal slit between the two strokes of the mark.
-  const opening = clamp((progress - 0.21) / 0.76)
-  const edge = (1 - opening) * 50
-  const slant = 12 * Math.sin(Math.PI * opening)
-  panorama.style.clipPath = `polygon(${edge + slant}% 0, ${100 - edge + slant}% 0, ${100 - edge - slant}% 100%, ${edge - slant}% 100%)`
+  knot.style.transform = `rotate(${t * 105}deg) scale(${1 + t * 1.55})`
+  emblem.style.opacity = clamp((0.71 - progress) * 2.6)
+  const opening = clamp((progress - 0.17) / 0.79)
+  panorama.style.clipPath = `circle(${opening * 72}% at 50% 50%)`
   panorama.style.opacity = clamp(opening * 4)
   panorama.style.transform = `scale(${0.58 + opening * 0.42})`
   title.style.opacity = caption.style.opacity = clamp(1 - progress * 2.8)
@@ -80,14 +75,11 @@ hero.addEventListener('pointermove', (event) => {
 measure()
 document.fonts.ready.then(measure)
 if (!reduced.matches && scrollY === 0) {
-  const starts = ['translate(-18%, 22%)', 'translate(10%, -24%)', 'translate(22%, -6%)']
-  const arrivals = pieces.map((piece, index) =>
-    piece.animate([{ transform: starts[index] }, { transform: 'none' }], {
-      duration: 950,
-      easing: 'cubic-bezier(.18,.84,.2,1)',
-    }),
+  const arrival = knot.animate(
+    [{ transform: 'scale(.62) rotate(-65deg)' }, { transform: 'none' }],
+    { duration: 1200, easing: 'cubic-bezier(.18,.84,.2,1)' },
   )
-  window.addEventListener('scroll', () => arrivals.forEach(animation => animation.cancel()), { once: true })
+  window.addEventListener('scroll', () => arrival.cancel(), { once: true })
 }
 hero.addEventListener('pointerleave', () => {
   mouseX = mouseY = 0
@@ -120,54 +112,70 @@ function reveal(node) {
 const services = [
   [
     'Сайт для бизнеса',
-    'Расскажем о вашей услуге и добавим форму заявки. Цена за лендинг до четырёх блоков с вашими текстами и фото. Попробуйте витрину магазина прямо здесь.',
-    'от 3 000 ₽',
-    '#example',
+    'Покажем ваши услуги и примеры работ. Клиент сможет выбрать подходящий вариант и оставить заявку с телефона.',
+    '#previews',
   ],
   [
     'Интернет-магазин',
-    'Соберём каталог с фильтрами, карточками и корзиной. Каталог без оформления заказа стоит от 6 000 ₽.',
-    'от 8 000 ₽',
+    'Настроим каталог и корзину. Попробуйте сами — выберите размер, добавьте кроссовки в корзину и оформите пробный заказ.',
     '#example',
   ],
   [
     'Редизайн и доработка',
-    'Упростим путь к заказу и адаптируем страницы для телефона. Редизайн от 3 000 ₽, небольшие правки — от 1 000 ₽.',
-    'от 1 000 ₽',
+    'Найдём лишние шаги между первым экраном и заказом. Посмотрите, как меняется запись, когда посетитель может сразу выбрать дату.',
     '#compare',
   ],
   [
     'Карточки и графика',
     'Оформим карточки для Ozon и Wildberries. Покажем детали товара, доступные размеры и варианты использования.',
-    'По запросу',
     '#graphic',
   ],
   [
     'Telegram-боты и скрипты',
-    'Поможем принять запись, собрать данные для заказа и передать заявку администратору. Попробуйте учебный диалог.',
-    'По запросу',
+    'Бот уточнит услугу и удобное время, затем передаст заявку администратору. Попробуйте записаться в демо.',
     '#chat',
   ],
 ]
+const shop = $('#example iframe')
+function showCatalog() {
+  const doc = shop.contentDocument
+  const catalog = doc?.getElementById('catalog')
+  if (!catalog || $('#example').hidden) return
+  // Scroll only the embedded page so the portfolio stays in place.
+  shop.contentWindow.scrollTo({
+    top: catalog.offsetTop - doc.querySelector('header').offsetHeight,
+    behavior: 'instant',
+  })
+}
+shop.addEventListener('load', showCatalog, { once: true })
 function service(index) {
-  const [name, info, price, example] = services[index]
+  const [name, info, example] = services[index]
   $('#service-title').textContent = name
   $('#description').textContent = info
-  $('#price').textContent = price
+  reveal($('#service-title'))
+  reveal($('#description'))
   $('.showcase .choices').hidden = index === 4
   $('.showcase').classList.toggle('dark', index === 4)
   for (const item of all('.showcase > div:not(:first-child)')) item.hidden = item !== $(example)
-  reveal($(example))
-  if (index < 2) {
-    const frame = $('iframe')
-    const url = index === 1 ? 'demo/?embed#catalog' : 'demo/?embed'
-    if ((frame.dataset.target || frame.getAttribute('src')) !== url)
-      frame.contentWindow.location.replace(new URL(url, document.baseURI))
-    frame.dataset.target = url
-  }
+  if (index !== 0) reveal($(example))
+  if (index === 1) showCatalog()
+}
+const previews = $('#previews')
+const observer = new IntersectionObserver(([entry]) => {
+  previews.classList.toggle('playing', entry.intersectionRatio >= 0.18)
+}, { threshold: 0.18 })
+observer.observe(previews)
+$('.motion-control').onclick = (event) => {
+  const paused = previews.classList.toggle('paused')
+  event.currentTarget.setAttribute('aria-label', paused ? 'Включить анимацию' : 'Остановить анимацию')
 }
 group('.showcase > div:first-child .choices', service)
 group('.tabs', (index) => (index ? service(4) : $('.showcase .choices button[aria-pressed=true]').click()))
+$('.sneakers').onclick = () => {
+  $('.showcase .choices button:nth-child(2)').click()
+  $('#example a').focus({ preventScroll: true })
+  $('#example').scrollIntoView({ block: 'nearest' })
+}
 service(0)
 function compare(after) {
   $('#comparison').innerHTML = after
@@ -178,10 +186,41 @@ function compare(after) {
 group('#compare .choices', compare)
 compare(false)
 group('#work .choices', (filter) => {
-  all('.projects a').forEach((a, i) => {
+  all('.projects > *').forEach((a, i) => {
     a.hidden = filter === 1 ? i !== 0 : filter === 2 && i === 0
     if (!a.hidden) reveal(a)
   })
+})
+group('.views', (index) => {
+  all('.case-images img').forEach((image, i) => {
+    image.hidden = index !== i
+    if (!image.hidden) reveal(image)
+  })
+})
+const gallery = $('.case-images')
+let touchStart
+gallery.addEventListener('touchstart', (e) => {
+  touchStart = e.touches.length === 1 ? e.touches[0] : null
+}, { passive: true })
+gallery.addEventListener('touchend', (e) => {
+  if (!touchStart) return
+  const end = e.changedTouches[0]
+  const dx = end.clientX - touchStart.clientX
+  if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(end.clientY - touchStart.clientY)) return
+  const views = all('.views button')
+  const current = views.indexOf($('.views [aria-pressed=true]'))
+  views[(current - Math.sign(dx) + views.length) % views.length].click()
+})
+const handover = all('.deliver p').map((p) => p.textContent)
+const botHandover = [
+  'Передаём управление ботом и проверяем, кто может получать заявки.',
+  'Показываем, как менять список услуг и расписание. Вместе проходим пробную запись.',
+  'Объясняем, где работает бот и как обратиться за помощью, если изменится сценарий записи.',
+]
+group('#handover', (index) => {
+  $('.deliver h3:last-of-type').textContent = index ? 'Хостинг и поддержка' : 'Домен и поддержка'
+  all('.deliver p').forEach((p, i) => { p.textContent = index ? botHandover[i] : handover[i] })
+  reveal($('.deliver'))
 })
 function message(text, choices = [], next) {
   const bubble = document.createElement('div')
@@ -273,5 +312,5 @@ if ('IntersectionObserver' in window) {
     },
     { threshold: 0.07 },
   )
-  all('.wrap h2,.lead,.projects a,.deliver,#steps').forEach((node) => observer.observe(node))
+  all('.wrap h2,.lead,.projects > *,.deliver,#steps').forEach((node) => observer.observe(node))
 }
