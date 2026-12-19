@@ -1,356 +1,265 @@
-'use strict';
-
-const $ = selector => document.querySelector(selector);
-const all = selector => Array.from(document.querySelectorAll(selector));
-const root = document.documentElement;
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const motionButton = $('.motion');
-let paused = false;
-try { paused = localStorage.getItem('platonsy-motion') === 'off'; } catch { /* session only */ }
-const still = () => paused || reduceMotion.matches;
-
-function syncMotion() {
-  root.classList.toggle('paused', still());
-  motionButton.hidden = reduceMotion.matches;
-  motionButton.title = paused ? 'Включить анимации' : 'Приостановить анимации';
-  motionButton.setAttribute('aria-label', motionButton.title);
-  if (still()) all('.appear').forEach(el => el.classList.add('visible'));
-  drawKnot();
-  updatePosition();
+const $ = (selector) => document.querySelector(selector)
+const all = (selector) => [...document.querySelectorAll(selector)]
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const narrow = matchMedia('(max-width:760px)')
+const title = $('h1')
+const machine = $('.machine')
+const laptop = $('.scene')
+const lid = $('.lid')
+const intro = $('.intro')
+const hero = $('.hero')
+const caption = $('.footline')
+const feature = $('.feature')
+const clamp = (value) => Math.max(0, Math.min(1, value))
+const word = title.textContent
+title.replaceChildren()
+title.setAttribute('aria-label', word)
+for (const letter of word) {
+  const span = document.createElement('span')
+  span.textContent = letter
+  span.style.animationDelay = title.childElementCount * 0.045 + 's'
+  title.append(span)
 }
-motionButton.addEventListener('click', () => {
-  paused = !paused;
-  try { localStorage.setItem('platonsy-motion', paused ? 'off' : 'on'); } catch { /* session only */ }
-  syncMotion();
-});
-reduceMotion.addEventListener('change', syncMotion);
 
-const menu = $('.menu-toggle');
-const links = $('.navlinks');
-function showMenu(open) {
-  links.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
+for (let key = 0; key < 79; key++) $('.keys').append(document.createElement('b'))
+
+let progress = 0
+let offset = 0
+let zoom = 1
+let mouseX = 0
+let mouseY = 0
+let pending = false
+function paint() {
+  pending = false
+  const t = progress * progress * (3 - 2 * progress)
+  const tilt = 1 - t
+  const scale = 1 + (zoom - 1) * t
+  const roll = (-10 + mouseY * 3) * tilt
+  const pitch = (-11 + mouseY * 5) * tilt - 3
+  const yaw = (-143 + mouseX * 9) * tilt
+  machine.style.transform = `translateY(${offset * t}px) scale(${scale}) rotateZ(${roll}deg) rotateX(${pitch}deg) rotateY(${yaw}deg)`
+  lid.style.transform = 'rotateX(' + (16 + mouseY * 3) * tilt + 'deg)'
+  title.style.opacity = caption.style.opacity = clamp(1 - progress * 2.8)
+  caption.style.visibility = progress > 0.36 ? 'hidden' : 'visible'
+  feature.style.visibility = progress > 0.76 ? 'visible' : 'hidden'
+  feature.style.opacity = clamp((progress - 0.76) * 5)
 }
-menu.addEventListener('click', () => showMenu(!links.classList.contains('open')));
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) showMenu(false);
-});
-document.addEventListener('focusin', event => {
-  if (!event.target.closest('.topbar')) showMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && links.classList.contains('open')) {
-    showMenu(false);
-    menu.focus();
-  }
-});
-window.matchMedia('(max-width:950px)').addEventListener('change', () => showMenu(false));
-
-// The first sculpture stays in view until the visitor chooses the next one.
-const gallery = $('.gallery');
-const art = $('.hero-art');
-const forms = all('.form');
-let current = 0;
-function selectForm(delta) {
-  current = (current + delta + forms.length) % forms.length;
-  forms.forEach((form,i) => {
-    form.classList.toggle('active', i === current);
-    form.setAttribute('aria-hidden', String(i !== current));
-  });
-  $('.counter').firstChild.textContent = '0' + (current + 1) + ' ';
-  $('.art-name').textContent = forms[current].dataset.caption;
+function schedule() {
+  if (!pending) requestAnimationFrame(paint)
+  pending = true
 }
-$('.back').addEventListener('click', () => selectForm(-1));
-$('.next').addEventListener('click', () => selectForm(1));
-gallery.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    selectForm(event.key === 'ArrowLeft' ? -1 : 1);
-  }
-});
-let swipe;
-art.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  swipe = {x:event.clientX, y:event.clientY, id:event.pointerId};
-  art.setPointerCapture(event.pointerId);
-});
-art.addEventListener('pointercancel', () => {swipe = null;});
-art.addEventListener('pointerup', event => {
-  if (swipe?.id !== event.pointerId) return;
-  const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
-  if (Math.abs(dx) > 40 && Math.abs(dx) > 1.4 * Math.abs(dy)) selectForm(dx < 0 ? 1 : -1);
-  swipe = null;
-});
-
-const pointer = matchMedia('(hover:hover) and (pointer:fine)');
-all('[data-tilt]').forEach(piece => {
-  let frame = 0;
-  piece.addEventListener('pointermove', event => {
-    if (still() || !pointer.matches || frame) return;
-    frame = requestAnimationFrame(() => {
-      const rect = piece.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      piece.style.setProperty('--rx', -12 * y + 'deg');
-      piece.style.setProperty('--ry', 15 * x + 'deg');
-      frame = 0;
-    });
-  });
-  piece.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    piece.style.removeProperty('--rx');
-    piece.style.removeProperty('--ry');
-  });
-});
-
-const tasks = {
-  landing: ['#task-title','#task-price','#task-copy','#task-scope'].map(s => $(s).textContent),
-  shop: [
-    'Каталог или интернет-магазин', 'от 6 000 ₽',
-    'Соберём каталог с фотографиями, характеристиками и карточками товаров. Для магазина добавим корзину и оформление заказа.',
-    'От 6 000 ₽ за небольшой каталог, от 8 000 ₽ за интернет-магазин. Наполнение и интеграции обсудим отдельно.'
+function scrollHero() {
+  progress = reduced.matches
+    ? 0
+    : clamp(scrollY / Math.max(1, (intro.offsetHeight - hero.offsetHeight) * 0.86))
+  schedule()
+}
+function measure() {
+  const w = hero.clientWidth
+  const h = hero.clientHeight
+  title.style.setProperty('--fit', (w * 0.915) / title.offsetWidth)
+  const letterHeight = narrow.matches ? Math.min(w * 0.31, h * 0.19) : Math.min(w * 0.285, h * 0.46)
+  title.style.setProperty('--tall', letterHeight / (0.174 * w))
+  offset = h * 0.425 - laptop.offsetTop - laptop.offsetHeight / 2
+  zoom = Math.min((w * 0.77) / laptop.offsetWidth, (h * 0.65) / laptop.offsetHeight)
+  scrollHero()
+}
+window.addEventListener('resize', measure)
+window.addEventListener('scroll', scrollHero, { passive: true })
+reduced.addEventListener('change', measure)
+hero.addEventListener('pointermove', (event) => {
+  if (reduced.matches || event.pointerType !== 'mouse') return
+  mouseX = (2 * event.clientX) / innerWidth - 1
+  mouseY = (2 * event.clientY) / innerHeight - 1
+  schedule()
+})
+measure()
+document.fonts.ready.then(measure)
+if (!reduced.matches) {
+  lid.animate([{ transform: 'rotateX(80deg)' }, { transform: 'rotateX(16deg)' }], {
+    duration: 1200,
+    easing: 'cubic-bezier(.16,.75,.25,1)',
+  })
+}
+const toggle = $('.toggle')
+const closeMenu = () => toggle.setAttribute('aria-expanded', 'false')
+toggle.onclick = () => toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true')
+document.addEventListener('click', (e) => {
+  if (e.target !== toggle) closeMenu()
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeMenu()
+})
+function group(selector, handler) {
+  const buttons = all(selector + ' button')
+  buttons.forEach((button, index) => {
+    button.setAttribute('aria-pressed', index === 0)
+    button.onclick = () => {
+      buttons.forEach((other) => other.setAttribute('aria-pressed', other === button))
+      handler(index)
+    }
+  })
+}
+function reveal(node) {
+  node.classList.remove('in')
+  void node.offsetWidth
+  node.classList.add('in')
+}
+const services = [
+  [
+    'Сайт для бизнеса',
+    'Расскажем о вашей услуге и добавим форму заявки. Цена за лендинг до четырёх блоков с вашими текстами и фото. Попробуйте витрину магазина прямо здесь.',
+    'от 3 000 ₽',
+    '#example',
   ],
-  redesign: [
-    'Редизайн и доработка', 'от 1 000 ₽',
-    'Обновим оформление, упростим навигацию или добавим нужные блоки. Проверим, как сайт работает на телефоне.',
-    'От 1 000 ₽ за небольшую правку, от 3 000 ₽ за редизайн. Для оценки пришлите ссылку на сайт и список изменений.'
+  [
+    'Интернет-магазин',
+    'Соберём каталог с фильтрами, карточками и корзиной. Каталог без оформления заказа стоит от 6 000 ₽.',
+    'от 8 000 ₽',
+    '#example',
   ],
-  visuals: [
-    'Карточки и графика', 'По запросу',
-    'Оформим карточки для Ozon и Wildberries. Покажем характеристики товара на слайдах в едином стиле. Также создаём баннеры и концепции логотипов.',
-    'Для расчёта стоимости обсудим формат, количество слайдов, исходные материалы и объём правок.'
+  [
+    'Редизайн и доработка',
+    'Упростим путь к заказу и адаптируем страницы для телефона. Редизайн от 3 000 ₽, небольшие правки — от 1 000 ₽.',
+    'от 1 000 ₽',
+    '#compare',
   ],
-  bots: [
-    'Telegram-боты и скрипты', 'По запросу',
-    'Настроим бота с меню, сбором заявок или простым сценарием заказа. Для повторяющихся действий предложим скрипт.',
-    'Стоимость зависит от сценария, интеграций и размещения. Сначала оценим, как реализовать вашу задачу.'
-  ]
-};
-const tabs = all('[data-task]');
-const panel = $('#task-panel');
-const serviceExamples = all('[data-example]');
-function selectTask(key) {
-  tabs.forEach(tab => {
-    const active = tab.dataset.task === key;
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
-  });
-  panel.setAttribute('aria-labelledby','task-' + key);
-  ['#task-title','#task-price','#task-copy','#task-scope'].forEach((selector,i) => {
-    $(selector).textContent = tasks[key][i];
-  });
-  $('.service-art .sprite').className = 'sprite ' + key;
-  serviceExamples.forEach(example => { example.hidden = example.dataset.example !== key; });
-  panel.classList.remove('enter');
-  void panel.offsetWidth;
-  panel.classList.add('enter');
-  schedulePosition();
-}
-tabs.forEach((tab,i) => {
-  tab.addEventListener('click', () => selectTask(tab.dataset.task));
-  tab.addEventListener('keydown', event => {
-    const moves = {ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:tabs.length-1};
-    if (!Object.hasOwn(moves,event.key)) return;
-    event.preventDefault();
-    const next = tabs[(moves[event.key] + tabs.length) % tabs.length];
-    selectTask(next.dataset.task);
-    next.focus();
-  });
-});
-all('[data-go]').forEach(shortcut => shortcut.addEventListener('click', () => selectTask(shortcut.dataset.go)));
-
-const botThread = $('.bot-thread');
-const botActions = $('.bot-actions');
-const botAdmin = $('.demo-admin');
-const botReset = $('.bot-reset');
-const botStart = 'Здравствуйте! Чем помочь?';
-const botStartButtons = [['booking', 'Записаться'], ['menu', 'Посмотреть услуги']];
-const botScenarios = {
-  menu: {reply: 'У нас есть консультация и вводное занятие. Хотите выбрать время?', buttons: [['booking', 'Выбрать время']]},
-  booking: {reply: 'Выберите удобное время для пробной записи.', buttons: [['first', 'Сегодня, 15:00'], ['second', 'Завтра, 12:00']]},
-  first: {reply: 'Заявка на сегодня, 15:00, принята. Администратор подтвердит запись.', notice: 'Пробная запись · сегодня, 15:00'},
-  second: {reply: 'Заявка на завтра, 12:00, принята. Администратор подтвердит запись.', notice: 'Пробная запись · завтра, 12:00'}
-};
-function botMessage(text, visitor = false) {
-  const message = document.createElement('p');
-  message.className = 'bot-bubble' + (visitor ? ' bot-user' : '');
-  message.textContent = text;
-  botThread.append(message);
-}
-function botButtons(choices) {
-  botActions.replaceChildren(...choices.map(([choice, label]) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.botChoice = choice;
-    button.textContent = label;
-    return button;
-  }));
-}
-botActions.addEventListener('click', event => {
-  const button = event.target.closest('[data-bot-choice]');
-  if (!button) return;
-  const step = botScenarios[button.dataset.botChoice];
-  if (!step) return;
-  botMessage(button.textContent, true);
-  botMessage(step.reply);
-  botButtons(step.buttons ?? []);
-  botActions.hidden = !step.buttons;
-  if (step.notice) {
-    botAdmin.querySelector('p').textContent = step.notice;
-    botAdmin.hidden = false;
+  [
+    'Карточки и графика',
+    'Оформим карточки для Ozon и Wildberries. Покажем детали товара, доступные размеры и варианты использования.',
+    'По запросу',
+    '#graphic',
+  ],
+  [
+    'Telegram-боты и скрипты',
+    'Поможем принять запись, собрать данные для заказа и передать заявку администратору. Попробуйте учебный диалог.',
+    'По запросу',
+    '#chat',
+  ],
+]
+function service(index) {
+  const [name, info, price, example] = services[index]
+  $('#service-title').textContent = name
+  $('#description').textContent = info
+  $('#price').textContent = price
+  $('.showcase .choices').hidden = index === 4
+  $('.showcase').classList.toggle('dark', index === 4)
+  for (const item of all('.showcase > div:not(:first-child)')) item.hidden = item !== $(example)
+  reveal($(example))
+  if (index < 2) {
+    const frame = $('iframe')
+    const url = index === 1 ? 'demo/?embed#catalog' : 'demo/?embed'
+    if ((frame.dataset.target || frame.getAttribute('src')) !== url)
+      frame.contentWindow.location.replace(new URL(url, document.baseURI))
+    frame.dataset.target = url
   }
-  botThread.scrollTop = botThread.scrollHeight;
-  (botActions.querySelector('button') ?? botReset).focus({preventScroll:true});
-  schedulePosition();
-});
-botReset.addEventListener('click', () => {
-  botThread.replaceChildren();
-  botMessage(botStart);
-  botButtons(botStartButtons);
-  botActions.hidden = false;
-  botAdmin.hidden = true;
-  botActions.querySelector('button').focus({preventScroll:true});
-  schedulePosition();
-});
-
-const projects = $('.projects');
-const filters = all('[data-filter]');
-filters.forEach(button => button.addEventListener('click', () => {
-  const kind = button.dataset.filter;
-  filters.forEach(entry => entry.setAttribute('aria-pressed',String(entry === button)));
-  all('.project').forEach(card => {
-    card.hidden = kind !== 'all' && card.dataset.kind !== kind;
-    if (!card.hidden) card.classList.add('visible');
-  });
-  const messages = {all:'Показаны все 3 проекта',real:'Показан 1 клиентский проект',demo:'Показаны 2 концепции'};
-  $('#result-count').textContent = messages[kind];
-  projects.classList.remove('fresh');
-  void projects.offsetWidth;
-  projects.classList.add('fresh');
-  schedulePosition();
-}));
-
-$('#copy-brief').addEventListener('click', async () => {
-  const brief = $('#brief'), status = $('#copy-status');
+}
+group('.showcase > div:first-child .choices', service)
+group('.tabs', (index) => (index ? service(4) : $('.showcase .choices button[aria-pressed=true]').click()))
+service(0)
+function compare(after) {
+  $('#comparison').innerHTML = after
+    ? '<h3>Онлайн-запись</h3><a class="pill black" href="booking/#reserve">Выбрать дату <i></i></a>'
+    : '<h3>Контакты в подвале</h3><p>Чтобы выбрать дату, нужно позвонить.</p>'
+  reveal($('#comparison'))
+}
+group('#compare .choices', compare)
+compare(false)
+group('#work .choices', (filter) => {
+  all('.projects a').forEach((a, i) => {
+    a.hidden = filter === 1 ? i !== 0 : filter === 2 && i === 0
+    if (!a.hidden) reveal(a)
+  })
+})
+function message(text, choices = [], next) {
+  const bubble = document.createElement('div')
+  bubble.className = 'in'
+  bubble.textContent = text
+  $('#messages').append(bubble)
+  $('#answers').replaceChildren()
+  choices.forEach((choice) => {
+    const button = document.createElement('button')
+    button.textContent = choice
+    button.onclick = () => {
+      message(choice)
+      next(choice)
+    }
+    $('#answers').append(button)
+  })
+}
+function chat() {
+  $('#messages').replaceChildren()
+  message('Здравствуйте! На какую услугу вас записать?', ['Стрижка', 'Укладка'], (choice) => {
+    message('Выберите время на завтра', ['11:00', '14:30', '18:00'], (time) => {
+      message(
+        'Заявка для администратора · ' + choice + ', завтра в ' + time + '. Это демо, заявка не отправлена.',
+      )
+    })
+  })
+}
+$('#reset').onclick = chat
+chat()
+const papers = [
+  'Как найти пару своего размера?',
+  'Каталог → Размер → Корзина',
+  'В корзине · FORM Red / 42',
+  'Заказ оформлен',
+]
+all('#steps details').forEach((step, index) => {
+  const show = () => {
+    const paper = $('#paper')
+    paper.innerHTML =
+      '<span>FORM / ' +
+      (index + 1) +
+      ' из 4</span><b>' +
+      papers[index] +
+      '</b><span>' +
+      step.querySelector('summary').textContent +
+      '</span>'
+    if (!reduced.matches)
+      paper.animate(
+        [
+          { transform: 'translateY(-22px) rotate(6deg)', opacity: 0.35 },
+          { transform: 'rotate(-6deg)', opacity: 1 },
+        ],
+        { duration: 440 },
+      )
+  }
+  if (step.open) show()
+  step.ontoggle = () => {
+    if (step.open) show()
+  }
+})
+$('#copy').onclick = async (e) => {
+  const button = e.currentTarget
+  const brief = $('textarea')
   try {
-    await navigator.clipboard.writeText(brief.value);
-    status.textContent = 'Шаблон скопирован. Вставьте его в сообщение и заполните.';
-    brief.hidden = true;
+    await navigator.clipboard.writeText(brief.value)
+    button.textContent = 'Шаблон скопирован'
   } catch {
-    status.textContent = 'Скопируйте текст из поля ниже.';
-    brief.hidden = false;
-    brief.focus();
-    brief.select();
+    brief.hidden = false
+    brief.select()
+    button.textContent = 'Выделите и скопируйте текст'
   }
-});
-
-const steps = all('.timeline li');
-const timeline = $('.timeline');
-const sections = all('.navlinks a').map(link => ({link,section:$(link.hash)}));
-const progress = $('.scroll-progress');
-let positionFrame = 0;
-function updatePosition() {
-  positionFrame = 0;
-  const height = innerHeight;
-  const total = root.scrollHeight - height;
-  const percent = total > 0 ? Math.max(0, Math.min(scrollY / total,1)) : 0;
-  const visible = sections.filter(item => item.section.getBoundingClientRect().top <= Math.max(100, height*.32));
-  const active = percent === 1 ? sections.at(-1) : visible.at(-1);
-  const box = timeline.getBoundingClientRect();
-  const level = height * .63;
-  const distance = still() ? 1 : Math.max(0,Math.min((level - box.top)/box.height,1));
-  const passed = steps.map(item => still() || item.getBoundingClientRect().top + 24 < level);
-  progress.style.transform = 'scaleX(' + percent + ')';
-  timeline.style.setProperty('--progress',distance);
-  steps.forEach((item,i) => item.classList.toggle('passed',passed[i]));
-  sections.forEach(item => {
-    if (item === active) item.link.setAttribute('aria-current','location');
-    else item.link.removeAttribute('aria-current');
-  });
 }
-function schedulePosition() {
-  if (!positionFrame) positionFrame = requestAnimationFrame(updatePosition);
-}
-window.addEventListener('scroll', schedulePosition, {passive:true});
-window.addEventListener('resize', schedulePosition, {passive:true});
-if ('ResizeObserver' in window) new ResizeObserver(schedulePosition).observe(document.body);
-
-// FAQ art. Sample a toroidal curve and project the circular sections of
-// the tube in its local normal plane. Opening a question shifts the twist.
-const canvas = $('.faq-heading canvas');
-const ctx = canvas.getContext('2d');
-const tau = 2 * Math.PI;
-let knotFrame = 0, lastDraw = 0, angle = 0, impulse = 0;
-let nearby = !('IntersectionObserver' in window);
-const cos = Math.cos, sin = Math.sin;
-function drawKnot(time = 0) {
-  cancelAnimationFrame(knotFrame);
-  if (!ctx || !nearby || document.hidden) {lastDraw = 0; return;}
-  const elapsed = Math.min(60, Math.max(time - lastDraw,0));
-  if (still() || !time || elapsed >= 32) {
-    lastDraw = time;
-    if (!still()) {
-      angle += elapsed * (.00021 + impulse * .00068);
-      impulse *= .941;
-    }
-    ctx.clearRect(0,0,640,420);
-    ctx.lineWidth = 1.65;
-    const rings = 94;
-    const tilt = .75 + .11 * sin(angle * 1.5);
-    for (let i=0; i<rings; i++) {
-      const t = i * tau / rings;
-      const theta = 3*t + angle;
-      const major = 164 + 25*cos(theta);
-      const minor = 58 + 12*sin(2*t-angle);
-      const wave = 48*sin(theta);
-      const a = -75*sin(theta);
-      const b = 144*cos(theta);
-      const norm = Math.hypot(major,b);
-      const scaler = Math.hypot(norm,a);
-      ctx.beginPath();
-      for (let j=0; j<=36; j++) {
-        const u = minor*cos(tau*j/36), v = minor*sin(tau*j/36);
-        const radial = major + u*norm/scaler;
-        const tangent = -u*a*major/(norm*scaler) - v*b/norm;
-        const z = wave - u*a*b/(norm*scaler) + v*major/norm;
-        const x = radial*cos(t) - tangent*sin(t);
-        const y = radial*sin(t) + tangent*cos(t);
-        const depth = y*sin(tilt) + z*cos(tilt);
-        const scale = 1.03 + depth*.00026;
-        const py = y*cos(tilt)-z*sin(tilt);
-        ctx.lineTo(320 + x*scale,210 + py*scale*.825);
-      }
-      ctx.strokeStyle = 'rgba(17,17,17,' + (.69 + .25*sin(t)) + ')';
-      ctx.stroke();
-    }
-  }
-  if (!still()) knotFrame = requestAnimationFrame(drawKnot);
-}
-all('.questions details').forEach(item => item.addEventListener('toggle', () => {
-  if (!still()) impulse = 1;
-}));
-document.addEventListener('visibilitychange', () => drawKnot());
 
 if ('IntersectionObserver' in window) {
-  const reveals = new IntersectionObserver(records => records.forEach(({target,isIntersecting}) => {
-    if (isIntersecting) {
-      target.classList.add('visible');
-      reveals.unobserve(target);
-    }
-  }), {rootMargin:'60px 0px'});
-  all('.appear').forEach(el => reveals.observe(el));
-  const visibility = new IntersectionObserver(records => records.forEach(({target,isIntersecting}) => {
-    if (target === canvas) {
-      nearby = isIntersecting;
-      drawKnot();
-    } else {
-      target.classList.toggle('offscreen', !isIntersecting);
-    }
-  }), {rootMargin:'100px'});
-  all('main>section, .faq-heading canvas').forEach(el => visibility.observe(el));
-  document.body.classList.add('motion-ready');
-} else {
-  all('.appear').forEach(el => el.classList.add('visible'));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        if (!reduced.matches)
+          entry.target.animate(
+            [
+              { opacity: 0.15, transform: 'translateY(35px)' },
+              { opacity: 1, transform: 'translateY(0)' },
+            ],
+            { duration: 680, easing: 'cubic-bezier(.18,.75,.2,1)' },
+          )
+      }
+    },
+    { threshold: 0.07 },
+  )
+  all('.wrap h2,.lead,.projects a,.deliver,#steps').forEach((node) => observer.observe(node))
 }
-syncMotion();

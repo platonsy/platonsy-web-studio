@@ -1,172 +1,183 @@
+const $ = (selector) => document.querySelector(selector)
 const products = [
-  { id:'arc', category:'furniture', name:'Кресло «Арка»', material:'Гостиная', price:27900, photo:'1661329816569-2a293c36abb7', copy:'Кресло для небольшой зоны отдыха. Его можно поставить рядом с окном, книжной полкой или торшером.' },
-  { id:'halo', category:'light', name:'Лампа «Ореол»', material:'Настольный свет', price:8900, photo:'1590311823596-cc7698382492', copy:'Лампа для тумбы или рабочего стола. Рассеянный свет подойдёт для вечернего чтения.' },
-  { id:'calm', category:'furniture', name:'Кресло «Тихое»', material:'Гостиная', price:32900, photo:'1655240633864-7a133ccbe232', copy:'Место для тихого уголка в доме. Добавьте низкий столик, чтобы книга и чашка были под рукой.' },
-  { id:'ray', category:'light', name:'Лампа «Луч»', material:'Акцентный свет', price:11900, photo:'1735838997528-ede45869233a', copy:'Настольный светильник для консоли или комода. Направленный свет подчеркнёт детали рядом.' },
-  { id:'edge', category:'furniture', name:'Диван «Грань»', material:'Гостиная', price:74900, photo:'1705591937098-dfd5b4ef1dbc', copy:'Диван для общей комнаты. Вокруг него удобно собрать основную зону отдыха.' },
-  { id:'orbit', category:'light', name:'Лампа «Орбита»', material:'Вечерний свет', price:10600, photo:'1738253729030-36051a328db9', copy:'Небольшой светильник для локального света у кровати или в гостиной.' }
-];
-const items = new Map(products.map(product => [product.id, product]));
-const amount = new Intl.NumberFormat('ru-RU');
-const money = value => amount.format(value) + ' ₽';
-const photo = (item, width) => 'https://images.unsplash.com/photo-' + item.photo + '?auto=format&fit=crop&w=' + width + '&q=83';
-const itemDialog = document.querySelector('#item-dialog');
-const cartDialog = document.querySelector('#cart-dialog');
-const itemContent = document.querySelector('#item-content');
-const cartContent = document.querySelector('#cart-content');
-const grid = document.querySelector('#products');
-const productTemplate = document.querySelector('#product-template');
-const cartButton = document.querySelector('[data-bag]');
-const toast = document.querySelector('#toast');
-const storageKey = 'platonsy-sloy-demo-cart';
-let timer;
-let cart = new Map();
+  { name: 'Red Run', price: 12900, image: 0, sizes: [38, 39, 40, 41, 42, 43, 44] },
+  { name: 'Air Clay', price: 14900, image: 2, sizes: [39, 40, 41, 43] },
+  { name: 'Pure White', price: 10800, image: 3, sizes: [37, 38, 39, 41, 42] },
+  { name: 'Volt', price: 16500, image: 4, sizes: [38, 39, 40, 41, 42, 43, 44] },
+  { name: 'Field', price: 11900, image: 6, sizes: [41, 42, 43, 44, 45] },
+  { name: 'Sand', price: 9900, image: 1, sizes: [38, 39, 40, 41, 42] },
+]
+const money = (n) => n.toLocaleString('ru-RU') + ' ₽'
+const photo = (item) => '../art/photo' + item.image + '.webp'
+const dialog = $('dialog')
+const body = $('#body')
+const filter = $('select')
+const cart = new Map()
+const cartKey = 'form-demo-v1'
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-  cart = new Map(saved.filter(([id, count]) => items.has(id) && Number.isInteger(count) && count > 0 && count <= 99));
-} catch { /* Storage may be unavailable in a private or embedded browser. */ }
-
-function renderProducts(category = 'all') {
-  const selection = products.filter(item => category === 'all' || item.category === category);
-  grid.replaceChildren(...selection.map((item, index) => {
-    const card = productTemplate.content.cloneNode(true);
-    const button = card.querySelector('button');
-    const image = card.querySelector('img');
-    card.firstElementChild.style.animationDelay = index * 38 + 'ms';
-    image.src = photo(item, 800);
-    image.alt = item.name;
-    button.dataset.product = item.id;
-    card.querySelector('h3').textContent = item.name;
-    card.querySelector('p').textContent = item.material;
-    card.querySelector('strong').textContent = money(item.price);
-    return card;
-  }));
-  document.querySelector('#catalog-count').textContent = selection.length + (selection.length === 3 ? ' предмета' : ' предметов');
-}
-
-function renderCount() {
-  const count = [...cart.values()].reduce((total, quantity) => total + quantity, 0);
-  cartButton.querySelector('[data-count]').textContent = count;
-  cartButton.setAttribute('aria-label', 'Корзина, товаров: ' + count);
-}
-
-function updateCart(id, adjustment) {
-  const quantity = Math.min(99, (cart.get(id) || 0) + adjustment);
-  if (quantity > 0) cart.set(id, quantity);
-  else cart.delete(id);
-  try { localStorage.setItem(storageKey, JSON.stringify([...cart])); } catch { /* The cart still works in this tab. */ }
-  renderCount();
-}
-
-function showProduct(item) {
-  itemContent.innerHTML = `<div class="item-layout">
-    <img src="${photo(item, 1000)}" alt="${item.name}">
-    <div class="item-info">
-      <p class="caption">${item.material}</p>
-      <h2 id="item-title">${item.name}</h2>
-      <p class="item-price">${money(item.price)}</p>
-      <p>${item.copy}</p>
-      <button type="button" class="action" data-add="${item.id}">Добавить в корзину <span aria-hidden="true">+</span></button>
-    </div>
-  </div>`;
-  itemDialog.showModal();
-}
-
-function renderCart(checkedOut = false) {
-  const title = '<h2 id="cart-title">' + (checkedOut ? 'Заказ собран' : 'Корзина') + '</h2>';
-  if (checkedOut) {
-    cartContent.innerHTML = title + '<p class="empty" role="status">Вы прошли весь путь покупателя. Это демо, оплата не списана и заказ не отправлен.</p><button type="button" class="action" data-close>Вернуться к витрине</button>';
-    return;
+  const lines = JSON.parse(sessionStorage.getItem(cartKey) || '[]')
+  for (const line of lines) {
+    const item = products.find((product) => product.name === line.name)
+    if (item?.sizes.includes(line.size) && Number.isSafeInteger(line.count) && line.count > 0) {
+      cart.set(item.name + line.size, { item, size: line.size, count: line.count })
+    }
   }
-  if (cart.size === 0) {
-    cartContent.innerHTML = title + '<p class="empty">Здесь появятся выбранные предметы.</p><button type="button" class="action" data-close>Продолжить выбор</button>';
-    return;
-  }
-  let total = 0;
-  const rows = [...cart].map(([id, count]) => {
-    const item = items.get(id);
-    total += item.price * count;
-    return `<li class="cart-row">
-      <img src="${photo(item, 112)}" width="56" height="60" alt="">
-      <div><strong>${item.name}</strong><p>${money(item.price * count)}</p></div>
-      <div class="quantity">
-        <button type="button" data-id="${id}" data-quantity="-1" aria-label="Убрать один товар: ${item.name}">−</button>
-        <span>${count}</span>
-        <button type="button" data-id="${id}" data-quantity="1" aria-label="Добавить один товар: ${item.name}">+</button>
-      </div>
-    </li>`;
-  });
-  cartContent.innerHTML = title + '<ul class="cart-rows">' + rows.join('') + '</ul>' +
-    '<p class="total"><span>Итого</span><strong>' + money(total) + '</strong></p>' +
-    '<button type="button" class="action" data-checkout>Оформить демо-заказ</button>';
+} catch {
+  /* The demo also works without browser storage. */
 }
-
-document.querySelector('.categories').addEventListener('click', event => {
-  const selected = event.target.closest('[data-category]');
-  if (!selected) return;
-  document.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
-  renderProducts(selected.dataset.category);
-});
-
-grid.addEventListener('click', event => {
-  const button = event.target.closest('[data-product]');
-  if (button) showProduct(items.get(button.dataset.product));
-});
-
-for (const dialog of [itemDialog, cartDialog]) {
-  dialog.addEventListener('click', event => {
-    if (event.target.closest('[data-close]') || event.target === dialog && (
-      event.clientX < dialog.getBoundingClientRect().left || event.clientX > dialog.getBoundingClientRect().right ||
-      event.clientY < dialog.getBoundingClientRect().top || event.clientY > dialog.getBoundingClientRect().bottom
-    )) dialog.close();
-  });
+function syncCart() {
+  const lines = Array.from(cart.values(), ({ item, size, count }) => ({ name: item.name, size, count }))
+  $('#bag span').textContent = lines.reduce((sum, line) => sum + line.count, 0)
+  try {
+    sessionStorage.setItem(cartKey, JSON.stringify(lines))
+  } catch {
+    /* Keep the cart in memory. */
+  }
 }
-
-itemDialog.addEventListener('click', event => {
-  const button = event.target.closest('[data-add]');
-  if (!button) return;
-  updateCart(button.dataset.add, 1);
-  itemDialog.close();
-  toast.textContent = 'Добавлено в корзину';
-  toast.classList.add('visible');
-  clearTimeout(timer);
-  timer = setTimeout(() => toast.classList.remove('visible'), 2500);
-});
-
-cartButton.addEventListener('click', () => {
-  renderCart();
-  cartDialog.showModal();
-});
-
-cartContent.addEventListener('click', event => {
-  const quantityButton = event.target.closest('[data-quantity]');
-  if (quantityButton) {
-    const { id, quantity } = quantityButton.dataset;
-    updateCart(id, Number(quantity));
-    renderCart();
-    (cartContent.querySelector('[data-id="' + id + '"][data-quantity="' + quantity + '"]') ||
-      cartContent.querySelector('button')).focus();
+syncCart()
+let index = 0
+if (window !== window.parent) {
+  document.body.classList.add('embed')
+  $('.logo').href = '?embed'
+}
+function slide(step) {
+  index = (index + step + products.length) % products.length
+  const item = products[index]
+  $('.photo img').src = photo(item)
+  $('.photo img').alt = item.name
+  $('#model').innerHTML = '<h2>' + item.name + '</h2><p>' + money(item.price) + '</p>'
+  $('.slider span').textContent = index + 1 + ' / ' + products.length
+  if (step && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    $('.photo img').animate(
+      [
+        { opacity: 0.3, transform: 'scale(1.08)' },
+        { opacity: 1, transform: 'scale(1)' },
+      ],
+      400,
+    )
   }
-  if (event.target.closest('[data-checkout]')) {
-    for (const [id, count] of cart) updateCart(id, -count);
-    renderCart(true);
-    cartContent.querySelector('button').focus();
+}
+$('.slider button').onclick = () => slide(-1)
+$('.slider button:last-child').onclick = () => slide(1)
+$('#pick').onclick = $('.photo').onclick = () => pick(products[index])
+slide(0)
+for (let size = 37; size <= 45; size++) filter.add(new Option('EU ' + size, size))
+function catalog() {
+  $('.products').replaceChildren()
+  for (const item of products) {
+    if (filter.value && !item.sizes.includes(Number(filter.value))) continue
+    const card = document.createElement('button')
+    card.innerHTML =
+      '<div><img loading="lazy" src="' +
+      photo(item) +
+      '" alt=""></div><b>' +
+      item.name +
+      '</b>' +
+      money(item.price)
+    card.onclick = () => pick(item, Number(filter.value))
+    $('.products').append(card)
   }
-});
-
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.remove('waiting');
-        observer.unobserve(entry.target);
+}
+filter.onchange = catalog
+catalog()
+function openPanel(title, html) {
+  $('dialog h2').textContent = title
+  body.innerHTML = html
+  if (!dialog.open) dialog.showModal()
+  dialog.scrollTop = 0
+}
+$('#close').onclick = () => dialog.close()
+function pick(item, size) {
+  openPanel(
+    item.name,
+    '<img src="' +
+      photo(item) +
+      '" alt="' +
+      item.name +
+      '"><p>Размер EU</p><div class="sizes"></div><button class="primary" disabled>В корзину <span></span></button>',
+  )
+  const add = $('#body .primary')
+  add.lastChild.textContent = money(item.price)
+  add.lastChild.style.fontSize = '1em'
+  for (const value of item.sizes) {
+    const button = document.createElement('button')
+    button.textContent = value
+    button.onclick = () => {
+      size = value
+      for (const option of $('.sizes').children) option.setAttribute('aria-pressed', option === button)
+      add.disabled = false
+    }
+    $('.sizes').append(button)
+    if (size === value) button.click()
+  }
+  add.onclick = () => {
+    const id = item.name + size
+    if (!cart.has(id)) cart.set(id, { item, size, count: 0 })
+    cart.get(id).count++
+    bag()
+  }
+}
+function bag() {
+  let total = 0
+  let count = 0
+  openPanel('Корзина', '')
+  for (const [id, line] of cart) {
+    const { item, size } = line
+    count += line.count
+    total += item.price * line.count
+    const row = document.createElement('div')
+    row.className = 'row'
+    row.innerHTML =
+      '<img alt="" src="' +
+      photo(item) +
+      '"><div>' +
+      item.name +
+      ' · ' +
+      size +
+      '<div class="amount"><button aria-label="Убрать одну пару">−</button>' +
+      line.count +
+      '<button aria-label="Добавить пару">+</button></div></div>' +
+      money(item.price * line.count)
+    row.querySelectorAll('button').forEach((button, i) => {
+      button.onclick = () => {
+        line.count += i ? 1 : -1
+        if (!line.count) cart.delete(id)
+        bag()
       }
-    });
-  }, { rootMargin:'0px 0px -4% 0px' });
-  document.querySelectorAll('.reveal').forEach(section => {
-    if (section.getBoundingClientRect().top >= innerHeight) section.classList.add('waiting');
-    observer.observe(section);
-  });
+    })
+    body.append(row)
+  }
+  syncCart()
+  if (count) {
+    body.insertAdjacentHTML(
+      'beforeend',
+      '<h3>Итого ' +
+        money(total) +
+        '</h3><p>Демо без оплаты и доставки.</p><button id="order" class="primary">Оформить демо-заказ</button>',
+    )
+    $('#order').onclick = () => {
+      cart.clear()
+      syncCart()
+      openPanel(
+        'Демо-заказ оформлен',
+        '<p>Всего пар: ' +
+          count +
+          '. Сумма: ' +
+          money(total) +
+          '.</p><p>Это пример заказа. Данные никуда не отправлялись.</p>',
+      )
+      again()
+    }
+  } else body.textContent = 'В корзине пока нет товаров.'
+  again()
 }
-renderProducts();
-renderCount();
+function again() {
+  body.insertAdjacentHTML('beforeend', '<button id="again">В каталог</button>')
+  $('#again').onclick = () => {
+    dialog.close()
+    filter.value = ''
+    catalog()
+    $('#catalog').scrollIntoView()
+  }
+}
+$('#bag').onclick = bag

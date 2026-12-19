@@ -1,0 +1,99 @@
+@font-face {
+  font-family: Onest;
+  src: url(art/onest.ttf);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Anton;
+  src: url(art/anton.ttf);
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+fieldset {
+  margin: 0;
+}
+body {
+  font:
+    16px/1.4 Onest,
+    sans-serif;
+  color: #111;
+  background: #f8f7f3;
+  letter-spacing: -0.025em;
+}
+a,
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+a,
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+[hidden] {
+  display: none !important;
+}
+dialog {
+  border: none;
+  padding: 0;
+  color: #111;
+  max-height: 90dvh;
+  background: #f8f7f3;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #08090a88;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog[open],
+.in {
+  animation: appear 0.45s cubic-bezier(0.15, 0.7, 0.25, 1);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
