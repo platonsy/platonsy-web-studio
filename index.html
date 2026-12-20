@@ -30,33 +30,41 @@
       <section class="hero">
         <div class="stage">
           <h1>PLATONSY</h1>
-          <div class="scene">
-            <div class="device">
-              <div class="display">
-                <button class="project forest" aria-label="Открыть демо дома среди сосен">
+          <div class="scene" role="group" aria-label="Демо проектов">
+            <div class="gallery">
+              <button class="project forest" data-slot="front" aria-label="Открыть демо дома среди сосен" aria-haspopup="dialog">
+                <span class="page">
                   <img src="art/pines.webp" alt="" fetchpriority="high" />
+                  <img src="art/hearth.webp" alt="" />
                   <span class="project-name">Сосны</span>
                   <span class="project-heading">Выходные<br />за городом</span>
                   <span class="project-action">Выбрать даты</span>
-                </button>
-                <button class="project scent" aria-label="Открыть магазин парфюмерии" inert>
-                  <img src="art/miss-dior.webp" alt="" />
-                  <span class="project-name">Sillage</span>
-                  <span class="project-heading">Найдите<br />свой аромат</span>
-                  <span class="project-action">В магазин</span>
-                </button>
-                <button class="project timepiece" aria-label="Открыть коллекцию часов" inert>
+                  <i></i>
+                </span>
+              </button>
+              <button class="project timepiece" data-slot="right" aria-label="Открыть коллекцию часов" aria-haspopup="dialog">
+                <span class="page">
+                  <span class="project-name">ARCO</span>
                   <img src="art/watch-green.webp" alt="" />
-                  <span class="project-name">Arco</span>
                   <span class="project-heading">Selva</span>
                   <span class="project-action">Коллекция</span>
-                </button>
-                <div class="phone-nav" role="group" aria-label="Проект на экране">
-                  <button aria-label="Дом среди сосен" aria-pressed="true"></button>
-                  <button aria-label="Парфюмерия" aria-pressed="false"></button>
-                  <button aria-label="Часы" aria-pressed="false"></button>
-                </div>
-              </div>
+                  <i></i>
+                </span>
+              </button>
+              <button class="project scent" data-slot="left" aria-label="Открыть магазин парфюмерии">
+                <span class="page">
+                  <span class="project-name">Sillage</span>
+                  <img src="art/miss-dior.webp" alt="" />
+                  <span class="project-heading">Найдите<br />свой аромат</span>
+                  <span class="project-action">В магазин</span>
+                  <i></i>
+                </span>
+              </button>
+            </div>
+            <div class="project-nav">
+              <button aria-label="Предыдущий проект"><i></i></button>
+              <button class="cycle" aria-label="Остановить анимацию"></button>
+              <button aria-label="Следующий проект"><i></i></button>
             </div>
           </div>
         </div>

@@ -3,7 +3,6 @@ const all = (selector) => [...document.querySelectorAll(selector)]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const narrow = matchMedia('(max-width:760px)')
 const title = $('h1')
-const device = $('.device')
 const hero = $('.hero')
 const word = title.textContent
 title.replaceChildren()
@@ -15,34 +14,71 @@ for (const letter of word) {
   title.append(span)
 }
 
+const scene = $('.scene')
+const gallery = $('.gallery')
 const projects = all('.project')
-const phoneButtons = all('.phone-nav button')
-const display = $('.display')
+const cycleButton = $('.cycle')
 let activeProject = 0
 let cycle
+let heroVisible = false
+let stopped = false
+let touching = false
+
 function scheduleProject() {
   clearTimeout(cycle)
-  if (!reduced.matches && !document.hidden && scrollY < hero.clientHeight && !display.matches(':hover, :focus-within')) {
-    cycle = setTimeout(() => showProject(activeProject + 1), 5000)
-  }
+  const resting = document.hidden || !heroVisible || $('#viewer').open
+  scene.classList.toggle('resting', resting)
+  if (resting || stopped || touching || reduced.matches) return
+  if (gallery.matches(':focus-within') || (matchMedia('(hover: hover)').matches && gallery.matches(':hover'))) return
+  cycle = setTimeout(() => shiftProjects(1), 5500)
 }
-function showProject(index) {
-  activeProject = (index + projects.length) % projects.length
-  projects.forEach((project, i) => {
-    project.inert = i !== activeProject
-    phoneButtons[i].setAttribute('aria-pressed', i === activeProject)
+
+function shiftProjects(direction) {
+  activeProject = (activeProject + direction + projects.length) % projects.length
+  projects.forEach((project, index) => {
+    const offset = (index - activeProject + projects.length) % projects.length
+    project.classList.toggle('leaving', project.dataset.slot === 'front')
+    project.dataset.slot = ['front', 'right', 'left'][offset]
   })
   scheduleProject()
 }
-phoneButtons.forEach((button, i) => { button.onclick = () => showProject(i) })
-onSwipe(display, direction => showProject(activeProject + direction))
-display.addEventListener('pointerenter', () => clearTimeout(cycle))
-display.addEventListener('pointerleave', scheduleProject)
-display.addEventListener('focusin', () => clearTimeout(cycle))
-display.addEventListener('focusout', () => requestAnimationFrame(scheduleProject))
+
+$('.project-nav button:first-child').onclick = () => shiftProjects(-1)
+$('.project-nav button:last-child').onclick = () => shiftProjects(1)
+cycleButton.onclick = () => {
+  stopped = !stopped
+  scene.classList.toggle('still', stopped)
+  cycleButton.setAttribute('aria-label', stopped ? 'Включить анимацию' : 'Остановить анимацию')
+  scheduleProject()
+}
+scene.onkeydown = event => {
+  if (event.key === 'ArrowLeft') shiftProjects(-1)
+  if (event.key === 'ArrowRight') shiftProjects(1)
+}
+onSwipe(gallery, shiftProjects)
+gallery.addEventListener('pointerdown', () => {
+  touching = true
+  clearTimeout(cycle)
+})
+function releaseGallery() {
+  if (!touching) return
+  touching = false
+  scheduleProject()
+}
+window.addEventListener('pointerup', releaseGallery)
+window.addEventListener('pointercancel', releaseGallery)
+gallery.addEventListener('pointerenter', scheduleProject)
+gallery.addEventListener('pointerleave', scheduleProject)
+gallery.addEventListener('focusin', scheduleProject)
+gallery.addEventListener('focusout', () => requestAnimationFrame(scheduleProject))
 document.addEventListener('visibilitychange', scheduleProject)
 reduced.addEventListener('change', scheduleProject)
-scheduleProject()
+$('#viewer').addEventListener('close', scheduleProject)
+new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting
+  scheduleProject()
+}).observe(hero)
+
 $('.forest').onclick = () => $('.cabin').click()
 $('.timepiece').onclick = () => $('.watches').click()
 $('.scent').onclick = () => {
@@ -60,9 +96,9 @@ function paint() {
     pointerX = pointerY = 0
   }
   const progress = reduced.matches ? 0 : Math.max(0, Math.min(1, scrollY / hero.clientHeight))
-  device.style.setProperty('--lift', -progress * hero.clientHeight * .4 + 'px')
-  device.style.setProperty('--pitch', 7 - pointerY * 9 + progress * 14 + 'deg')
-  device.style.setProperty('--yaw', -15 + pointerX * 16 + progress * 36 + 'deg')
+  gallery.style.setProperty('--lift', -progress * hero.clientHeight * .27 + 'px')
+  gallery.style.setProperty('--pitch', -pointerY * 5 + progress * 10 + 'deg')
+  gallery.style.setProperty('--yaw', pointerX * 6 + 'deg')
 }
 function schedule() {
   if (!pending) requestAnimationFrame(paint)
@@ -77,15 +113,7 @@ function measure() {
   schedule()
 }
 window.addEventListener('resize', measure)
-window.addEventListener('scroll', () => {
-  if (scrollY < hero.clientHeight) {
-    schedule()
-    if (!cycle) scheduleProject()
-  } else {
-    clearTimeout(cycle)
-    cycle = null
-  }
-}, { passive: true })
+window.addEventListener('scroll', schedule, { passive: true })
 reduced.addEventListener('change', measure)
 hero.addEventListener('pointermove', event => {
   if (reduced.matches || event.pointerType !== 'mouse') return
@@ -317,6 +345,7 @@ all('.window').forEach((card, index) => {
     activeScene.seek(cards[index].time())
     viewerPaused = paused
     viewer.showModal()
+    scheduleProject()
     syncMotion()
   }
 })
