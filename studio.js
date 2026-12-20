@@ -3,8 +3,7 @@ const all = (selector) => [...document.querySelectorAll(selector)]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const narrow = matchMedia('(max-width:760px)')
 const title = $('h1')
-const emblem = $('.emblem')
-const knot = $('.emblem img')
+const device = $('.device')
 const hero = $('.hero')
 const word = title.textContent
 title.replaceChildren()
@@ -16,57 +15,90 @@ for (const letter of word) {
   title.append(span)
 }
 
-let rise = 0
-let mouseX = 0
-let mouseY = 0
-let pending = false
+const projects = all('.project')
+const phoneButtons = all('.phone-nav button')
+const display = $('.display')
+let activeProject = 0
+let cycle
+function scheduleProject() {
+  clearTimeout(cycle)
+  if (!reduced.matches && !document.hidden && scrollY < hero.clientHeight && !display.matches(':hover, :focus-within')) {
+    cycle = setTimeout(() => showProject(activeProject + 1), 5000)
+  }
+}
+function showProject(index) {
+  activeProject = (index + projects.length) % projects.length
+  projects.forEach((project, i) => {
+    project.inert = i !== activeProject
+    phoneButtons[i].setAttribute('aria-pressed', i === activeProject)
+  })
+  scheduleProject()
+}
+phoneButtons.forEach((button, i) => { button.onclick = () => showProject(i) })
+onSwipe(display, direction => showProject(activeProject + direction))
+display.addEventListener('pointerenter', () => clearTimeout(cycle))
+display.addEventListener('pointerleave', scheduleProject)
+display.addEventListener('focusin', () => clearTimeout(cycle))
+display.addEventListener('focusout', () => requestAnimationFrame(scheduleProject))
+document.addEventListener('visibilitychange', scheduleProject)
+reduced.addEventListener('change', scheduleProject)
+scheduleProject()
+$('.forest').onclick = () => $('.cabin').click()
+$('.timepiece').onclick = () => $('.watches').click()
+$('.scent').onclick = () => {
+  $('.tabs button').click()
+  $('#shop').click()
+  $('#example').scrollIntoView({ block: 'center' })
+}
 
+let pointerX = 0
+let pointerY = 0
+let pending = false
 function paint() {
   pending = false
-  const tiltX = reduced.matches ? 0 : -mouseY * 12
-  const tiltY = reduced.matches ? 0 : mouseX * 16
-  emblem.style.transform = `translateY(${-rise}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`
+  if (reduced.matches) {
+    pointerX = pointerY = 0
+  }
+  const progress = reduced.matches ? 0 : Math.max(0, Math.min(1, scrollY / hero.clientHeight))
+  device.style.setProperty('--lift', -progress * hero.clientHeight * .4 + 'px')
+  device.style.setProperty('--pitch', 7 - pointerY * 9 + progress * 14 + 'deg')
+  device.style.setProperty('--yaw', -15 + pointerX * 16 + progress * 36 + 'deg')
 }
 function schedule() {
   if (!pending) requestAnimationFrame(paint)
   pending = true
 }
-function scrollHero() {
-  const next = reduced.matches ? 0 : Math.min(hero.clientHeight, Math.max(0, scrollY)) * 0.94
-  if (rise === next) return
-  rise = next
-  schedule()
-}
 function measure() {
   const w = hero.clientWidth
   const h = hero.clientHeight
-  title.style.setProperty('--fit', (w * 0.915) / title.offsetWidth)
-  const letterHeight = narrow.matches ? Math.min(w * 0.31, h * 0.19) : Math.min(w * 0.285, h * 0.46)
-  title.style.setProperty('--tall', letterHeight / (0.174 * w))
-  scrollHero()
+  title.style.setProperty('--fit', (w * .916) / title.offsetWidth)
+  const letterHeight = narrow.matches ? Math.min(w * .24, h * .155) : Math.min(w * .213, h * .36)
+  title.style.setProperty('--tall', letterHeight / (.146 * w))
   schedule()
 }
 window.addEventListener('resize', measure)
-window.addEventListener('scroll', scrollHero, { passive: true })
+window.addEventListener('scroll', () => {
+  if (scrollY < hero.clientHeight) {
+    schedule()
+    if (!cycle) scheduleProject()
+  } else {
+    clearTimeout(cycle)
+    cycle = null
+  }
+}, { passive: true })
 reduced.addEventListener('change', measure)
-hero.addEventListener('pointermove', (event) => {
+hero.addEventListener('pointermove', event => {
   if (reduced.matches || event.pointerType !== 'mouse') return
-  mouseX = (2 * event.clientX) / innerWidth - 1
-  mouseY = (2 * event.clientY) / innerHeight - 1
+  pointerX = 2 * event.clientX / innerWidth - 1
+  pointerY = 2 * event.clientY / innerHeight - 1
+  schedule()
+})
+hero.addEventListener('pointerleave', () => {
+  pointerX = pointerY = 0
   schedule()
 })
 measure()
 document.fonts.ready.then(measure)
-if (!reduced.matches && scrollY === 0) {
-  knot.animate(
-    [{ transform: 'scale(.62) rotate(-65deg)' }, { transform: 'none' }],
-    { duration: 1200, easing: 'cubic-bezier(.18,.84,.2,1)' },
-  )
-}
-hero.addEventListener('pointerleave', () => {
-  mouseX = mouseY = 0
-  schedule()
-})
 const toggle = $('.toggle')
 const closeMenu = () => toggle.setAttribute('aria-expanded', 'false')
 toggle.onclick = () => toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true')
@@ -112,11 +144,6 @@ const services = [
     'Создадим серию карточек для маркетплейсов. Листайте постеры, чтобы рассмотреть наушники с разных сторон.',
     '#graphic',
   ],
-  [
-    'Telegram-боты и скрипты',
-    'Бот уточнит услугу и удобное время, затем передаст заявку администратору. Попробуйте записаться в демо.',
-    '#chat',
-  ],
 ]
 function service(index) {
   const [name, info, example] = services[index]
@@ -124,8 +151,6 @@ function service(index) {
   $('#description').textContent = info
   reveal($('#service-title'))
   reveal($('#description'))
-  $('.showcase .choices').hidden = index === 4
-  $('.showcase').classList.toggle('dark', index === 4)
   for (const item of all('.showcase > div:not(:first-child)')) item.hidden = item !== $(example)
   if (index !== 0) reveal($(example))
   if (example === '#graphic' && currentPoster === 0 && !reduced.matches) {
@@ -335,8 +360,25 @@ viewer.onclose = () => {
   screen.replaceChildren()
   syncMotion()
 }
-group('.showcase > div:first-child .choices', service)
-group('.tabs', (index) => (index ? service(4) : $('.showcase .choices button[aria-pressed=true]').click()))
+const servicePanel = $('.service-panel')
+function updatePanel(change) {
+  const before = servicePanel.getBoundingClientRect().height
+  servicePanel.getAnimations().forEach(animation => animation.cancel())
+  change()
+  const after = servicePanel.getBoundingClientRect().height
+  if (reduced.matches || before === after) return
+  servicePanel.animate([{ height: before + 'px' }, { height: after + 'px' }], {
+    duration: 420,
+    easing: 'cubic-bezier(.22,.76,.26,1)',
+  })
+}
+group('.showcase > div:first-child .choices', index => updatePanel(() => service(index)))
+group('.tabs', index => updatePanel(() => {
+  const bots = index === 1
+  $('.showcase').hidden = bots
+  $('.bot-panel').hidden = !bots
+  reveal(bots ? $('.bot-panel') : $('.showcase'))
+}))
 service(0)
 const oldTour = $('.old-tour')
 const newTour = $('.new-tour')
@@ -436,10 +478,14 @@ $('#graphic').onkeydown = (event) => {
 }
 
 function openServiceLink() {
-  const button = all('.showcase .choices button[id]').find(el => '#' + el.id === location.hash)
-  if (!button) return
-  $('.tabs button').click()
-  button.click()
+  if (location.hash === '#bots') {
+    $('#bots').click()
+  } else {
+    const button = all('.showcase .choices button[id]').find(el => '#' + el.id === location.hash)
+    if (!button) return
+    $('.tabs button').click()
+    button.click()
+  }
   $('.tabs').scrollIntoView({ behavior: 'instant' })
 }
 window.addEventListener('hashchange', openServiceLink)
@@ -483,34 +529,142 @@ group('#handover', (index) => {
   all('.deliver p').forEach((p, i) => { p.textContent = index ? botHandover[i] : handover[i] })
   reveal($('.deliver'))
 })
-function message(text, choices = [], next) {
-  const bubble = document.createElement('div')
-  bubble.className = 'in'
-  bubble.textContent = text
-  $('#messages').append(bubble)
-  $('#answers').replaceChildren()
-  choices.forEach((choice) => {
-    const button = document.createElement('button')
-    button.textContent = choice
-    button.onclick = () => {
-      message(choice)
-      next(choice)
-    }
-    $('#answers').append(button)
-  })
+const topics = all('.bot-topics button')
+const messages = $('#messages')
+const answers = $('#answers')
+const scenarios = [
+  {
+    description: 'Бот собирает пожелания клиента и готовит заявку для флориста. Попробуйте заказать букет.',
+    intro: 'Хочу заказать букет.',
+    steps: [
+      ['Какие цветы вам нравятся?', ['Пионы', 'Розы', 'Тюльпаны']],
+      ['Как удобнее получить букет?', ['Самовывоз', 'Доставка']],
+    ],
+    result: ([flowers, delivery]) => `Заявка для флориста — ${flowers.toLowerCase()}, ${delivery.toLowerCase()}. ` +
+      (delivery === 'Доставка' ? 'Осталось уточнить адрес.' : 'Осталось согласовать время выдачи.'),
+  },
+  {
+    description: 'Бот показывает свободное время и записывает клиента в салон. Администратор получает заявку с услугой и временем.',
+    intro: 'Можно записаться на завтра?',
+    steps: [
+      ['Да, на какую услугу вас записать?', ['Стрижка', 'Укладка']],
+      ['Выберите время на завтра.', ['11:00', '14:30', '18:00']],
+    ],
+    result: ([service, time]) => `Заявка для администратора — ${service.toLowerCase()}, завтра в ${time}.`,
+  },
+  {
+    description: 'Клиент выбирает кофе и помол прямо в чате. Бот собирает заказ для обжарщика.',
+    intro: 'Подберите кофе для дома.',
+    steps: [
+      ['Какой вкус вам ближе?', ['Шоколадный', 'Ягодный']],
+      ['Вам смолоть зёрна?', ['В зёрнах', 'Для турки', 'Для фильтра']],
+    ],
+    result: ([taste, grind]) => `В заказе кофе с ${taste === 'Ягодный' ? 'ягодными' : 'шоколадными'} нотами. ` +
+      (grind === 'В зёрнах' ? 'Оставляем в зёрнах.' : `Помол ${grind.toLowerCase()}.`),
+  },
+  {
+    description: 'Помощник уточняет задачу и подбирает услугу. Попробуйте выбрать формат сайта для своего бизнеса.',
+    intro: 'Какой сайт мне подойдёт?',
+    steps: [
+      ['Чем вы занимаетесь?', ['Продаю товары', 'Оказываю услуги']],
+      ['Что клиент должен сделать на сайте?', ['Оставить заявку', 'Оплатить онлайн']],
+    ],
+    result: ([business, goal]) => business === 'Продаю товары'
+      ? goal === 'Оплатить онлайн' ? 'Подойдёт магазин с корзиной, оплатой и выбором доставки.' : 'Предлагаю каталог с кнопкой «Уточнить наличие» у каждого товара.'
+      : goal === 'Оплатить онлайн' ? 'Подойдёт сайт с расписанием и предоплатой при записи.' : 'Предлагаю страницу с примерами работ и короткой формой заявки.',
+  },
+  {
+    description: 'После оплаты бот подтверждает бронь, обновляет календарь и напоминает гостю о заезде.',
+    intro: 'Оплатил дом. Что дальше?',
+    steps: [
+      ['Бронь подтверждена. Когда напомнить о заезде?', ['За день', 'За час']],
+      ['Что прислать вместе с напоминанием?', ['Маршрут', 'Как заселиться']],
+    ],
+    result: ([when, what]) => `${when} до заезда вам придёт напоминание и ${what === 'Маршрут' ? 'маршрут до дома' : 'инструкция по заселению'}.`,
+  },
+  {
+    description: 'Бот помогает менеджеру обновить карточку клиента в CRM и назначить следующий шаг после звонка.',
+    intro: 'Открой заявку на разработку сайта.',
+    steps: [
+      ['Проект «Сосны», сайт аренды дома. Чем закончился звонок?', ['Обсудили задачу', 'Согласовали смету']],
+      ['Какую задачу поставить на завтра?', ['Позвонить', 'Отправить письмо']],
+    ],
+    result: ([stage, task]) => `Карточка «Сосны» · ${stage}. Задача на завтра — ${task.toLowerCase()} клиенту.`,
+  },
+  {
+    description: 'В Telegram открывается мини-магазин. Покупатель выбирает аромат и объём, а заказ возвращается в чат.',
+    intro: 'Покажите каталог ароматов.',
+    steps: [
+      ['Какой аромат вам нравится?', ['Miss Dior', 'Daisy']],
+      ['Выберите объём флакона.', ['50 мл', '100 мл']],
+    ],
+    result: ([item, size]) => `В корзине Sillage — ${item}, ${size}. Можно переходить к оформлению.`,
+    photos: ['art/miss-dior.webp', 'art/daisy.webp'],
+  },
+]
+let selectedTopic = 1
+
+function bubble(text, user = false) {
+  const node = document.createElement('div')
+  node.className = user ? 'outgoing' : 'incoming'
+  node.textContent = text
+  messages.append(node)
 }
-function chat() {
-  $('#messages').replaceChildren()
-  message('Здравствуйте! На какую услугу вас записать?', ['Стрижка', 'Укладка'], (choice) => {
-    message('Выберите время на завтра', ['11:00', '14:30', '18:00'], (time) => {
-      message(
-        'Заявка для администратора · ' + choice + ', завтра в ' + time + '. Это демо, заявка не отправлена.',
-      )
+
+function chatStep(selections) {
+  const keyboard = answers.contains(document.activeElement) && document.activeElement.matches(':focus-visible')
+  const scenario = scenarios[selectedTopic]
+  const step = scenario.steps[selections.length]
+  answers.replaceChildren()
+  if (step) {
+    const [question, options] = step
+    bubble(question)
+    options.forEach((label, index) => {
+      const button = document.createElement('button')
+      if (scenario.photos && !selections.length) {
+        const photo = new Image()
+        photo.alt = ''
+        photo.src = scenario.photos[index]
+        button.append(photo)
+      }
+      button.append(label)
+      button.onclick = () => {
+        bubble(label, true)
+        chatStep([...selections, label])
+      }
+      answers.append(button)
     })
-  })
+  } else {
+    bubble(scenario.result(selections))
+    const restart = document.createElement('button')
+    restart.textContent = 'Начать заново'
+    restart.onclick = startChat
+    answers.append(restart)
+  }
+  if (keyboard) answers.firstElementChild.focus({ preventScroll: true })
+  messages.scrollTo({ top: messages.scrollHeight, behavior: selections.length && !reduced.matches ? 'smooth' : 'instant' })
 }
-$('#reset').onclick = chat
-chat()
+
+function startChat() {
+  messages.replaceChildren()
+  bubble(scenarios[selectedTopic].intro, true)
+  chatStep([])
+}
+
+function openTopic(index) {
+  selectedTopic = index
+  topics.forEach((button, i) => button.setAttribute('aria-pressed', i === index))
+  $('#topic').textContent = topics[index].textContent
+  $('#bot-summary').textContent = scenarios[index].description
+  reveal($('#bot-summary'))
+  startChat()
+}
+topics.forEach((button, i) => {
+  button.querySelector('svg').setAttribute('aria-hidden', 'true')
+  button.onclick = () => updatePanel(() => openTopic(i))
+})
+$('#reset').onclick = startChat
+openTopic(selectedTopic)
 const papers = [
   'Как выбрать аромат?',
   'Аромат → Объём → Корзина',

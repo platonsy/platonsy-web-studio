@@ -9,14 +9,14 @@
       content="Сайты, интернет-магазины и Telegram-боты для бизнеса. Посмотрите, как устроен магазин CHILL24 Atelier, и обсудите свой проект с Платоном."
     />
     <link rel="icon" href="art/mark.svg" />
-    <link rel="preload" href="art/anton.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="art/manrope.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="studio.css" />
     <script defer src="studio.js"></script>
   </head>
   <body id="top">
     <header>
-      <a class="brand" href="#top"><img src="art/mark.svg" alt="" />PLATONSY<br />WEB STUDIO</a>
+      <a class="brand" href="#top">PLATONSY<br />WEB STUDIO</a>
       <nav id="menu">
         <a href="#about">О студии</a><a href="#work">Кейсы</a><a href="#services">Услуги</a
         ><a href="#process">Как работаем</a><a href="#faq">FAQ</a>
@@ -30,9 +30,33 @@
       <section class="hero">
         <div class="stage">
           <h1>PLATONSY</h1>
-          <div class="scene" aria-hidden="true">
-            <div class="emblem">
-              <img src="art/knot.webp" alt="" fetchpriority="high" />
+          <div class="scene">
+            <div class="device">
+              <div class="display">
+                <button class="project forest" aria-label="Открыть демо дома среди сосен">
+                  <img src="art/pines.webp" alt="" fetchpriority="high" />
+                  <span class="project-name">Сосны</span>
+                  <span class="project-heading">Выходные<br />за городом</span>
+                  <span class="project-action">Выбрать даты</span>
+                </button>
+                <button class="project scent" aria-label="Открыть магазин парфюмерии" inert>
+                  <img src="art/miss-dior.webp" alt="" />
+                  <span class="project-name">Sillage</span>
+                  <span class="project-heading">Найдите<br />свой аромат</span>
+                  <span class="project-action">В магазин</span>
+                </button>
+                <button class="project timepiece" aria-label="Открыть коллекцию часов" inert>
+                  <img src="art/watch-green.webp" alt="" />
+                  <span class="project-name">Arco</span>
+                  <span class="project-heading">Selva</span>
+                  <span class="project-action">Коллекция</span>
+                </button>
+                <div class="phone-nav" role="group" aria-label="Проект на экране">
+                  <button aria-label="Дом среди сосен" aria-pressed="true"></button>
+                  <button aria-label="Парфюмерия" aria-pressed="false"></button>
+                  <button aria-label="Часы" aria-pressed="false"></button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -89,134 +113,158 @@
         <h2>Что создаём</h2>
         <div class="tabs">
           <button aria-pressed="true"><small>01</small>Сайты</button>
-          <button aria-pressed="false"><small>02</small>Telegram-боты</button>
+          <button id="bots" aria-pressed="false"><small>02</small>Telegram-боты</button>
         </div>
-        <div class="showcase">
-          <div>
-            <div class="choices">
-              <button aria-pressed="true">Сайт</button><button id="shop">Магазин</button><button id="redesign">Редизайн</button
-              ><button id="graphics">Графика</button>
-            </div>
-            <h3 id="service-title">Сайт для бизнеса</h3>
-            <p id="description"></p>
-            <a href="https://t.me/vmziks" class="text-link">Обсудить задачу <i></i></a>
-          </div>
-          <div id="previews">
-            <button class="window cabin" aria-label="Открыть демо аренды дома среди сосен" aria-haspopup="dialog">
-              <span class="window-bar">Аренда дома <i></i></span>
-              <span class="view lodge" aria-hidden="true">
-                <!-- Unsplash: Daniel (rAvvQdfwwU0) and Clay Banks (Gn8DmQ_6F4Y) -->
-                <img src="art/pines.webp" loading="lazy" alt="Деревянный дом среди сосен" />
-                <img src="art/hearth.webp" loading="lazy" alt="Гостиная с камином" />
-                <span class="lodge-name">
-                  <svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M1 22 13 2 25 22 M11 22 23 2 35 22 M6 22 18 2 30 22" />
-                  </svg>Сосны
-                </span>
-                <span class="lodge-title">Выходные<br />за городом</span>
-                <span class="lodge-title">Вечер<br />у камина</span>
-                <span class="pick-dates">Выбрать даты</span>
-              </span>
-            </button>
-            <button class="window watches" aria-label="Открыть демо коллекции часов" aria-haspopup="dialog">
-              <span class="window-bar">Коллекция часов <i></i></span>
-              <span class="view arco" aria-hidden="true">
-                <span class="arco-logo">ARCO</span>
-                <span class="arco-line">Автоподзавод</span>
-                <span class="model">
-                  <img src="art/watch-green.webp" loading="lazy" alt="" />
-                  <span class="specs"><b>Selva</b>Зелёный циферблат<br />Браслет из стали</span>
-                </span>
-                <span class="model">
-                  <img src="art/watch-blue.webp" loading="lazy" alt="" />
-                  <span class="specs"><b>Notte</b>Синий циферблат<br />Двухцветный браслет</span>
-                </span>
-                <span class="model">
-                  <img src="art/watch-copper.webp" loading="lazy" alt="" />
-                  <span class="specs"><b>Terra</b>Бордовый циферблат<br />Розовое золото</span>
-                </span>
-              </span>
-            </button>
-            <button class="motion-control" aria-label="Остановить анимацию"></button>
-          </div>
-          <div id="example" hidden>
-            <div class="frame-title">
-              Демо · Магазин парфюмерии
-            </div>
-            <iframe loading="lazy" title="Sillage · Выбор аромата и пробный заказ" src="demo/?embed"></iframe>
-          </div>
-          <div id="compare" hidden>
-            <div class="frame-title">
-              <span>Демо · Запись на прогулку</span>
-              <div class="version" role="group" aria-label="Версия сайта">
-                <button aria-pressed="false">До</button>
-                <button aria-pressed="true">После</button>
+        <div class="service-panel">
+          <div class="showcase">
+            <div>
+              <div class="choices">
+                <button aria-pressed="true">Сайт</button><button id="shop">Магазин</button><button id="redesign">Редизайн</button
+                ><button id="graphics">Графика</button>
               </div>
+              <h3 id="service-title">Сайт для бизнеса</h3>
+              <p id="description"></p>
+              <a href="https://t.me/vmziks" class="text-link">Обсудить задачу <i></i></a>
             </div>
-            <div id="comparison">
-              <div class="old-tour" inert>
-                <strong>Пешие прогулки</strong>
-                <div>
-                  <img loading="lazy" src="art/photo8.webp" alt="Озеро Брайес" />
-                  <b>Озеро Брайес</b>
-                  <span>Италия · Доломитовые Альпы</span>
-                </div>
-                <span>Даты и время прогулок уточняйте по телефону.</span>
+            <div id="previews">
+              <button class="window cabin" aria-label="Открыть демо аренды дома среди сосен" aria-haspopup="dialog">
+                <span class="window-bar">Аренда дома <i></i></span>
+                <span class="view lodge" aria-hidden="true">
+                  <!-- Unsplash: Daniel (rAvvQdfwwU0) and Clay Banks (Gn8DmQ_6F4Y) -->
+                  <img src="art/pines.webp" loading="lazy" alt="Деревянный дом среди сосен" />
+                  <img src="art/hearth.webp" loading="lazy" alt="Гостиная с камином" />
+                  <span class="lodge-name">
+                    <svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 22 13 2 25 22 M11 22 23 2 35 22 M6 22 18 2 30 22" />
+                    </svg>Сосны
+                  </span>
+                  <span class="lodge-title">Выходные<br />за городом</span>
+                  <span class="lodge-title">Вечер<br />у камина</span>
+                  <span class="pick-dates">Выбрать даты</span>
+                </span>
+              </button>
+              <button class="window watches" aria-label="Открыть демо коллекции часов" aria-haspopup="dialog">
+                <span class="window-bar">Коллекция часов <i></i></span>
+                <span class="view arco" aria-hidden="true">
+                  <span class="arco-logo">ARCO</span>
+                  <span class="arco-line">Автоподзавод</span>
+                  <span class="model">
+                    <img src="art/watch-green.webp" loading="lazy" alt="" />
+                    <span class="specs"><b>Selva</b>Зелёный циферблат<br />Браслет из стали</span>
+                  </span>
+                  <span class="model">
+                    <img src="art/watch-blue.webp" loading="lazy" alt="" />
+                    <span class="specs"><b>Notte</b>Синий циферблат<br />Двухцветный браслет</span>
+                  </span>
+                  <span class="model">
+                    <img src="art/watch-copper.webp" loading="lazy" alt="" />
+                    <span class="specs"><b>Terra</b>Бордовый циферблат<br />Розовое золото</span>
+                  </span>
+                </span>
+              </button>
+              <button class="motion-control" aria-label="Остановить анимацию"></button>
+            </div>
+            <div id="example" hidden>
+              <div class="frame-title">
+                Демо · Магазин парфюмерии
               </div>
-              <div class="new-tour">
-                <img loading="lazy" src="art/photo8.webp" alt="Озеро Брайес в Доломитовых Альпах" />
-                <div class="tour-intro">
-                  <span>Италия &nbsp; / &nbsp; Доломиты</span>
-                  <b>Озеро Брайес</b>
-                  <button class="tour-start">Выбрать дату <i></i></button>
+              <iframe loading="lazy" title="Sillage · Выбор аромата и пробный заказ" src="demo/?embed"></iframe>
+            </div>
+            <div id="compare" hidden>
+              <div class="frame-title">
+                <span>Демо · Запись на прогулку</span>
+                <div class="version" role="group" aria-label="Версия сайта">
+                  <button aria-pressed="false">До</button>
+                  <button aria-pressed="true">После</button>
                 </div>
-                <div class="tour-picker" hidden>
-                  <button class="tour-back" aria-label="Закрыть выбор даты">×</button>
-                  <strong>Озеро Брайес</strong>
-                  <div class="tour-options">
-                    <span>Дата прогулки</span>
-                    <div id="days" role="group" aria-label="Дата прогулки"></div>
-                    <span>Начало прогулки</span>
-                    <div id="times" role="group" aria-label="Время начала">
-                      <button>09:00</button><button>12:00</button><button>15:00</button>
+              </div>
+              <div id="comparison">
+                <div class="old-tour" inert>
+                  <strong>Пешие прогулки</strong>
+                  <div>
+                    <img loading="lazy" src="art/photo8.webp" alt="Озеро Брайес" />
+                    <b>Озеро Брайес</b>
+                    <span>Италия · Доломитовые Альпы</span>
+                  </div>
+                  <span>Даты и время прогулок уточняйте по телефону.</span>
+                </div>
+                <div class="new-tour">
+                  <img loading="lazy" src="art/photo8.webp" alt="Озеро Брайес в Доломитовых Альпах" />
+                  <div class="tour-intro">
+                    <span>Италия &nbsp; / &nbsp; Доломиты</span>
+                    <b>Озеро Брайес</b>
+                    <button class="tour-start">Выбрать дату <i></i></button>
+                  </div>
+                  <div class="tour-picker" hidden>
+                    <button class="tour-back" aria-label="Закрыть выбор даты">×</button>
+                    <strong>Озеро Брайес</strong>
+                    <div class="tour-options">
+                      <span>Дата прогулки</span>
+                      <div id="days" role="group" aria-label="Дата прогулки"></div>
+                      <span>Начало прогулки</span>
+                      <div id="times" role="group" aria-label="Время начала">
+                        <button>09:00</button><button>12:00</button><button>15:00</button>
+                      </div>
+                      <button class="tour-confirm">Подтвердить выбор</button>
                     </div>
-                    <button class="tour-confirm">Подтвердить выбор</button>
-                  </div>
-                  <div class="tour-result" hidden>
-                    <b aria-live="polite"></b>
-                    <span>Это пример. Заявка не отправлена.</span>
-                    <button>Начать заново</button>
+                    <div class="tour-result" hidden>
+                      <b aria-live="polite"></b>
+                      <span>Это пример. Заявка не отправлена.</span>
+                      <button>Начать заново</button>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div id="graphic" hidden>
-            <div class="posters" data-angle="0" role="group" aria-label="Демо серии постеров Sonar">
-              <div class="sound-brand">
-                <svg viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">
-                  <path d="m3 20 9-15m-1 21L25 2m-1 21 9-15" />
-                </svg>
-                <span>Демо · Наушники</span>
-              </div>
-              <b class="sound-title" aria-hidden="true">SONAR</b>
-              <div class="headphones" aria-hidden="true"></div>
-              <div class="sound-copy" aria-live="polite">
-                <p>Полноразмерные<br />наушники</p>
-                <p hidden>Мягкие<br />амбушюры</p>
-                <p hidden>Регулируемое<br />оголовье</p>
-              </div>
-              <div class="poster-nav">
-                <button aria-label="Предыдущий постер"><i></i></button>
-                <span>01 / 03</span>
-                <button aria-label="Следующий постер"><i></i></button>
+            <div id="graphic" hidden>
+              <div class="posters" data-angle="0" role="group" aria-label="Демо серии постеров Sonar">
+                <div class="sound-brand">
+                  <svg viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">
+                    <path d="m3 20 9-15m-1 21L25 2m-1 21 9-15" />
+                  </svg>
+                  <span>Демо · Наушники</span>
+                </div>
+                <b class="sound-title" aria-hidden="true">SONAR</b>
+                <div class="headphones" aria-hidden="true"></div>
+                <div class="sound-copy" aria-live="polite">
+                  <p>Полноразмерные<br />наушники</p>
+                  <p hidden>Мягкие<br />амбушюры</p>
+                  <p hidden>Регулируемое<br />оголовье</p>
+                </div>
+                <div class="poster-nav">
+                  <button aria-label="Предыдущий постер"><i></i></button>
+                  <span>01 / 03</span>
+                  <button aria-label="Следующий постер"><i></i></button>
+                </div>
               </div>
             </div>
           </div>
-          <div id="chat" hidden>
-            <div class="frame-title">Демо · Бот записи <button id="reset">Начать заново</button></div>
-            <div id="messages" aria-live="polite"></div>
-            <div id="answers"></div>
+          <div class="bot-panel" hidden>
+            <div class="bot-info">
+              <h3>Что умеет Telegram-бот</h3>
+              <div class="bot-topics" role="group" aria-label="Возможности Telegram-бота">
+                <button><svg viewBox="0 0 24 24"><path d="M3 12 7 4h10l4 8v7H3zM3 12h5l2 3h4l2-3h5"/></svg>Заявки</button>
+                <button aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg>Запись</button>
+                <button><svg viewBox="0 0 24 24"><path d="M4 8h16l1 13H3ZM8 10V7a4 4 0 1 1 8 0v3"/></svg>Продажи</button>
+                <button><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 3v4M10 3h4M8 12v2m8-2v2m-6 3h4"/></svg>AI-помощник</button>
+                <button><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M6 10v4q0 4 4 4h4M18 14v-4q0-4-4-4h-4"/></svg>Автоматизация</button>
+                <button><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 21a6 6 0 0 1 12 0M10 3h4v4h-4z"/></svg>CRM</button>
+                <button><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>Мини-приложение</button>
+              </div>
+              <p id="bot-summary"></p>
+            </div>
+            <div id="chat">
+              <div class="chat-head">
+                <svg viewBox="0 0 24 24"><path d="M21 3 3 10q-2 1 0 2l5 2 9-7-7 8 6 5q1.5 1.2 2-.4Z"/></svg>
+                <span>Демо чата · <span id="topic"></span></span>
+                <button id="reset" aria-label="Начать диалог заново" title="Начать заново">
+                  <svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .5 6"/></svg>
+                </button>
+              </div>
+              <div id="messages" role="log" aria-live="polite" aria-label="Переписка с ботом"></div>
+              <div id="answers"></div>
+            </div>
+            <a href="https://t.me/vmziks" class="text-link">Обсудить бота в Telegram <i></i></a>
           </div>
         </div>
       </section>
