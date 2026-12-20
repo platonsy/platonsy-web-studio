@@ -314,7 +314,7 @@ h3 {
 #previews {
   position: relative;
   container-type: inline-size;
-  aspect-ratio: 1.46;
+  aspect-ratio: 1.36;
   align-self: center;
   isolation: isolate;
 }
@@ -338,21 +338,21 @@ h3 {
 .window-bar i {
   font-size: .8em;
 }
-.lunar {
+.cabin {
   top: 1%;
   left: 1%;
   transform: rotate(-3deg);
 }
-.music {
+.watches {
   right: 2%;
   bottom: 2%;
   width: 72%;
   transform: rotate(6deg);
 }
-.playing .lunar {
+.playing .cabin {
   animation: arrive-back .85s cubic-bezier(.16,.8,.25,1) backwards;
 }
-.playing .music {
+.playing .watches {
   animation: arrive-front .95s .09s cubic-bezier(.16,.8,.25,1) backwards;
 }
 .view {
@@ -364,142 +364,140 @@ h3 {
   text-align: left;
   border-radius: .5cqw;
 }
-.sky {
-  background: #050910;
-  color: white;
+.lodge {
+  color: #fffdf1;
+  background: #192019;
 }
-.sky video {
-  display: block;
+.lodge img {
+  position: absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 55% 65%;
+  transform-origin: 65% 55%;
+  filter: brightness(.73);
 }
-.sky-title, .sky-detail {
+.lodge img + img {
+  opacity: 0;
+  object-position: 65% 60%;
+}
+.lodge-name, .arco-logo, .arco-line {
   position: absolute;
-  left: 6%;
-  top: 20%;
-  font: 14.7cqw/1 Georgia, serif;
+  top: 7%;
+  left: 5%;
+}
+.lodge-name {
+  display: flex;
+  align-items: center;
+  gap: .7cqw;
+  font-size: 1.9cqw;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.lodge-name svg { width: 3.8cqw; }
+.lodge-title {
+  position: absolute;
+  left: 5%;
+  top: 24%;
+  font: 8.9cqw/.92 Georgia, serif;
   letter-spacing: -.055em;
+  text-shadow: 0 .15em .8em #101a10b3;
 }
-.sky-title small {
-  display: block;
-  font: 500 1.55cqw/1.6 Onest, sans-serif;
-  letter-spacing: .28em;
-}
-.sky-detail {
-  font-size: 8cqw;
-  opacity: 0;
-  top: 16%;
-}
-.sky.close-up .sky-title, .sky.close-up .sky-detail {
-  opacity: 0;
-  transform: translateY(-60%);
-}
-.sky.close-up .sky-detail {
-  opacity: 1;
-  transform: translateY(0);
-}
-.sky-title, .sky-detail {
-  transition: transform .65s ease, opacity .52s;
-}
-.vinyl {
-  background: #e8e5db;
-  color: #171615;
-}
-.label, .vinyl-nav {
+.window .lodge-title { top: 17%; font-size: 7.7cqw; }
+.lodge-title + .lodge-title, .specs { opacity: 0; }
+.pick-dates {
   position: absolute;
-  top: 5%;
-  left: 4%;
-  font: 4cqw/1 Anton, sans-serif;
-  letter-spacing: -.02em;
+  bottom: 13%;
+  left: 5%;
+  background: #fffdf1;
+  color: #192019;
+  padding: .78em 1.6em;
+  font: 500 1.8cqw/1.2 Onest, sans-serif;
+  border-radius: 4em;
 }
-.vinyl-nav {
-  inset: 7% 4% auto auto;
-  font: 600 1.7cqw/1 Onest, sans-serif;
-  letter-spacing: .07em;
+.arco {
+  background: #eae6dc;
+  color: #231e18;
 }
-.release, .sleeve, .disc {
-  display: block;
+.arco-logo {
+  font: 4.4cqw/.9 Georgia, serif;
+  letter-spacing: -.04em;
+}
+.arco-line {
+  left: auto;
+  right: 5%;
+  font-size: 1.48cqw;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.model > img, .model button {
   position: absolute;
-  width: 35%;
-  aspect-ratio: 1;
-  left: 32.5%;
-  top: 18%;
+  left: 50%;
+  top: 54%;
+  height: 80%;
+  aspect-ratio: 460 / 860;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(1cqw 1.6cqw 1.1cqw #30251436);
 }
-.release {
-  z-index: 1;
-  animation: select-record 7.5s cubic-bezier(.65,0,.25,1) infinite;
+.model button img { height: 100%; }
+.model button:focus-visible { outline: 2px solid; }
+.specs {
+  pointer-events: none;
+  position: absolute;
+  top: 36%;
+  left: 8%;
+  font-size: 2.15cqw;
+  line-height: 1.5;
 }
-.sleeve {
-  background: #fa592f;
-  box-shadow: 0 2cqw 2cqw #2d1a122e, inset .3cqw 0 #ffffff45;
-  overflow: hidden;
-  text-align: center;
-  font: 11cqw/1.35 Anton, sans-serif;
-  letter-spacing: -.03em;
+.specs b {
+  display: block;
+  font: 10.5cqw/1 Georgia, serif;
+  letter-spacing: -.065em;
+  margin-bottom: .14em;
 }
-.left, .right {
-  color: #f3ebe1;
-  font: italic 12cqw/2.75 Georgia, serif;
-  letter-spacing: -.1em;
-  background: #233c50;
-  left: -6%;
-  animation: flip-left 7.5s cubic-bezier(.65,0,.25,1) infinite;
-  transform-origin: left;
+#viewer .view { border-radius: 0; }
+#viewer .pick-dates { font-size: clamp(14px, 1.8cqw, 20px); }
+#viewer .pick-dates:active { transform: scale(.96); }
+#viewer .demo-tools { justify-content: flex-end; }
+.demo-tools button:not(.playback) {
+  width: 48px;
+  height: 42px;
+  font-size: 23px;
 }
-.right {
-  left: 71%;
-  color: #19332d;
-  background: #9ea983;
-  transform-origin: right;
-  animation-name: flip-right;
+.playback { margin-right: auto; }
+.stay {
+  border-top: var(--rule);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  font-size: 14px;
 }
-.main-sleeve {
-  inset: 0;
+.stay input {
+  display: block;
+  margin-top: 5px;
+  padding: 7px;
+  border: var(--rule);
+  border-radius: 5px;
+  background: white;
   width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 16px;
 }
-.main-sleeve svg {
-  position: absolute;
-  width: 120%;
-  top: 29%;
-  left: -10%;
-}
-.disc {
-  width: 98%;
-  top: 1%;
-  left: 1%;
-  border-radius: 50%;
-  background: #111 url(art/disc.webp) center / cover;
-  display: grid;
-  place-items: center;
-  animation: slide-out 7.5s cubic-bezier(.6,0,.24,1) infinite;
-}
-.disc span {
-  display: grid;
-  place-items: center;
-  width: 35%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fa592f;
-  color: #1c1716;
-  font: 5cqw/1 Anton, sans-serif;
-  animation: spin 2s linear infinite;
-}
-@keyframes select-record {
-  0%, 14%, 92%, 100% { transform: none; }
-  32%, 75% { transform: translateX(-46%) scale(1.13); }
-}
-@keyframes flip-left {
-  0%, 13%, 93%, 100% { transform: none; }
-  30%, 76% { transform: perspective(75cqw) translateX(-86%) rotateY(60deg); }
-}
-@keyframes flip-right {
-  0%, 13%, 93%, 100% { transform: none; }
-  30%, 76% { transform: perspective(75cqw) translateX(86%) rotateY(-60deg); }
-}
-@keyframes slide-out {
-  0%, 25%, 82%, 100% { transform: none; }
-  43%, 69% { transform: translateX(86%); }
+.stay output, .stay small { grid-column: 1 / -1; }
+.stay small { color: #605f5b; }
+@container (max-width: 620px) {
+  .screen .view { aspect-ratio: 1.04; }
+  .screen .lodge-title { font-size: 14cqw; }
+  .screen .lodge-name { font-size: 3cqw; }
+  .screen .lodge-name svg { width: 6cqw; }
+  .screen .arco-logo { font-size: 7cqw; }
+  .screen .arco-line { font-size: 2.4cqw; }
+  .screen .model button { height: 54%; }
+  .screen .specs { font-size: 3.5cqw; left: 5%; top: 40%; }
+  .screen .specs b { font-size: 13cqw; }
 }
 #viewer {
   width: min(1000px, 95vw, 144svh);
@@ -511,9 +509,6 @@ h3 {
 .dismiss { font-size: 28px; width: 42px; height: 42px; }
 .playback { min-height: 42px; padding-inline: 6px; }
 .screen { container-type: inline-size; }
-.paused .view * { animation-play-state: paused; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
 .motion-control {
   position: absolute;
   bottom: 0;
@@ -549,18 +544,18 @@ h3 {
   from { opacity: 0; transform: translate(3%, 32%) rotate(16deg); }
 }
 @media (hover: hover) {
-  .lunar:hover { transform: translate(-1%, -4%) rotate(-1deg); }
-  .music:hover { transform: translateY(-4%) rotate(2deg); }
+  .cabin:hover { transform: translate(-1%, -4%) rotate(-1deg); }
+  .watches:hover { transform: translateY(-4%) rotate(2deg); }
 }
 .window:focus-visible {
   z-index: 1;
   outline: 3px solid var(--ink);
 }
 @media (max-width: 520px) {
-  #previews { aspect-ratio: 1.14; }
+  #previews { aspect-ratio: 1.1; }
   .window { width: 86%; }
-  .music { width: 79%; }
-  .music .view { aspect-ratio: 1.92; }
+  .watches { width: 79%; }
+  .watches .view { aspect-ratio: 1.92; }
 }
 #example,
 #compare,

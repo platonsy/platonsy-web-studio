@@ -102,33 +102,38 @@
             <a href="https://t.me/vmziks" class="text-link">Обсудить задачу <i></i></a>
           </div>
           <div id="previews">
-            <button class="window lunar" aria-label="Увеличить анимацию сайта планетария" aria-haspopup="dialog">
-              <span class="window-bar">Сайт планетария <i></i></span>
-              <span class="view sky" aria-hidden="true">
-                <video muted loop playsinline preload="none" poster="art/luna.webp" src="art/luna.mp4"></video>
-                <span class="sky-title"><small>ПЛАНЕТАРИЙ</small>LUNA</span>
-                <span class="sky-detail">Лунные моря</span>
+            <button class="window cabin" aria-label="Открыть демо аренды дома среди сосен" aria-haspopup="dialog">
+              <span class="window-bar">Аренда дома <i></i></span>
+              <span class="view lodge" aria-hidden="true">
+                <!-- Unsplash: Daniel (rAvvQdfwwU0) and Clay Banks (Gn8DmQ_6F4Y) -->
+                <img src="art/pines.webp" loading="lazy" alt="Деревянный дом среди сосен" />
+                <img src="art/hearth.webp" loading="lazy" alt="Гостиная с камином" />
+                <span class="lodge-name">
+                  <svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 22 13 2 25 22 M11 22 23 2 35 22 M6 22 18 2 30 22" />
+                  </svg>Сосны
+                </span>
+                <span class="lodge-title">Выходные<br />за городом</span>
+                <span class="lodge-title">Вечер<br />у камина</span>
+                <span class="pick-dates">Выбрать даты</span>
               </span>
             </button>
-            <button class="window music" aria-label="Увеличить анимацию каталога винила" aria-haspopup="dialog">
-              <span class="window-bar">Каталог винила <i></i></span>
-              <span class="view vinyl" aria-hidden="true">
-                <span class="label">SIDE A</span>
-                <span class="vinyl-nav">КОЛЛЕКЦИЯ  /  03</span>
-                <span class="sleeve left">wave</span>
-                <span class="sleeve right">echo</span>
-                <span class="release">
-                  <span class="disc"><span>33</span></span>
-                  <span class="sleeve main-sleeve">
-                    PULSE
-                    <svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="3">
-                      <path d="M0 29 Q21 75 50 29 T100 29" />
-                      <path d="M0 35 Q21 81 50 35 T100 35" />
-                      <path d="M0 41 Q21 87 50 41 T100 41" />
-                      <path d="M0 47 Q21 93 50 47 T100 47" />
-                      <path d="M0 53 Q21 99 50 53 T100 53" />
-                    </svg>
-                  </span>
+            <button class="window watches" aria-label="Открыть демо коллекции часов" aria-haspopup="dialog">
+              <span class="window-bar">Коллекция часов <i></i></span>
+              <span class="view arco" aria-hidden="true">
+                <span class="arco-logo">ARCO</span>
+                <span class="arco-line">Автоподзавод</span>
+                <span class="model">
+                  <img src="art/watch-green.webp" loading="lazy" alt="" />
+                  <span class="specs"><b>Selva</b>Зелёный циферблат<br />Браслет из стали</span>
+                </span>
+                <span class="model">
+                  <img src="art/watch-blue.webp" loading="lazy" alt="" />
+                  <span class="specs"><b>Notte</b>Синий циферблат<br />Двухцветный браслет</span>
+                </span>
+                <span class="model">
+                  <img src="art/watch-copper.webp" loading="lazy" alt="" />
+                  <span class="specs"><b>Terra</b>Бордовый циферблат<br />Розовое золото</span>
                 </span>
               </span>
             </button>
@@ -317,9 +322,16 @@
         <button aria-label="Закрыть" class="dismiss">×</button>
       </div>
       <div class="screen"></div>
-      <div class="frame-title">
+      <div class="frame-title demo-tools">
         <button class="playback">Пауза</button>
-        <a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener">Карта Луны · NASA / SVS <i></i></a>
+        <button class="step-back" aria-label="Назад">←</button>
+        <button class="step-next" aria-label="Вперёд">→</button>
+      </div>
+      <div class="stay" hidden>
+        <label>Заезд<input type="date" required /></label>
+        <label>Выезд<input type="date" required /></label>
+        <output>Выберите даты заезда и выезда</output>
+        <small>Демо без бронирования</small>
       </div>
     </dialog>
     <footer class="wrap dark" id="contact">

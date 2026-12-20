@@ -149,23 +149,82 @@ let inView = false
 let paused = false
 let viewerPaused = false
 
-document.addEventListener('timeupdate', (event) => {
-  const video = event.target
-  if (video.matches('.sky video')) {
-    video.parentElement.classList.toggle('close-up', video.currentTime > 2.7 && video.currentTime < 6.7)
+// Keep each scene on one timeline, including when it opens in the dialog.
+function animateScene(scene) {
+  const lodge = scene.matches('.lodge')
+  const models = scene.querySelectorAll('.model')
+  const count = lodge ? 2 : models.length
+  const step = lodge ? 6000 : 7200
+  const tracks = []
+  function track(node, frames) {
+    const animation = node.animate(frames, { duration: step * count, iterations: Infinity })
+    animation.pause()
+    tracks.push(animation)
   }
-}, true)
-function playback(root, running) {
-  root.classList.toggle('paused', !running)
-  const video = root.querySelector('video')
-  if (!video) return
-  if (!running) video.pause()
-  else video.play().catch(() => { /* Keep the poster if autoplay is unavailable. */ })
+  const ease = 'cubic-bezier(.38,0,.18,1)'
+  if (lodge) {
+    const [house, fire] = scene.querySelectorAll('img')
+    const [outside, inside] = scene.querySelectorAll('.lodge-title')
+    track(house, [
+      { transform: 'scale(1)', easing: 'ease-in' },
+      { offset: .33, transform: 'scale(1.12)', easing: ease },
+      { offset: .55, transform: 'scale(1.85)' },
+      { offset: .75, transform: 'scale(1)' },
+      { transform: 'scale(1)' },
+    ])
+    track(fire, [
+      { opacity: 0, transform: 'scale(1)' },
+      { offset: .4, opacity: 0, transform: 'scale(1)', easing: 'ease-in-out' },
+      { offset: .52, opacity: 1, transform: 'scale(1.09)' },
+      { offset: .89, opacity: 1, transform: 'scale(1.19)', easing: 'ease-in-out' },
+      { opacity: 0, transform: 'scale(1.22)' },
+    ])
+    const caption = (offset, opacity, y) => ({ offset, opacity, transform: 'translateY(' + y + '%)', easing: ease })
+    track(outside, [caption(0, 1, 0), caption(.35, 1, 0), caption(.43, 0, -30), caption(.91, 0, 30), caption(1, 1, 0)])
+    track(inside, [caption(0, 0, 30), caption(.46, 0, 30), caption(.54, 1, 0), caption(.87, 1, 0), caption(.95, 0, -30), caption(1, 0, 30)])
+  } else {
+    models.forEach((model, index) => {
+      const images = []
+      const specs = []
+      for (let i = 0; i < count; i++) {
+        const selected = i === index
+        const pose = (time, x, angle, scale, opacity) => ({
+          offset: (i + time) / count, opacity, easing: ease,
+          transform: `translate(-50%,-50%) translateX(${x}cqw) rotate(${angle}deg) scale(${scale})`,
+        })
+        const row = time => pose(time, (index - 1) * 28, [-10, 6, 12][index], 1, 1)
+        const focus = time => selected
+          ? pose(time, 22, -12, 1.64, 1)
+          : pose(time, index < i ? -60 : 60, 22, .75, 0)
+        images.push(row(0), row(.26), focus(selected ? .46 : .38), focus(selected ? .82 : .88), row(1))
+        const info = (time, opacity) => ({
+          offset: (i + time) / count, opacity, easing: ease,
+          transform: opacity ? 'translateX(0)' : 'translateX(-15%)',
+        })
+        specs.push(info(0, 0), info(.39, 0), info(.51, Number(selected)), info(.79, Number(selected)), info(.9, 0))
+      }
+      track(model.firstElementChild, images)
+      track(model.querySelector('.specs'), specs)
+    })
+  }
+  return {
+    tracks, step, count,
+    time: () => tracks[0].currentTime,
+    seek: time => tracks.forEach(animation => { animation.currentTime = time }),
+  }
+}
+
+const cards = all('.window').map(card => animateScene(card.querySelector('.view')))
+let activeScene
+function playback(scene, running) {
+  for (const track of scene.tracks) running ? track.play() : track.pause()
 }
 function syncMotion() {
   const visible = !document.hidden && !reduced.matches
-  playback(previews, visible && inView && !paused && !viewer.open)
-  playback(screen, visible && viewer.open && !viewerPaused)
+  previews.classList.toggle('paused', paused)
+  cards.forEach(scene => playback(scene, visible && inView && !paused && !viewer.open))
+  if (activeScene) playback(activeScene, visible && viewer.open && !viewerPaused)
+  $('.playback').textContent = viewerPaused ? 'Продолжить' : 'Пауза'
 }
 const observer = new IntersectionObserver(([entry]) => {
   inView = entry.intersectionRatio >= 0.18
@@ -180,28 +239,110 @@ $('.motion-control').onclick = (event) => {
   event.currentTarget.setAttribute('aria-label', paused ? 'Включить анимацию' : 'Остановить анимацию')
   syncMotion()
 }
-all('.window').forEach((card) => {
+const stay = $('.stay')
+const [arrival, departure] = all('.stay input')
+function updateStay() {
+  const first = arrival.valueAsNumber
+  const day = 86400000
+  departure.min = arrival.validity.valid ? new Date(first + day).toISOString().slice(0, 10) : arrival.min
+  const nights = (departure.valueAsNumber - first) / day
+  let result = 'Выберите даты заезда и выезда'
+  if (arrival.validity.rangeUnderflow) result = 'Выберите заезд сегодня или позже'
+  else if (nights <= 0) result = 'Выезд должен быть позже заезда'
+  else if (nights > 0) result = 'Количество ночей — ' + nights
+  $('.stay output').textContent = result
+}
+stay.oninput = updateStay
+function addDatePicker(scene) {
+  const link = scene.querySelector('.pick-dates')
+  const button = document.createElement('button')
+  button.textContent = link.textContent
+  button.className = link.className
+  link.replaceWith(button)
+  button.setAttribute('aria-expanded', 'false')
+  button.onclick = () => {
+    stay.hidden = !stay.hidden
+    button.setAttribute('aria-expanded', !stay.hidden)
+    button.textContent = stay.hidden ? 'Выбрать даты' : 'Скрыть даты'
+    if (stay.hidden) return
+    const today = new Date()
+    arrival.min = new Date(today - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+    updateStay()
+    arrival.focus()
+  }
+}
+
+function addWatchControls(scene) {
+  scene.querySelectorAll('.model').forEach((model, index) => {
+    const button = document.createElement('button')
+    const image = model.querySelector('img')
+    button.setAttribute('aria-label', 'Изменить масштаб часов ' + model.querySelector('b').textContent)
+    image.replaceWith(button)
+    button.append(image)
+    button.onfocus = () => {
+      if (button.matches(':focus-visible')) showFrame(index + .1)
+    }
+    button.onclick = () => {
+      const zoomed = Number(getComputedStyle(model.querySelector('.specs')).opacity) > .5
+      showFrame(index + (zoomed ? .1 : .6))
+    }
+  })
+}
+
+all('.window').forEach((card, index) => {
   card.onclick = () => {
     const scene = card.querySelector('.view').cloneNode(true)
-    scene.classList.remove('close-up')
+    scene.removeAttribute('aria-hidden')
     $('#viewer-title').textContent = card.querySelector('.window-bar').textContent + ' · Демо'
-    $('#viewer a').hidden = !scene.querySelector('video')
+    if (scene.matches('.lodge')) addDatePicker(scene)
+    else addWatchControls(scene)
     screen.replaceChildren(scene)
-    viewerPaused = false
-    $('.playback').textContent = 'Пауза'
+    activeScene = animateScene(scene)
+    activeScene.seek(cards[index].time())
+    viewerPaused = paused
     viewer.showModal()
     syncMotion()
   }
 })
-$('.playback').onclick = (event) => {
+function showFrame(position) {
+  viewerPaused = true
+  syncMotion()
+  const { tracks, seek, step } = activeScene
+  const previous = tracks.map(track => {
+    const { opacity, transform } = getComputedStyle(track.effect.target)
+    return { opacity, transform }
+  })
+  seek(position * step)
+  if (reduced.matches) return
+  // Blend the current pose into the chosen frame, even halfway through autoplay.
+  tracks.forEach((track, i) => {
+    track.effect.target.animate([previous[i], {}], { duration: 550, easing: 'cubic-bezier(.22,.7,.25,1)' })
+  })
+}
+function changeScene(direction) {
+  const { count, step, time } = activeScene
+  const index = (Math.floor(time() / step) + direction + count) % count
+  showFrame(index + .6)
+}
+$('.step-back').onclick = () => changeScene(-1)
+$('.step-next').onclick = () => changeScene(1)
+onSwipe(screen, changeScene)
+viewer.onkeydown = event => {
+  if (event.target.matches('input')) return
+  if (event.key === 'ArrowLeft') changeScene(-1)
+  if (event.key === 'ArrowRight') changeScene(1)
+}
+$('.playback').onclick = () => {
   viewerPaused = !viewerPaused
-  event.currentTarget.textContent = viewerPaused ? 'Продолжить' : 'Пауза'
   syncMotion()
 }
 $('.dismiss').onclick = () => viewer.close()
 viewer.onclose = () => {
-  syncMotion()
+  activeScene.tracks.forEach(track => track.cancel())
+  activeScene = null
+  stay.hidden = true
   screen.replaceChildren()
+  syncMotion()
 }
 group('.showcase > div:first-child .choices', service)
 group('.tabs', (index) => (index ? service(4) : $('.showcase .choices button[aria-pressed=true]').click()))
