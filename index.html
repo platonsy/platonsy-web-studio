@@ -94,7 +94,7 @@
         <div class="showcase">
           <div>
             <div class="choices">
-              <button aria-pressed="true">Сайт</button><button>Магазин</button><button id="redesign">Редизайн</button
+              <button aria-pressed="true">Сайт</button><button id="shop">Магазин</button><button id="redesign">Редизайн</button
               ><button id="graphics">Графика</button>
             </div>
             <h3 id="service-title">Сайт для бизнеса</h3>
@@ -141,9 +141,9 @@
           </div>
           <div id="example" hidden>
             <div class="frame-title">
-              Пример корзины · Пробный заказ
+              Демо · Магазин парфюмерии
             </div>
-            <iframe loading="lazy" title="Интерактивный пример корзины" src="demo/?embed"></iframe>
+            <iframe loading="lazy" title="Sillage · Выбор аромата и пробный заказ" src="demo/?embed"></iframe>
           </div>
           <div id="compare" hidden>
             <div class="frame-title">
@@ -192,27 +192,25 @@
             </div>
           </div>
           <div id="graphic" hidden>
-            <div class="posters" role="group" aria-label="Примеры карточек кроссовок">
-              <button class="poster volt" data-slot="center" disabled>
-                <img loading="lazy" src="art/photo4.webp" alt="Салатовые кроссовки Volt" />
-                <b>VOLT</b>
-                <span class="spec">Для бега <span>EU 38–44</span></span>
-              </button>
-              <button class="poster pure" data-slot="right">
-                <img loading="lazy" src="art/photo3.webp" alt="Белые кеды Pure White" />
-                <b>PURE<br />WHITE</b>
-                <span class="spec">Кеды <span>EU 37–44</span></span>
-              </button>
-              <button class="poster red" data-slot="left">
-                <img loading="lazy" src="art/photo0.webp" alt="Красные кроссовки Red Run" />
-                <b>RED RUN</b>
-                <span class="spec">Для бега <span>EU 38–44</span></span>
-              </button>
-            </div>
-            <div class="poster-nav">
-              <button aria-label="Предыдущая карточка"><i></i></button>
-              <span aria-live="polite" aria-atomic="true">Демо · 01 / 03</span>
-              <button aria-label="Следующая карточка"><i></i></button>
+            <div class="posters" data-angle="0" role="group" aria-label="Демо серии постеров Sonar">
+              <div class="sound-brand">
+                <svg viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">
+                  <path d="m3 20 9-15m-1 21L25 2m-1 21 9-15" />
+                </svg>
+                <span>Демо · Наушники</span>
+              </div>
+              <b class="sound-title" aria-hidden="true">SONAR</b>
+              <div class="headphones" aria-hidden="true"></div>
+              <div class="sound-copy" aria-live="polite">
+                <p>Полноразмерные<br />наушники</p>
+                <p hidden>Мягкие<br />амбушюры</p>
+                <p hidden>Регулируемое<br />оголовье</p>
+              </div>
+              <div class="poster-nav">
+                <button aria-label="Предыдущий постер"><i></i></button>
+                <span>01 / 03</span>
+                <button aria-label="Следующий постер"><i></i></button>
+              </div>
             </div>
           </div>
           <div id="chat" hidden>
@@ -230,22 +228,22 @@
             <details open name="step">
               <summary>Обсуждаем задачу</summary>
               <p>
-                В магазине обуви покупатель хочет быстро найти кроссовки своего размера. Определяем, что
-                нужно для заказа, и согласуем объём работ и сроки.
+                Покупатель выбирает духи с телефона. Уточняем, какие ноты и объёмы показать для каждого аромата
+                и как магазин будет принимать заказы.
               </p>
             </details>
             <details name="step">
               <summary>Собираем прототип</summary>
               <p>
-                Продумываем путь от витрины до покупки. Проверяем, удобно ли открыть карточку, выбрать размер
+                Продумываем путь от витрины до покупки. Проверяем, удобно ли открыть карточку, выбрать объём
                 и вернуться к каталогу с телефона.
               </p>
             </details>
             <details name="step">
               <summary>Разрабатываем магазин</summary>
               <p>
-                Подключаем фильтры, настраиваем выбор размера и подсчёт суммы в корзине. Показываем рабочую
-                версию.
+                Добавляем фильтр по объёму и корзину. Проверяем, что флаконы одного аромата разного объёма
+                можно заказать по отдельности.
               </p>
             </details>
             <details name="step">

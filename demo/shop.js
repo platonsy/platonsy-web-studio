@@ -1,29 +1,28 @@
-const $ = (selector) => document.querySelector(selector)
+const $ = selector => document.querySelector(selector)
+// Unsplash photographs by Jessica Weiller (So4eFi-d1nc), Karly Jones (4i9ef6xU738),
+// Majed Swan (SYB0KQmt2aY) and Alina Rubo (HjO5vw_PP5c). Volumes are demo options.
 const products = [
-  { name: 'Red Run', price: 12900, image: 0, sizes: [38, 39, 40, 41, 42, 43, 44] },
-  { name: 'Air Clay', price: 14900, image: 2, sizes: [39, 40, 41, 43] },
-  { name: 'Pure White', price: 10800, image: 3, sizes: [37, 38, 39, 41, 42] },
-  { name: 'Volt', price: 16500, image: 4, sizes: [38, 39, 40, 41, 42, 43, 44] },
-  { name: 'Field', price: 11900, image: 6, sizes: [41, 42, 43, 44, 45] },
-  { name: 'Sand', price: 9900, image: 1, sizes: [38, 39, 40, 41, 42] },
+  { name: 'Miss Dior', brand: 'Dior', image: 'miss-dior', notes: 'Мандарин, роза, пачули', sizes: [30, 50, 100] },
+  { name: 'Sun di Gioia', brand: 'Giorgio Armani', image: 'sun', notes: 'Фрезия, иланг-иланг, ваниль', sizes: [30, 50] },
+  { name: 'Daisy', brand: 'Marc Jacobs', image: 'daisy', notes: 'Земляника, фиалка, жасмин', sizes: [50, 100] },
+  { name: 'Gentleman', brand: 'Givenchy', image: 'gentleman', notes: 'Груша, ирис, кожа', sizes: [50, 100] },
 ]
-const money = (n) => n.toLocaleString('ru-RU') + ' ₽'
-const photo = (item) => '../art/photo' + item.image + '.webp'
+const photo = item => '../art/' + item.image + '.webp'
 const dialog = $('dialog')
 const body = $('#body')
 const filter = $('select')
 const cart = new Map()
-const cartKey = 'form-demo-v1'
+const cartKey = 'sillage-demo-v1'
 try {
   const lines = JSON.parse(sessionStorage.getItem(cartKey) || '[]')
   for (const line of lines) {
-    const item = products.find((product) => product.name === line.name)
+    const item = products.find(product => product.name === line.name)
     if (item?.sizes.includes(line.size) && Number.isSafeInteger(line.count) && line.count > 0) {
       cart.set(item.name + line.size, { item, size: line.size, count: line.count })
     }
   }
 } catch {
-  /* The demo also works without browser storage. */
+  // Storage may be disabled in a private tab.
 }
 function syncCart() {
   const lines = Array.from(cart.values(), ({ item, size, count }) => ({ name: item.name, size, count }))
@@ -31,73 +30,90 @@ function syncCart() {
   try {
     sessionStorage.setItem(cartKey, JSON.stringify(lines))
   } catch {
-    /* Keep the cart in memory. */
+    // Keep the cart in memory.
   }
 }
 syncCart()
+
 let index = 0
 function slide(step) {
   index = (index + step + products.length) % products.length
   const item = products[index]
   $('.photo img').src = photo(item)
-  $('.photo img').alt = item.name
-  $('#model').innerHTML = '<h2>' + item.name + '</h2><p>' + money(item.price) + '</p>'
-  $('.slider span').textContent = index + 1 + ' / ' + products.length
-  if (step && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    $('.photo img').animate(
-      [
-        { opacity: 0.3, transform: 'scale(1.08)' },
-        { opacity: 1, transform: 'scale(1)' },
-      ],
-      400,
-    )
+  $('.photo img').alt = 'Открыть ' + item.name
+  $('#model').innerHTML = '<p>' + item.brand + '</p><h2>' + item.name + '</h2>'
+  $('.slider span').textContent = '0' + (index + 1) + ' / 0' + products.length
+  if (step && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('.photo img').animate([
+      { opacity: .35, transform: 'scale(1.14) translateX(' + step * 4 + '%)' },
+      { opacity: 1, transform: 'scale(1)' },
+    ], { duration: 640, easing: 'cubic-bezier(.16,.8,.25,1)' })
+    $('#model').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 400)
   }
 }
 $('.slider button').onclick = () => slide(-1)
 $('.slider button:last-child').onclick = () => slide(1)
 $('#pick').onclick = $('.photo').onclick = () => pick(products[index])
+let start
+$('.photo').ontouchstart = e => { start = e.touches.length === 1 ? e.touches[0] : null }
+$('.photo').ontouchend = e => {
+  if (!start) return
+  const end = e.changedTouches[0]
+  const dx = end.clientX - start.clientX
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) slide(-Math.sign(dx))
+  start = null
+}
 slide(0)
-for (let size = 37; size <= 45; size++) filter.add(new Option('EU ' + size, size))
+
+function showCatalog(open) {
+  $('#drop').hidden = open
+  $('#catalog').hidden = !open
+  $('#browse').setAttribute('aria-expanded', open)
+  $('#browse').textContent = open ? 'Витрина' : 'Каталог'
+  window.scrollTo({ top: 0, behavior: 'instant' })
+}
+$('#browse').onclick = () => showCatalog($('#catalog').hidden)
+$('.logo').onclick = () => showCatalog(false)
+const volumes = new Set(products.flatMap(item => item.sizes))
+for (const size of volumes) filter.add(new Option(size + ' мл', size))
 function catalog() {
   $('.products').replaceChildren()
   for (const item of products) {
     if (filter.value && !item.sizes.includes(Number(filter.value))) continue
     const card = document.createElement('button')
-    card.innerHTML =
-      '<div><img loading="lazy" src="' +
-      photo(item) +
-      '" alt=""></div><b>' +
-      item.name +
-      '</b>' +
-      money(item.price)
+    card.innerHTML = '<span><img loading="lazy" src="' + photo(item) + '" alt=""></span><small>' +
+      item.brand + '</small><b>' + item.name + '</b>'
     card.onclick = () => pick(item, Number(filter.value))
     $('.products').append(card)
   }
 }
 filter.onchange = catalog
 catalog()
+
 function openPanel(title, html) {
-  $('dialog h2').textContent = title
+  $('#panel-title').textContent = title
   body.innerHTML = html
   if (!dialog.open) dialog.showModal()
+  else $('#close').focus({ preventScroll: true })
   dialog.scrollTop = 0
 }
 $('#close').onclick = () => dialog.close()
 function pick(item, size) {
-  openPanel(
-    item.name,
-    '<img src="' +
-      photo(item) +
-      '" alt="' +
-      item.name +
-      '"><p>Размер EU</p><div class="sizes"></div><button class="primary" disabled>В корзину <span></span></button>',
-  )
+  openPanel(item.name, `
+    <div class="detail">
+      <div><img src="${photo(item)}" alt="${item.name}" /></div>
+      <div class="options">
+        <small>${item.brand} · Ноты аромата</small>
+        <p>${item.notes}</p>
+        <div class="sizes" role="group" aria-label="Объём"></div>
+        <button class="primary" disabled>В корзину</button>
+      </div>
+    </div>`)
   const add = $('#body .primary')
-  add.lastChild.textContent = money(item.price)
-  add.lastChild.style.fontSize = '1em'
   for (const value of item.sizes) {
     const button = document.createElement('button')
-    button.textContent = value
+    button.textContent = value + ' мл'
+    button.setAttribute('aria-pressed', 'false')
     button.onclick = () => {
       size = value
       for (const option of $('.sizes').children) option.setAttribute('aria-pressed', option === button)
@@ -110,61 +126,50 @@ function pick(item, size) {
     const id = item.name + size
     if (!cart.has(id)) cart.set(id, { item, size, count: 0 })
     cart.get(id).count++
+    syncCart()
     bag()
   }
 }
 function bag() {
-  let total = 0
+  let volume = 0
   let count = 0
   openPanel('Корзина', '')
   for (const [id, line] of cart) {
     const { item, size } = line
     count += line.count
-    total += item.price * line.count
+    volume += size * line.count
     const row = document.createElement('div')
     row.className = 'row'
-    row.innerHTML =
-      '<img alt="" src="' +
-      photo(item) +
-      '"><div>' +
-      item.name +
-      ' · ' +
-      size +
-      '<div class="amount"><button aria-label="Убрать одну пару">−</button>' +
-      line.count +
-      '<button aria-label="Добавить пару">+</button></div></div>' +
-      money(item.price * line.count)
+    row.innerHTML = `<img alt="" src="${photo(item)}">
+      <div>${item.name}<p>${size} мл</p></div>
+      <div class="amount">
+        <button aria-label="Убрать флакон ${item.name} ${size} мл">−</button>
+        ${line.count}
+        <button aria-label="Добавить флакон ${item.name} ${size} мл">+</button>
+      </div>`
     row.querySelectorAll('button').forEach((button, i) => {
       button.onclick = () => {
         line.count += i ? 1 : -1
         if (!line.count) cart.delete(id)
+        syncCart()
+        const top = dialog.scrollTop
         bag()
+        dialog.scrollTop = top
       }
     })
     body.append(row)
   }
-  syncCart()
   if (count) {
-    body.insertAdjacentHTML(
-      'beforeend',
-      '<h3>Итого ' +
-        money(total) +
-        '</h3><p>Демо без оплаты и доставки.</p><button id="order" class="primary">Оформить демо-заказ</button>',
-    )
+    const total = 'Флаконов — ' + count + ' · Всего ' + volume + ' мл'
+    body.insertAdjacentHTML('beforeend',
+      '<p class="total">' + total + '</p><button id="order" class="primary">Оформить демо-заказ</button>')
     $('#order').onclick = () => {
       cart.clear()
       syncCart()
-      openPanel(
-        'Демо-заказ оформлен',
-        '<p>Всего пар: ' +
-          count +
-          '. Сумма: ' +
-          money(total) +
-          '.</p><p>Это пример заказа. Данные никуда не отправлялись.</p>',
-      )
+      openPanel('Демо-заказ оформлен', '<p>' + total + '</p><p>Без оплаты и отправки данных.</p>')
       again()
     }
-  } else body.textContent = 'В корзине пока нет товаров.'
+  } else body.textContent = 'В корзине пока нет ароматов.'
   again()
 }
 function again() {
@@ -173,7 +178,8 @@ function again() {
     dialog.close()
     filter.value = ''
     catalog()
-    $('#catalog').scrollIntoView()
+    showCatalog(true)
+    $('#browse').focus({ preventScroll: true })
   }
 }
 $('#bag').onclick = bag

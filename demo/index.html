@@ -3,50 +3,53 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Пример корзины · PLATONSY WEB STUDIO</title>
+    <title>Sillage · Демо магазина парфюмерии</title>
     <meta name="robots" content="noindex" />
     <script>
-      if (window === window.top) location.replace('../#work')
+      if (window === window.top) location.replace('../#shop')
     </script>
     <link rel="stylesheet" href="../base.css" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="shop.js"></script>
   </head>
-  <body class="embed">
+  <body>
     <header>
-      <a class="logo" href="#drop" aria-label="К витрине">FORM</a>
-      <a href="#catalog">Каталог</a>
-      <button id="bag">Корзина (<span>0</span>)</button>
+      <button class="logo" aria-label="Sillage · К витрине">Sillage</button>
+      <button id="browse" aria-controls="catalog" aria-expanded="false">Каталог</button>
+      <button id="bag" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 7h16l1 15H3L4 7Z M8 11V6a4 4 0 1 1 8 0v5" />
+        </svg>
+        Корзина (<span>0</span>)
+      </button>
     </header>
     <main>
       <section id="drop">
         <div class="info">
-          <h1>FORM</h1>
-          <div id="model"></div>
-          <button class="primary" id="pick">Выбрать размер <span>+</span></button>
-          <div class="slider">
-            <button aria-label="Предыдущая модель">←</button><span></span
-            ><button aria-label="Следующая модель">→</button>
-          </div>
+          <h1>Найдите<br /><em>свой</em> аромат</h1>
+          <div id="model" aria-live="polite"></div>
+          <button class="primary" id="pick" aria-haspopup="dialog">Выбрать объём</button>
         </div>
-        <button class="photo" aria-label="Открыть товар"><img alt="" /></button>
+        <button class="photo" aria-haspopup="dialog"><img alt="" /></button>
+        <div class="slider">
+          <button aria-label="Предыдущий аромат">←</button>
+          <span></span>
+          <button aria-label="Следующий аромат">→</button>
+        </div>
       </section>
-      <section id="catalog">
+      <section id="catalog" hidden>
         <div class="heading">
-          <h2>Каталог</h2>
-          <select aria-label="Размер EU">
-            <option value="">Все размеры</option>
+          <h2>Ароматы</h2>
+          <select aria-label="Объём флакона">
+            <option value="">Все объёмы</option>
           </select>
         </div>
         <div class="products"></div>
       </section>
     </main>
-    <footer>
-      Пробный заказ. Цены и наличие условные.
-    </footer>
-    <dialog>
+    <dialog aria-labelledby="panel-title">
       <div class="heading">
-        <h2></h2>
+        <h2 id="panel-title"></h2>
         <button aria-label="Закрыть" id="close">×</button>
       </div>
       <div id="body"></div>

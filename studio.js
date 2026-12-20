@@ -99,7 +99,7 @@ const services = [
   ],
   [
     'Интернет-магазин',
-    'Настроим каталог и корзину. Попробуйте сами — выберите размер, добавьте кроссовки в корзину и оформите пробный заказ.',
+    'Покупатель сможет выбрать товар и оформить заказ с телефона. Попробуйте сами — выберите аромат и объём флакона, затем оформите пробный заказ.',
     '#example',
   ],
   [
@@ -109,7 +109,7 @@ const services = [
   ],
   [
     'Карточки и графика',
-    'Оформим карточки для Ozon и Wildberries. Покажем товар крупно и вынесем размеры на обложку. Листайте, чтобы сравнить три варианта оформления.',
+    'Создадим серию карточек для маркетплейсов. Листайте постеры, чтобы рассмотреть наушники с разных сторон.',
     '#graphic',
   ],
   [
@@ -118,18 +118,6 @@ const services = [
     '#chat',
   ],
 ]
-const shop = $('#example iframe')
-function showCatalog() {
-  const doc = shop.contentDocument
-  const catalog = doc?.getElementById('catalog')
-  if (!catalog || $('#example').hidden) return
-  // Scroll only the embedded page so the portfolio stays in place.
-  shop.contentWindow.scrollTo({
-    top: catalog.offsetTop - doc.querySelector('header').offsetHeight,
-    behavior: 'instant',
-  })
-}
-shop.addEventListener('load', showCatalog, { once: true })
 function service(index) {
   const [name, info, example] = services[index]
   $('#service-title').textContent = name
@@ -140,7 +128,10 @@ function service(index) {
   $('.showcase').classList.toggle('dark', index === 4)
   for (const item of all('.showcase > div:not(:first-child)')) item.hidden = item !== $(example)
   if (index !== 0) reveal($(example))
-  if (index === 1) showCatalog()
+  if (example === '#graphic' && currentPoster === 0 && !reduced.matches) {
+    frame = posterAngles[2]
+    rotateHeadphones(posterAngles[0])
+  }
 }
 const previews = $('#previews')
 const viewer = $('#viewer')
@@ -410,21 +401,33 @@ $('.tour-confirm').onclick = () => {
 }
 $('.tour-result button').onclick = openDates
 
-const posters = all('.poster')
+const posterAngles = [12, 0, 24]
+const captions = all('.sound-copy p')
+const headphones = $('.headphones')
 let currentPoster = 0
-function movePoster(direction) {
-  currentPoster = (currentPoster + direction + posters.length) % posters.length
-  posters.forEach((poster, index) => {
-    const offset = (index - currentPoster + posters.length) % posters.length
-    poster.disabled = offset === 0
-    poster.dataset.slot = ['center', 'right', 'left'][offset]
-  })
-  const number = String(currentPoster + 1).padStart(2, '0')
-  $('.poster-nav span').textContent = 'Демо · ' + number + ' / ' + String(posters.length).padStart(2, '0')
+let frame = posterAngles[0]
+let turn
+function rotateHeadphones(target) {
+  cancelAnimationFrame(turn)
+  const from = frame
+  const start = performance.now()
+  function draw(now) {
+    const progress = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 600))
+    frame = Math.round(from + (target - from) * (1 - Math.cos(Math.PI * progress)) / 2)
+    // The sprite holds five rows of five sequential views.
+    headphones.style.backgroundPosition = (frame % 5) * 25 + '% ' + Math.floor(frame / 5) * 25 + '%'
+    if (progress < 1) turn = requestAnimationFrame(draw)
+  }
+  draw(start)
 }
-posters.forEach((poster, index) => {
-  poster.onclick = () => movePoster(index - currentPoster)
-})
+function movePoster(direction) {
+  currentPoster = (currentPoster + direction + captions.length) % captions.length
+  $('.posters').dataset.angle = currentPoster
+  captions.forEach((caption, index) => { caption.hidden = index !== currentPoster })
+  reveal(captions[currentPoster])
+  rotateHeadphones(posterAngles[currentPoster])
+  $('.poster-nav span').textContent = '0' + (currentPoster + 1) + ' / 0' + captions.length
+}
 $('.poster-nav button:first-child').onclick = () => movePoster(-1)
 $('.poster-nav button:last-child').onclick = () => movePoster(1)
 $('#graphic').onkeydown = (event) => {
@@ -509,16 +512,16 @@ function chat() {
 $('#reset').onclick = chat
 chat()
 const papers = [
-  'Как найти пару своего размера?',
-  'Каталог → Размер → Корзина',
-  'В корзине · Кроссовки / 42',
+  'Как выбрать аромат?',
+  'Аромат → Объём → Корзина',
+  'В корзине · Daisy / 50 мл',
   'Заказ оформлен',
 ]
 all('#steps details').forEach((step, index) => {
   const show = () => {
     const paper = $('#paper')
     paper.innerHTML =
-      '<span>Магазин обуви / ' +
+      '<span>Парфюмерия / ' +
       (index + 1) +
       ' из 4</span><b>' +
       papers[index] +
