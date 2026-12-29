@@ -26,7 +26,7 @@ let touching = false
 
 function scheduleProject() {
   clearTimeout(cycle)
-  const resting = document.hidden || !heroVisible || $('#viewer').open
+  const resting = document.hidden || !heroVisible || !!$('dialog[open]')
   scene.classList.toggle('resting', resting)
   if (resting || stopped || touching || reduced.matches) return
   if (gallery.matches(':focus-within') || (matchMedia('(hover: hover)').matches && gallery.matches(':hover'))) return
@@ -107,8 +107,8 @@ function schedule() {
 function measure() {
   const w = hero.clientWidth
   const h = hero.clientHeight
-  title.style.setProperty('--fit', (w * .916) / title.offsetWidth)
-  const letterHeight = narrow.matches ? Math.min(w * .24, h * .155) : Math.min(w * .213, h * .36)
+  title.style.setProperty('--fit', (w * (narrow.matches ? .855 : .83)) / title.offsetWidth)
+  const letterHeight = narrow.matches ? Math.min(w * .201, h * .135) : Math.min(w * .173, h * .295)
   title.style.setProperty('--tall', letterHeight / (.146 * w))
   schedule()
 }
@@ -154,7 +154,7 @@ function reveal(node) {
 const services = [
   [
     'Сайт для бизнеса',
-    'Покажем ваши услуги и примеры работ. Клиент сможет выбрать подходящий вариант и оставить заявку с телефона.',
+    'Покажу ваши услуги и примеры работ. Клиент сможет выбрать подходящий вариант и оставить заявку с телефона.',
     '#previews',
   ],
   [
@@ -169,18 +169,22 @@ const services = [
   ],
   [
     'Карточки и графика',
-    'Создадим серию карточек для маркетплейсов. Листайте постеры, чтобы рассмотреть наушники с разных сторон.',
+    'Создам серию карточек для маркетплейсов. Листайте постеры, чтобы рассмотреть наушники с разных сторон.',
     '#graphic',
   ],
 ]
 function service(index) {
   const [name, info, example] = services[index]
+  $('.try-shop').hidden = index !== 0
   $('#service-title').textContent = name
   $('#description').textContent = info
   reveal($('#service-title'))
   reveal($('#description'))
   for (const item of all('.showcase > div:not(:first-child)')) item.hidden = item !== $(example)
-  if (index !== 0) reveal($(example))
+  // Keep the live iframe in place while its controls become visible.
+  if (example === '#example' && !reduced.matches) {
+    $(example).animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 350 })
+  } else if (index !== 0) reveal($(example))
   if (example === '#graphic' && currentPoster === 0 && !reduced.matches) {
     frame = posterAngles[2]
     rotateHeadphones(posterAngles[0])
@@ -264,7 +268,7 @@ function playback(scene, running) {
   for (const track of scene.tracks) running ? track.play() : track.pause()
 }
 function syncMotion() {
-  const visible = !document.hidden && !reduced.matches
+  const visible = !document.hidden && !reduced.matches && !$('#builder').open && !$('#viewer').classList.contains('checkout')
   previews.classList.toggle('paused', paused)
   cards.forEach(scene => playback(scene, visible && inView && !paused && !viewer.open))
   if (activeScene) playback(activeScene, visible && viewer.open && !viewerPaused)
@@ -295,6 +299,7 @@ function updateStay() {
   else if (nights <= 0) result = 'Выезд должен быть позже заезда'
   else if (nights > 0) result = 'Количество ночей — ' + nights
   $('.stay output').textContent = result
+  $('#reserve').disabled = !(arrival.validity.valid && departure.validity.valid && nights > 0)
 }
 stay.oninput = updateStay
 function addDatePicker(scene) {
@@ -340,6 +345,7 @@ all('.window').forEach((card, index) => {
     $('#viewer-title').textContent = card.querySelector('.window-bar').textContent + ' · Демо'
     if (scene.matches('.lodge')) addDatePicker(scene)
     else addWatchControls(scene)
+    $('.shop-tools').hidden = scene.matches('.lodge')
     screen.replaceChildren(scene)
     activeScene = animateScene(scene)
     activeScene.seek(cards[index].time())
@@ -373,7 +379,7 @@ $('.step-back').onclick = () => changeScene(-1)
 $('.step-next').onclick = () => changeScene(1)
 onSwipe(screen, changeScene)
 viewer.onkeydown = event => {
-  if (event.target.matches('input')) return
+  if (event.target.matches('input') || viewer.classList.contains('checkout')) return
   if (event.key === 'ArrowLeft') changeScene(-1)
   if (event.key === 'ArrowRight') changeScene(1)
 }
@@ -386,6 +392,9 @@ viewer.onclose = () => {
   activeScene.tracks.forEach(track => track.cancel())
   activeScene = null
   stay.hidden = true
+  viewer.classList.remove('checkout')
+  $('#watch-stock').hidden = $('#stay-summary').hidden = true
+  arrival.value = departure.value = ''
   screen.replaceChildren()
   syncMotion()
 }
@@ -549,9 +558,9 @@ onSwipe($('.case-images'), (step) => {
 })
 const handover = all('.deliver p').map((p) => p.textContent)
 const botHandover = [
-  'Передаём управление ботом и проверяем, кто может получать заявки.',
-  'Показываем, как менять список услуг и расписание. Вместе проходим пробную запись.',
-  'Объясняем, где работает бот и как обратиться за помощью, если изменится сценарий записи.',
+  'Передаю управление ботом и проверяю, кто может получать заявки.',
+  'Показываю, как менять список услуг и расписание. Вместе проходим пробную запись.',
+  'Объясняю, где работает бот и как обратиться за помощью, если изменится сценарий записи.',
 ]
 group('#handover', (index) => {
   $('.deliver h3:last-of-type').textContent = index ? 'Хостинг и поддержка' : 'Домен и поддержка'
@@ -727,7 +736,7 @@ all('#steps details').forEach((step, index) => {
 })
 $('#copy').onclick = async (e) => {
   const button = e.currentTarget
-  const brief = $('textarea')
+  const brief = $('footer textarea')
   try {
     await navigator.clipboard.writeText(brief.value)
     button.textContent = 'Шаблон скопирован'
@@ -756,5 +765,5 @@ if ('IntersectionObserver' in window) {
     },
     { threshold: 0.07 },
   )
-  all('.wrap h2,.lead,.atelier,.deliver,#steps').forEach((node) => observer.observe(node))
+  all('.wrap h2,.lead,.atelier,.deliver,#steps,.trial').forEach((node) => observer.observe(node))
 }

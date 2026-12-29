@@ -12,14 +12,16 @@
     <link rel="preload" href="art/manrope.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="projects.css" />
     <script defer src="studio.js"></script>
+    <script defer src="projects.js"></script>
   </head>
   <body id="top">
     <header>
       <a class="brand" href="#top">PLATONSY<br />WEB STUDIO</a>
       <nav id="menu">
         <a href="#about">О студии</a><a href="#work">Кейсы</a><a href="#services">Услуги</a
-        ><a href="#process">Как работаем</a><a href="#faq">FAQ</a>
+        ><a href="#process">Как я работаю</a><a href="#faq">FAQ</a>
       </nav>
       <a class="pill black" href="https://t.me/vmziks" target="_blank" rel="noopener"
         >Обсудить проект <i></i
@@ -69,31 +71,32 @@
           </div>
         </div>
         <div class="footline">
-          <p>Создаём сайты, интернет-магазины<br />и Telegram-ботов для бизнеса.</p>
-          <a class="pill" href="#work">Смотреть работы <i class="down"></i></a>
+          <p>Создаю сайты, интернет-магазины и&nbsp;Telegram‑ботов для&nbsp;продаж и&nbsp;записи клиентов.</p>
+          <div class="hero-actions">
+            <a class="pill" href="#work">Смотреть работы <i class="down"></i></a>
+            <button class="pill black" data-build aria-haspopup="dialog">Собрать проект <i></i></button>
+          </div>
         </div>
       </section>
       <section class="wrap split" id="about">
         <h2>О студии</h2>
         <div>
           <p class="lead">
-            Я Платон, основатель PLATONSY. Создаю сайты и Telegram-ботов, чтобы ваши клиенты могли
-            оформить заказ или записаться на услугу прямо с телефона.
+            Я Платон, основатель PLATONSY. Лично веду каждый проект от первого разговора до запуска.
           </p>
           <p>
-            Лично веду проект от первого разговора до запуска. Подбираю платформу под ваши задачи и бюджет,
-            разрабатываю дизайн и настраиваю приём заявок.
+            Сначала узнаю, как ваши клиенты оформляют заказы или записываются на услуги. Затем проектирую страницы, настраиваю приём заявок и показываю, как всё работает с телефона.
           </p>
         </div>
       </section>
       <section class="wrap" id="work">
-        <h2>Наши кейсы</h2>
+        <h2>Кейсы</h2>
         <article class="atelier">
           <div class="case-info">
             <small>Клиентский проект · Интернет-магазин</small>
             <h3>CHILL24 Atelier</h3>
-            <p>CHILL24 — бренд одежды для дома и отдыха. Его создала Вера.</p>
-            <p>Обновили каталог и карточки товаров. Теперь покупатель может собрать комплект с телефона — выбрать вещи, указать размер для каждой и добавить их в корзину.</p>
+            <p>Магазин домашней одежды, где можно собрать комплект из вещей разных размеров.</p>
+            <p>Обновил каталог и карточки товаров. Теперь с телефона можно выбрать размер для каждой вещи и добавить комплект в корзину.</p>
             <a class="pill black" href="https://chill24.ru/" target="_blank" rel="noopener">Открыть магазин <i></i></a>
           </div>
           <div class="case-gallery">
@@ -116,9 +119,27 @@
             </div>
           </div>
         </article>
+        <div class="trials">
+          <h3>Попробуйте сами</h3>
+          <button class="trial" data-trial="arco" aria-haspopup="dialog">
+            <span class="cover watch-cover"><img src="art/watch-green.webp" loading="lazy" alt=""></span>
+            <span class="demo-title"><small>Демо · Интернет-магазин</small>ARCO</span>
+            <span class="goal">Выберите часы и размер браслета, добавьте модель в корзину.</span><i></i>
+          </button>
+          <button class="trial" data-trial="house" aria-haspopup="dialog">
+            <span class="cover"><img src="art/pines.webp" loading="lazy" alt=""></span>
+            <span class="demo-title"><small>Демо · Бронирование</small>Сосны</span>
+            <span class="goal">Укажите даты поездки и проверьте, как гость бронирует дом.</span><i></i>
+          </button>
+          <button class="trial" data-trial="appointment">
+            <span class="cover bot-cover" aria-hidden="true"><span>На завтра?</span><span>В 14:30</span></span>
+            <span class="demo-title"><small>Демо · Telegram-бот</small>Запись в салон</span>
+            <span class="goal">Выберите услугу и время. Посмотрите, какую заявку получит администратор.</span><i></i>
+          </button>
+        </div>
       </section>
       <section class="wrap" id="services">
-        <h2>Что создаём</h2>
+        <h2>Что я делаю</h2>
         <div class="tabs">
           <button aria-pressed="true"><small>01</small>Сайты</button>
           <button id="bots" aria-pressed="false"><small>02</small>Telegram-боты</button>
@@ -133,6 +154,7 @@
               <h3 id="service-title">Сайт для бизнеса</h3>
               <p id="description"></p>
               <a href="https://t.me/vmziks" class="text-link">Обсудить задачу <i></i></a>
+              <button class="try-shop" data-trial="arco" aria-haspopup="dialog">Попробовать магазин часов <i></i></button>
             </div>
             <div id="previews">
               <button class="window cabin" aria-label="Открыть демо аренды дома среди сосен" aria-haspopup="dialog">
@@ -277,36 +299,36 @@
         </div>
       </section>
       <section class="wrap dark" id="process">
-        <h2>Как работаем</h2>
+        <h2>Как я работаю</h2>
         <div class="split">
           <div class="stack"><div id="paper"></div></div>
           <div id="steps">
             <details open name="step">
-              <summary>Обсуждаем задачу</summary>
+              <summary>Задача</summary>
               <p>
-                Покупатель выбирает духи с телефона. Уточняем, какие ноты и объёмы показать для каждого аромата
+                Покупатель выбирает духи с телефона. Уточняю, какие ноты и объёмы показать для каждого аромата
                 и как магазин будет принимать заказы.
               </p>
             </details>
             <details name="step">
-              <summary>Собираем прототип</summary>
+              <summary>Прототип</summary>
               <p>
-                Продумываем путь от витрины до покупки. Проверяем, удобно ли открыть карточку, выбрать объём
+                Продумываю путь от витрины до покупки. Проверяю, удобно ли открыть карточку, выбрать объём
                 и вернуться к каталогу с телефона.
               </p>
             </details>
             <details name="step">
-              <summary>Разрабатываем магазин</summary>
+              <summary>Разработка магазина</summary>
               <p>
-                Добавляем фильтр по объёму и корзину. Проверяем, что флаконы одного аромата разного объёма
+                Добавляю фильтр по объёму и корзину. Проверяю, что флаконы одного аромата разного объёма
                 можно заказать по отдельности.
               </p>
             </details>
             <details name="step">
-              <summary>Проверяем и запускаем</summary>
+              <summary>Проверка и запуск</summary>
               <p>
-                Проходим весь путь заказа на телефоне и компьютере. После согласования публикуем сайт и
-                передаём доступы.
+                Прохожу весь путь заказа на телефоне и компьютере. После согласования публикую сайт и
+                передаю доступы.
               </p>
             </details>
           </div>
@@ -322,11 +344,11 @@
         </div>
         <div class="deliver">
           <h3>Доступы</h3>
-          <p>Передаём доступ к сайту и подключённым сервисам.</p>
+          <p>Передаю доступ к сайту и подключённым сервисам.</p>
           <h3>Инструкция</h3>
-          <p>Показываем на вашем проекте, как заменить фото, изменить описание товара и проверить заявку.</p>
+          <p>Показываю на вашем проекте, как заменить фото, изменить описание товара и проверить заявку.</p>
           <h3>Домен и поддержка</h3>
-          <p>Уточняем даты продления домена и хостинга. По запросу берём на себя обновления и доработки.</p>
+          <p>Уточняю даты продления домена и хостинга. По запросу беру на себя обновления и доработки.</p>
         </div>
       </section>
       <section class="wrap split" id="faq">
@@ -385,12 +407,53 @@
         <label>Заезд<input type="date" required /></label>
         <label>Выезд<input type="date" required /></label>
         <output>Выберите даты заезда и выезда</output>
-        <small>Демо без бронирования</small>
+        <small>Демонстрация. Даты не резервируются.</small>
+        <button class="pill black" id="reserve" disabled>Подтвердить выбор</button>
+      </div>
+      <div class="shop-tools" hidden>
+        <button class="pill black" id="open-stock">Выбрать часы <i></i></button>
+      </div>
+      <div id="stay-summary" class="demo-result" hidden>
+        <h3>Пробная бронь</h3><p></p><small>Демо. Заявка не отправлена.</small>
+        <button class="pill black">Выбрать другие даты</button>
+      </div>
+      <div id="watch-stock" hidden>
+        <div class="stock-top"><button id="back-collection">К коллекции</button><button id="show-bag">Корзина (0)</button></div>
+        <div class="stock-body">
+          <img alt="">
+          <div>
+            <small>ARCO · Демо</small><h3></h3><p></p>
+            <fieldset><legend>Модель</legend><div id="models"></div></fieldset>
+            <fieldset><legend>Обхват запястья</legend><div id="wrist"></div></fieldset>
+            <button id="add-watch" class="pill black" disabled>Добавить в корзину</button>
+          </div>
+        </div>
+        <div id="watch-bag" hidden>
+          <h3>Корзина</h3><div class="items"></div><p role="status"></p>
+          <button id="more-watches" class="pill">К моделям</button>
+          <button id="check-watches" class="pill black">Пробный заказ</button>
+        </div>
       </div>
     </dialog>
+    <dialog id="builder" aria-labelledby="question">
+      <div class="brief-top"><span>Собрать проект</span><button class="dismiss-brief" aria-label="Закрыть">×</button></div>
+      <form id="brief">
+        <div class="progress" aria-hidden="true"><span></span></div>
+        <small id="step-label"></small>
+        <h2 id="question" tabindex="-1"></h2>
+        <div class="brief-fields"></div>
+        <div class="brief-actions">
+          <button type="button" class="back">Назад</button>
+          <button type="submit" class="pill black">Далее <i></i></button>
+          <a class="pill black" id="send-brief" target="_blank" rel="noopener noreferrer" hidden>В Telegram <i></i></a>
+        </div>
+      </form>
+    </dialog>
     <footer class="wrap dark" id="contact">
-      <h2>Обсудим проект?</h2>
+      <h2>Расскажите, что<br>хотите создать.</h2>
+      <p>Обсудим задачу и подберём подходящий формат.</p>
       <div class="links">
+        <button class="pill light" data-build aria-haspopup="dialog">Собрать проект <i></i></button>
         <a class="pill" href="https://t.me/vmziks">Написать в Telegram <i></i></a>
         <a
           href="https://www.avito.ru/moskva/predlozheniya_uslug/sozdanie_saytov_dlya_biznesa_pod_klyuch_8569491489"
@@ -400,7 +463,7 @@
         <button id="copy">Скопировать шаблон сообщения</button>
       </div>
       <textarea hidden readonly rows="6" aria-label="Шаблон сообщения">
-Здравствуйте, PLATONSY WEB STUDIO!
+Здравствуйте, Платон!
 Мой бизнес — …
 Задача — …
 Нужные функции — …
